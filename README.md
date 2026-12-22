@@ -6,6 +6,8 @@
 
 🌐 **Website:** https://moulayid.github.io/AI-Career-Atlas/ — search, filter and compare all 38 roles, and read every guide on the site.
 
+<a href="https://moulayid.github.io/AI-Career-Atlas/"><img src="assets/website-screenshot.png" alt="AI Career Atlas website: search, filter and compare 38 AI careers" width="720"></a>
+
 For students, career changers, developers moving into AI, non-coders who want an AI-adjacent career, freelancers, and founders. Each guide has a decision card, skills map, checkpoint roadmap, free/fastest/deep learning paths, curated sources, projects, interview preparation and a freelance/business angle.
 
 > ⭐ If this atlas helps you choose or learn a role, star the repo so others can find it — and consider contributing one improvement back.
