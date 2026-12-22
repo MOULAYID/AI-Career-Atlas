@@ -90,7 +90,7 @@ Curated once in the shared source bank (cost, level, language, time and why each
 
 - [Courses sources](../shared/source-bank.md#courses)
 - [Youtube sources](../shared/source-bank.md#youtube)
-- [Blogs Newsletters sources](../shared/source-bank.md#blogs-newsletters)
+- [Blogs Newsletters sources](../shared/source-bank.md#blogs--newsletters)
 - [Communities sources](../shared/source-bank.md#communities)
 - [Governance sources](../shared/source-bank.md#governance)
 

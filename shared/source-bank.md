@@ -28,6 +28,7 @@ How to read each entry: **Name** — cost · level · language · time · why it
 
 - [Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (Aurélien Géron, O'Reilly)](https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/) — paid · intermediate · English · a large reference · the practical, code-first ML book; work the chapters that match your role.
 - [Deep Learning (Goodfellow, Bengio & Courville)](https://www.deeplearningbook.org/) — free to read online · advanced · English · graduate textbook · the mathematical foundations reference; predates transformers, so pair it with newer material.
+- [AI Engineering (Chip Huyen, O'Reilly)](https://www.oreilly.com/library/view/ai-engineering/9781098166298/) — paid book · intermediate–advanced · English · read selectively over weeks · building applications on foundation models: evaluation, RAG, agents, inference optimisation and product trade-offs; the shared reference for AI/LLM/GenAI/agent roles.
 
 ## Official docs
 
@@ -43,6 +44,11 @@ How to read each entry: **Name** — cost · level · language · time · why it
 - [OpenCV documentation](https://docs.opencv.org/5.x/) — free · intermediate · English · tutorials + reference · the computer-vision workhorse library.
 - [Git documentation](https://git-scm.com/doc) — free · all levels · English · reference · version control every technical role expects.
 - [Docker documentation](https://docs.docker.com) — free · intermediate · English · guides + reference · containers for reproducible training and deployment.
+- [OpenAI Cookbook](https://cookbook.openai.com/) — free (API use paid) · beginner–advanced · English · 30–90 min per recipe · vendor-maintained, runnable recipes for embeddings, function calling, RAG and evaluation.
+- [Hugging Face PEFT — Quicktour](https://huggingface.co/docs/peft/quicktour) — free/open source · intermediate · English · 1–2 hours · parameter-efficient fine-tuning (LoRA/QLoRA) with the library most teams use.
+- [Hugging Face TRL — SFT Trainer](https://huggingface.co/docs/trl/sft_trainer) — free/open source · intermediate–advanced · English · a few hours · supervised fine-tuning and preference optimisation (DPO and relatives) on top of Transformers.
+- [DSPy](https://dspy.ai/) — free/open source (model API use paid) · intermediate–advanced · English · a few hours to first program · program, don't prompt: typed signatures and modules you optimise against a metric.
+- [Ragas documentation](https://docs.ragas.io/) — free/open source (judge-model API use paid) · intermediate · English · quickstart in an afternoon · evaluation metrics for RAG and LLM applications: faithfulness, answer relevancy, context quality.
 
 ## Data
 
@@ -53,6 +59,7 @@ How to read each entry: **Name** — cost · level · language · time · why it
 ## Research
 
 - [arXiv](https://arxiv.org/) — free · advanced · English · papers · where ML research appears first; read abstracts, figures and limitations before believing a claim.
+- [EleutherAI lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) — free/open source · intermediate–advanced · English · an afternoon to first run · the standard framework for benchmarking LLMs; studying its task definitions teaches why evaluation details change scores.
 - Hugging Face papers & models — via the [Hugging Face Hub](#official-docs) above; practical bridge between papers and runnable models.
 
 ## Governance
@@ -64,7 +71,9 @@ How to read each entry: **Name** — cost · level · language · time · why it
 ## Blogs & newsletters
 
 - DeepLearning.AI — The Batch & updates — via [DeepLearning.AI](#courses) above; field direction without hype, from a teaching organisation.
-- [Hugging Face blog](https://huggingface.co/blog) — free · intermediate–advanced · English · posts · model releases and practical techniques from the open-source ecosystem. *(Canonical blog index.)*
+- [Hugging Face blog](https://huggingface.co/blog) — free · intermediate–advanced · English · posts · model releases and practical techniques from the open-source ecosystem.
+- [Ahead of AI — Sebastian Raschka](https://magazine.sebastianraschka.com/) — free and paid tiers · intermediate–advanced · English · ~30 min/week · research-to-practice deep dives on LLM architectures, fine-tuning and evaluation.
+- [Eugene Yan](https://eugeneyan.com/start-here) — free · intermediate–advanced · English · ongoing reading · applied ML/LLM systems in industry: patterns, evaluation, recommendation and search, written from production experience.
 
 ## Communities
 

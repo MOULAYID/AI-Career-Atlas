@@ -128,8 +128,9 @@ AI roles inside a regulated or specialised industry, where domain knowledge is h
 
 ## Status & roadmap
 
-- **v1 ( 2026-12-22 ):** 38 structured role guides, shared foundations, source bank, contribution system and structured data. Pages are marked *“v1 — solid structured guide, deepening in progress”* where role-specific sources will grow through reviewed contributions.
-- Next: deeper role-specific source lists, translations, a searchable website generated from [`data/roles.json`](data/roles.json), and quarterly link/salary-label reviews.
+- **v1 (2026-12-22):** 38 structured role guides, shared foundations, source bank, contribution system and structured data.
+- **Refinement pass 1 (2026-12-22):** six flagship roles deepened to v2 with role-specific roadmaps, projects, interview preparation and verified sources — [AI Engineer](roles/ai-engineer.md), [LLM Engineer](roles/llm-engineer.md), [Machine Learning Engineer](roles/machine-learning-engineer.md), [Generative AI Engineer](roles/generative-ai-engineer.md), [AI Agent Developer](roles/ai-agent-developer.md) and [Data Scientist](roles/data-scientist.md). Full link audit completed; shared sources promoted into the source bank so nothing is listed twice. Remaining pages are marked *“v1 — solid structured guide, deepening in progress.”*
+- Next: deepen the next tier of roles the same way, translations, a searchable website generated from [`data/roles.json`](data/roles.json), and quarterly link/salary-label reviews.
 - Changes are recorded in the [changelog](CHANGELOG.md).
 
 ## FAQ

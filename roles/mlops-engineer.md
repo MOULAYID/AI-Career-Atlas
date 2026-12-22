@@ -93,7 +93,7 @@ Curated once in the shared source bank (cost, level, language, time and why each
 - [Courses sources](../shared/source-bank.md#courses)
 - [Official Docs sources](../shared/source-bank.md#official-docs)
 - [Youtube sources](../shared/source-bank.md#youtube)
-- [Blogs Newsletters sources](../shared/source-bank.md#blogs-newsletters)
+- [Blogs Newsletters sources](../shared/source-bank.md#blogs--newsletters)
 - [Communities sources](../shared/source-bank.md#communities)
 
 Start with one course and one project. A second course is rarely the bottleneck; evaluated practice is.
