@@ -4,6 +4,8 @@
 
 `License: CC BY 4.0` · `38 role guides` · `6 categories` · `574 verified sources, none listed twice` · `PRs welcome`
 
+🌐 **Website:** https://moulayid.github.io/AI-Career-Atlas/ — search, filter and compare all 38 roles.
+
 For students, career changers, developers moving into AI, non-coders who want an AI-adjacent career, freelancers, and founders. Each guide has a decision card, skills map, checkpoint roadmap, free/fastest/deep learning paths, curated sources, projects, interview preparation and a freelance/business angle.
 
 > ⭐ If this atlas helps you choose or learn a role, star the repo so others can find it — and consider contributing one improvement back.
@@ -47,8 +49,6 @@ flowchart LR
 | Freelance / business-minded | [AI Automation Engineer](roles/product-engineering/ai-automation-engineer.md), [AI Consultant](roles/business-applied/ai-consultant.md), [AI Full-Stack Developer](roles/product-engineering/ai-full-stack-developer.md) | Sell measured outcomes to a niche, not generic 'AI services'. |
 | Want the fastest job route | [Data Analyst](roles/data/data-analyst.md), [AI Automation Engineer](roles/product-engineering/ai-automation-engineer.md), [Data Annotation / AI Trainer](roles/data/data-annotation-ai-trainer.md) | Shortest realistic time to employable evidence — still months of consistent work, not days. |
 | Want the deepest technical route | [AI Research Scientist](roles/building-models/ai-research-scientist.md), [Deep Learning Engineer](roles/building-models/deep-learning-engineer.md), [AI Safety & Alignment Researcher](roles/safety-governance/ai-safety-alignment-researcher.md) | Maths-heavy, long-horizon, high-ceiling paths. |
-
-Not sure? Read the [shared foundations](shared/foundations.md), then compare three roles in the tables below by coding, maths and time.
 
 Not sure? Read the [shared foundations](shared/foundations.md), then compare three roles in the [comparison tables](docs/compare-all-roles.md) by coding, maths and time.
 

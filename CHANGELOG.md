@@ -2,6 +2,13 @@
 
 All notable changes to AI Career Atlas are recorded here.
 
+## Website (GitHub Pages) — 2026-12-22
+
+- Added a public website at https://moulayid.github.io/AI-Career-Atlas/ : a single self-contained `index.html` at the repo root (inline CSS/JS only, no external assets, works offline), generated from `data/roles.json` by `scripts/build-site.py` so weekly maintenance can regenerate it after data changes.
+- Features: search, filters (category, coding level, time to job-ready, demand), sorting, and a compare tray for up to 3 roles side by side; every card links to its guide on GitHub, category cards link to the category landing pages. Dark/light friendly, responsive, accessible labels and focus states.
+- README: website link added near the top; removed a duplicated "Not sure?" line left over from the reorganization (kept the version linking the comparison tables).
+- No source content changed: the 574 verified external sources are untouched; the only new Markdown URL is the Atlas website itself.
+
 ## Readability reorganization — 2026-12-22
 
 - Roles moved from a flat `roles/` folder into 6 category folders (`roles/building-models/`, `roles/data/`, `roles/product-engineering/`, `roles/business-applied/`, `roles/safety-governance/`, `roles/industry-specialists/`), each with a landing page: who the category is for, how its roles relate, role table, suggested entry role.
