@@ -2,121 +2,69 @@
 
 **A free, open-source map of AI careers: every major AI role, what it really does, what to learn, where to learn it, and how to prove you can do it.**
 
-AI Career Atlas is for students, career changers, developers moving into AI, non-coders who want an AI-adjacent career, freelancers, and founders. It covers **38 roles in 6 categories**, each with a decision card, skills map, roadmap with checkpoints, free/fastest/deep learning paths, curated sources, projects, interview preparation and a freelance/business angle.
+`License: CC BY 4.0` · `38 role guides` · `6 categories` · `574 verified sources, none listed twice` · `PRs welcome`
+
+For students, career changers, developers moving into AI, non-coders who want an AI-adjacent career, freelancers, and founders. Each guide has a decision card, skills map, checkpoint roadmap, free/fastest/deep learning paths, curated sources, projects, interview preparation and a freelance/business angle.
 
 > ⭐ If this atlas helps you choose or learn a role, star the repo so others can find it — and consider contributing one improvement back.
 
+## The map: 6 categories, 38 roles
+
+| Category | Roles | Who it is for |
+|---|---|---|
+| [Building models](roles/building-models/README.md) | 11 | People who want to train, adapt or deeply specialise models themselves |
+| [Data](roles/data/README.md) | 4 | People who turn raw data into answers, pipelines and training signal |
+| [Product & engineering](roles/product-engineering/README.md) | 9 | People who turn models into reliable products and platforms |
+| [Business & applied](roles/business-applied/README.md) | 5 | People who sell, lead and apply AI inside organisations |
+| [Safety & governance](roles/safety-governance/README.md) | 3 | People who keep AI systems safe, legal and trustworthy |
+| [Industry specialists](roles/industry-specialists/README.md) | 6 | People who apply AI inside one regulated or technical industry, where domain knowledge is the moat. |
+
+```mermaid
+flowchart LR
+    A[AI Career Atlas] --> B[Building models · 11]
+    A --> C[Data · 4]
+    A --> D[Product & engineering · 9]
+    A --> E[Business & applied · 5]
+    A --> F[Safety & governance · 3]
+    A --> G[Industry specialists · 6]
+```
+
+**[Compare all 38 roles side by side →](docs/compare-all-roles.md)** (coding, maths, difficulty, time to job-ready, demand, remote, salary label)
+
 ## How to use this atlas in 3 steps
 
-1. **Choose a direction** using [Start here](#start-here-choose-your-path) or the [role comparison tables](#all-roles-compared).
-2. **Open that role's guide** and read the quick decision card first. If it still fits, follow its roadmap and build its projects.
+1. **Choose a direction** using [Start here](#start-here-choose-your-path) below or the [comparison tables](docs/compare-all-roles.md).
+2. **Open that role's guide** and read the quick decision card first. If it still fits, follow its roadmap — tick the checkpoint boxes as you go — and build its projects.
 3. **Learn from the shared [source bank](shared/source-bank.md)** — every external source is listed once, tagged by cost, level, language and time, with a reason it was chosen.
 
 ## Start here: choose your path
 
 | You are… | Start with | Why |
 |---|---|---|
-| A student | [Data Analyst](roles/data-analyst.md), [Machine Learning Engineer](roles/machine-learning-engineer.md), [AI Engineer](roles/ai-engineer.md) | Strong foundations plus visible projects beat chasing every new tool. |
-| A developer switching to AI | [AI Engineer](roles/ai-engineer.md), [LLM Engineer](roles/llm-engineer.md), [AI Agent Developer](roles/ai-agent-developer.md) | Your software skills transfer directly; add evaluation and retrieval. |
-| A non-coder | [Data Annotation / AI Trainer](roles/data-annotation-ai-trainer.md), [AI Content & Video Creator](roles/ai-content-video-creator.md), [AI Marketing Specialist](roles/ai-marketing-specialist.md), [Prompt Engineer](roles/prompt-engineer.md) | Real entry points where domain knowledge and judgement matter most. |
-| Freelance / business-minded | [AI Automation Engineer](roles/ai-automation-engineer.md), [AI Consultant](roles/ai-consultant.md), [AI Full-Stack Developer](roles/ai-full-stack-developer.md) | Sell measured outcomes to a niche, not generic 'AI services'. |
-| Want the fastest job route | [Data Analyst](roles/data-analyst.md), [AI Automation Engineer](roles/ai-automation-engineer.md), [Data Annotation / AI Trainer](roles/data-annotation-ai-trainer.md) | Shortest realistic time to employable evidence — still months of consistent work, not days. |
-| Want the deepest technical route | [AI Research Scientist](roles/ai-research-scientist.md), [Deep Learning Engineer](roles/deep-learning-engineer.md), [AI Safety & Alignment Researcher](roles/ai-safety-alignment-researcher.md) | Maths-heavy, long-horizon, high-ceiling paths. |
+| A student | [Data Analyst](roles/data/data-analyst.md), [Machine Learning Engineer](roles/building-models/machine-learning-engineer.md), [AI Engineer](roles/building-models/ai-engineer.md) | Strong foundations plus visible projects beat chasing every new tool. |
+| A developer switching to AI | [AI Engineer](roles/building-models/ai-engineer.md), [LLM Engineer](roles/building-models/llm-engineer.md), [AI Agent Developer](roles/product-engineering/ai-agent-developer.md) | Your software skills transfer directly; add evaluation and retrieval. |
+| A non-coder | [Data Annotation / AI Trainer](roles/data/data-annotation-ai-trainer.md), [AI Content & Video Creator](roles/business-applied/ai-content-video-creator.md), [AI Marketing Specialist](roles/business-applied/ai-marketing-specialist.md), [Prompt Engineer](roles/product-engineering/prompt-engineer.md) | Real entry points where domain knowledge and judgement matter most. |
+| Freelance / business-minded | [AI Automation Engineer](roles/product-engineering/ai-automation-engineer.md), [AI Consultant](roles/business-applied/ai-consultant.md), [AI Full-Stack Developer](roles/product-engineering/ai-full-stack-developer.md) | Sell measured outcomes to a niche, not generic 'AI services'. |
+| Want the fastest job route | [Data Analyst](roles/data/data-analyst.md), [AI Automation Engineer](roles/product-engineering/ai-automation-engineer.md), [Data Annotation / AI Trainer](roles/data/data-annotation-ai-trainer.md) | Shortest realistic time to employable evidence — still months of consistent work, not days. |
+| Want the deepest technical route | [AI Research Scientist](roles/building-models/ai-research-scientist.md), [Deep Learning Engineer](roles/building-models/deep-learning-engineer.md), [AI Safety & Alignment Researcher](roles/safety-governance/ai-safety-alignment-researcher.md) | Maths-heavy, long-horizon, high-ceiling paths. |
 
 Not sure? Read the [shared foundations](shared/foundations.md), then compare three roles in the tables below by coding, maths and time.
 
-## What is inside
+Not sure? Read the [shared foundations](shared/foundations.md), then compare three roles in the [comparison tables](docs/compare-all-roles.md) by coding, maths and time.
 
-- **38 role guides** in [`roles/`](roles/) — one file per role, same trusted structure every time.
+## Contents
+
+- **[Roles by category](roles/building-models/README.md)** — 38 guides in 6 category folders, one file per role, same trusted structure every time.
+- **[Compare all roles](docs/compare-all-roles.md)** — the full side-by-side tables.
 - **[Shared foundations](shared/foundations.md)** — Python, Git, SQL, maths, ML and LLM basics, listed once and linked everywhere.
-- **[Shared source bank](shared/source-bank.md)** — courses, YouTube, books, official docs, research, governance, blogs and communities, each listed once with cost/level/language/time and why it is included.
+- **[Shared source bank](shared/source-bank.md)** — courses, YouTube, books, official docs, data, research, governance, blogs, roadmaps and communities, split by type, each source listed once.
 - **[Role template](templates/role-template.md)** — the exact structure every role page follows.
 - **[How we curate](docs/how-we-curate.md)** — inclusion criteria, no undisclosed affiliate links, salary/demand evidence rules, review cadence.
 - **[Structured data](data/roles.json)** — machine-readable role index for search, filtering and a future website.
+- **[Changelog](CHANGELOG.md)** — every pass, dated, with honest counts.
 
-## All roles compared
-
-### Building models
-
-Roles that train, adapt or deeply specialise models themselves.
-
-| Role | Coding | Maths | Difficulty | Time to job-ready | Demand | Remote | Salary* |
-|---|---|---|---|---|---|---|---|
-| [Machine Learning Engineer](roles/machine-learning-engineer.md) | High | Medium | Hard | 6–12 months | High | High | High |
-| [AI Engineer](roles/ai-engineer.md) | High | Low–Medium | Medium–Hard | 4–9 months | Very high | High | High |
-| [Deep Learning Engineer](roles/deep-learning-engineer.md) | High | High | Hard | 9–18 months | High | Medium–High | High |
-| [AI Research Scientist](roles/ai-research-scientist.md) | High | Very high | Very hard | 2–5 years (often PhD route) | Medium–High | Medium | Very high |
-| [NLP Engineer](roles/nlp-engineer.md) | High | Medium | Hard | 6–12 months | High | High | High |
-| [Computer Vision Engineer](roles/computer-vision-engineer.md) | High | Medium–High | Hard | 6–12 months | High | Medium–High | High |
-| [Speech & Audio AI Engineer](roles/speech-audio-ai-engineer.md) | High | Medium–High | Hard | 6–12 months | Medium–High | High | High |
-| [Generative AI Engineer](roles/generative-ai-engineer.md) | High | Low–Medium | Medium–Hard | 4–9 months | Very high | High | High |
-| [LLM Engineer](roles/llm-engineer.md) | High | Medium | Hard | 6–12 months | Very high | High | Very high |
-| [Reinforcement Learning Engineer](roles/reinforcement-learning-engineer.md) | High | High | Very hard | 9–18 months | Medium | Medium–High | High |
-| [Robotics AI Engineer](roles/robotics-ai-engineer.md) | High | High | Very hard | 12–24 months | Medium–High | Low–Medium | High |
-
-### Data
-
-Roles that turn raw data into answers, pipelines and training signal.
-
-| Role | Coding | Maths | Difficulty | Time to job-ready | Demand | Remote | Salary* |
-|---|---|---|---|---|---|---|---|
-| [Data Scientist](roles/data-scientist.md) | Medium–High | Medium–High | Hard | 6–12 months | High | High | High |
-| [Data Analyst](roles/data-analyst.md) | Low–Medium | Low–Medium | Medium | 3–6 months | High | High | Mid |
-| [Data Engineer](roles/data-engineer.md) | High | Low–Medium | Hard | 6–12 months | Very high | High | High |
-| [Data Annotation Specialist / AI Trainer (RLHF)](roles/data-annotation-ai-trainer.md) | Low | Low | Easy–Medium | 1–3 months | High | Very high | Entry–Mid |
-
-### Product & engineering
-
-Roles that turn models into reliable products and platforms.
-
-| Role | Coding | Maths | Difficulty | Time to job-ready | Demand | Remote | Salary* |
-|---|---|---|---|---|---|---|---|
-| [AI Product Manager](roles/ai-product-manager.md) | Low–Medium | Low | Medium–Hard | 6–12 months (faster with PM experience) | High | High | High |
-| [AI Solutions Architect](roles/ai-solutions-architect.md) | Medium–High | Low–Medium | Hard | 9–18 months (faster with cloud experience) | High | High | Very high |
-| [AI Automation Engineer](roles/ai-automation-engineer.md) | Medium | Low | Medium | 3–6 months | Very high | Very high | Mid–High |
-| [Prompt Engineer](roles/prompt-engineer.md) | Low–Medium | Low | Medium | 2–4 months | Medium–High | Very high | Mid |
-| [AI Agent Developer](roles/ai-agent-developer.md) | High | Low–Medium | Hard | 6–12 months | Very high | High | High |
-| [RAG / Search Engineer](roles/rag-search-engineer.md) | High | Medium | Hard | 6–12 months | Very high | High | High |
-| [MLOps Engineer](roles/mlops-engineer.md) | High | Low–Medium | Hard | 6–12 months | High | High | High |
-| [AI Platform Engineer](roles/ai-platform-engineer.md) | High | Low–Medium | Hard | 9–18 months | High | High | Very high |
-| [AI Full-Stack Developer](roles/ai-full-stack-developer.md) | High | Low | Medium–Hard | 6–12 months | Very high | Very high | High |
-
-### Business & applied
-
-Roles that sell, adopt and apply AI in organisations and markets.
-
-| Role | Coding | Maths | Difficulty | Time to job-ready | Demand | Remote | Salary* |
-|---|---|---|---|---|---|---|---|
-| [AI Consultant](roles/ai-consultant.md) | Low–Medium | Low | Medium–Hard | 6–12 months (faster with domain experience) | High | High | High |
-| [AI Transformation Specialist](roles/ai-transformation-specialist.md) | Low | Low | Medium | 6–12 months | High | High | High |
-| [AI Sales Engineer](roles/ai-sales-engineer.md) | Medium | Low | Medium | 4–9 months | High | High | High |
-| [AI Marketing Specialist](roles/ai-marketing-specialist.md) | Low–Medium | Low | Medium | 3–6 months | High | Very high | Mid–High |
-| [AI Content & Video Creator](roles/ai-content-video-creator.md) | Low | Low | Easy–Medium | 2–4 months | High | Very high | Mid |
-
-### Safety & governance
-
-Roles that test, govern and make AI trustworthy.
-
-| Role | Coding | Maths | Difficulty | Time to job-ready | Demand | Remote | Salary* |
-|---|---|---|---|---|---|---|---|
-| [AI Safety & Alignment Researcher](roles/ai-safety-alignment-researcher.md) | High | High | Very hard | 12–36 months | Medium | Medium | Very high |
-| [AI Ethics, Policy & Compliance Specialist](roles/ai-ethics-policy-compliance-specialist.md) | Low–Medium | Low | Medium–Hard | 6–12 months | High | High | High |
-| [AI QA, Evaluation & Red Teamer](roles/ai-qa-evaluation-red-teamer.md) | Medium | Low–Medium | Medium–Hard | 4–9 months | High | High | Mid–High |
-
-### Industry specialists
-
-AI roles inside a regulated or specialised industry, where domain knowledge is half the job.
-
-| Role | Coding | Maths | Difficulty | Time to job-ready | Demand | Remote | Salary* |
-|---|---|---|---|---|---|---|---|
-| [Healthcare AI Specialist](roles/healthcare-ai-specialist.md) | Medium–High | Medium | Hard | 9–18 months | High | Medium | High |
-| [Finance AI Specialist](roles/finance-ai-specialist.md) | Medium–High | Medium–High | Hard | 9–18 months | High | Medium–High | High |
-| [Legal AI Specialist](roles/legal-ai-specialist.md) | Medium | Low–Medium | Medium–Hard | 6–12 months | Medium–High | High | High |
-| [Education AI Specialist](roles/education-ai-specialist.md) | Low–Medium | Low | Medium | 4–9 months | Medium–High | High | Mid–High |
-| [Cybersecurity AI Engineer](roles/cybersecurity-ai-engineer.md) | High | Medium | Hard | 9–18 months | High | High | High |
-| [Autonomous Vehicles Engineer](roles/autonomous-vehicles-engineer.md) | High | High | Very hard | 12–24 months | Medium–High | Low–Medium | Very high |
-
-\* Salary is a **broad relative label** (Entry → Very high) compared with other AI roles, not a figure. Pay varies widely by country, city, industry and experience; every role page explains this and links to [our evidence rules](docs/how-we-curate.md#salary-and-demand-evidence). Time estimates assume consistent, project-based study.
+<details>
+<summary><strong>How sources are curated and verified</strong> — click to expand</summary>
 
 ## How sources are curated and verified
 
@@ -126,14 +74,24 @@ AI roles inside a regulated or specialised industry, where domain knowledge is h
 - Salary and demand are labelled broadly and dated, never invented as precise figures.
 - Full rules: [How we curate](docs/how-we-curate.md).
 
+</details>
+
+<details>
+<summary><strong>Status & roadmap</strong> — click to expand</summary>
+
 ## Status & roadmap
 
 - **v1 (2026-12-22):** 38 structured role guides, shared foundations, source bank, contribution system and structured data.
-- **Refinement pass 1 (2026-12-22):** six flagship roles deepened to v2 with role-specific roadmaps, projects, interview preparation and verified sources — [AI Engineer](roles/ai-engineer.md), [LLM Engineer](roles/llm-engineer.md), [Machine Learning Engineer](roles/machine-learning-engineer.md), [Generative AI Engineer](roles/generative-ai-engineer.md), [AI Agent Developer](roles/ai-agent-developer.md) and [Data Scientist](roles/data-scientist.md). Full link audit completed; shared sources promoted into the source bank so nothing is listed twice.
+- **Refinement pass 1 (2026-12-22):** six flagship roles deepened to v2 with role-specific roadmaps, projects, interview preparation and verified sources — [AI Engineer](roles/building-models/ai-engineer.md), [LLM Engineer](roles/building-models/llm-engineer.md), [Machine Learning Engineer](roles/building-models/machine-learning-engineer.md), [Generative AI Engineer](roles/building-models/generative-ai-engineer.md), [AI Agent Developer](roles/product-engineering/ai-agent-developer.md) and [Data Scientist](roles/data/data-scientist.md). Full link audit completed; shared sources promoted into the source bank so nothing is listed twice.
 - **Completion pass (2026-12-22): all 38 roles are now v2-deepened** to the same standard — role-specific day-to-day work, proficiency-barred skills, checkpoint roadmaps, projects with acceptance criteria, interview preparation, freelance offers, and roughly 12–14 verified role-specific sources per guide (532 unique external sources repo-wide, none listed twice). Every page carries its status and last-reviewed date; dated sources are flagged rather than hidden.
-- **Perfection audit 1 (2026-12-22):** all 532 external URLs re-checked live (482 returned 200; most of the rest are bot-blocked official pages verified alive by search/fetch; 2 truly dead links replaced — Guardrails docs and the BDD100K download portal), 17+ redirected URLs canonicalised, versioned docs moved to current/latest (Ray, Prometheus, Stable Baselines3, LeRobot), Stanford AI Index and UK Judiciary guidance updated to their newest editions, 26 verified sources added to the thinnest roles, and every roadmap strengthened against roadmap.sh (see the [source bank](shared/source-bank.md#roadmaps)): 8 roles link their exact visual roadmap, 7 link a labelled closest match, 23 honestly state no dedicated map exists yet; 14 roadmaps gained a detail-check subsection. Now 574 unique external URLs, zero duplicates, 1,396 internal links checked clean.
+- **Perfection audit 1 (2026-12-22):** all 532 external URLs re-checked live (482 returned 200; most of the rest are bot-blocked official pages verified alive by search/fetch; 2 truly dead links replaced — Guardrails docs and the BDD100K download portal), 17+ redirected URLs canonicalised, versioned docs moved to current/latest (Ray, Prometheus, Stable Baselines3, LeRobot), Stanford AI Index and UK Judiciary guidance updated to their newest editions, 26 verified sources added to the thinnest roles, and every roadmap strengthened against roadmap.sh (see the [source bank](shared/sources/roadmaps.md#roadmaps)): 8 roles link their exact visual roadmap, 7 link a labelled closest match, 23 honestly state no dedicated map exists yet; 14 roadmaps gained a detail-check subsection. Now 574 unique external URLs, zero duplicates, 1,396 internal links checked clean.
 - Next: weekly perfection maintenance (link checks, stale/missing content, new sources), translations, and a searchable website generated from [`data/roles.json`](data/roles.json).
 - Changes are recorded in the [changelog](CHANGELOG.md).
+
+</details>
+
+<details>
+<summary><strong>FAQ</strong> — click to expand</summary>
 
 ## FAQ
 
@@ -146,6 +104,8 @@ AI roles inside a regulated or specialised industry, where domain knowledge is h
 **Can I reuse this guide?** Yes — see [License](#license). Attribution required.
 
 **How do I suggest a role or resource?** See [Contributing](#contributing).
+
+</details>
 
 ## Contributing
 

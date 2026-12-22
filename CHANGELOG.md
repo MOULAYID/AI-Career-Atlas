@@ -2,6 +2,14 @@
 
 All notable changes to AI Career Atlas are recorded here.
 
+## Readability reorganization — 2026-12-22
+
+- Roles moved from a flat `roles/` folder into 6 category folders (`roles/building-models/`, `roles/data/`, `roles/product-engineering/`, `roles/business-applied/`, `roles/safety-governance/`, `roles/industry-specialists/`), each with a landing page: who the category is for, how its roles relate, role table, suggested entry role.
+- README slimmed into a front door (category map with counts, start-here paths, contents); the 6 full comparison tables moved unchanged to `docs/compare-all-roles.md`; curation, status and FAQ kept in collapsible sections.
+- Every role page: breadcrumb (Atlas › Category › Role), contents list, roadmap checkpoints as tickable checkboxes, and long secondary sections (learning sources, jobs/CV/interviews, freelance, common mistakes) collapsed behind expanders so the decision card, day-to-day, skills and roadmap read first.
+- Source bank split by type into `shared/sources/` (courses, YouTube, books, docs, data, research, governance, blogs & newsletters, roadmaps, communities); `shared/source-bank.md` is now the index. Each external source still listed exactly once.
+- No content removed: external URL set identical before/after (574 unique, 0 duplicates); 2,176 internal links re-checked clean after the move.
+
 ## Perfection audit 1 — 2026-12-22
 
 - Re-checked all 532 external URLs live: 482 returned HTTP 200; 25 bot-blocked (403/429), 8 timeouts and several apparent 404s were verified alive via official search/fetch evidence (FDA, NIST, FTC, Kaggle, Edutopia, McKinsey, UNESCO and others) and kept. Only 2 links were truly dead and were replaced with verified official equivalents: Guardrails AI docs → official GitHub repo; BDD100K download portal → official toolkit repo (portal retired, noted in-page). Papers With Code now redirects to Hugging Face Papers, so that entry was rewritten; Exponent → Aced rebrand updated.

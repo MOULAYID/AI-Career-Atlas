@@ -14,19 +14,19 @@
 - Variables, functions, classes, files, errors, virtual environments, pip/uv-style dependency management.
 - Reading other people's code and debugging with prints, breakpoints and tests.
 - Checkpoint: you can write a small script that reads a CSV, transforms it, and writes a report — without copying a tutorial line by line.
-- Sources: [Source bank — Courses](source-bank.md#courses), [Python documentation](source-bank.md#official-docs).
+- Sources: [Source bank — Courses](sources/courses.md#courses), [Python documentation](sources/docs.md#official-docs).
 
 ## Git & GitHub
 
 - Clone, branch, commit, pull request, resolve a simple conflict, write a README someone else can follow.
 - Checkpoint: your project is on GitHub with a README, requirements and one screenshot or result table.
-- Sources: [Git documentation](source-bank.md#official-docs).
+- Sources: [Git documentation](sources/docs.md#official-docs).
 
 ## SQL & data basics
 
 - SELECT, WHERE, JOIN, GROUP BY, window functions, NULL handling, primary/foreign keys.
 - Checkpoint: you can answer a business question from three joined tables and explain every join.
-- Sources: [Source bank — Data](source-bank.md#data), [Kaggle Learn](source-bank.md#courses).
+- Sources: [Source bank — Data](sources/data.md#data), [Kaggle Learn](sources/courses.md#courses).
 
 ## Maths for ML (only what your role needs)
 
@@ -34,25 +34,25 @@
 - **Probability & statistics:** distributions, expectation, variance, Bayes' rule, confidence intervals, p-values and their limits.
 - **Calculus:** derivatives, gradients, chain rule — enough to understand backpropagation and gradient descent.
 - Checkpoint: you can explain, in plain words, what gradient descent does and why a model can overfit.
-- Sources: [3Blue1Brown and StatQuest](source-bank.md#youtube), [Deep Learning book](source-bank.md#books).
+- Sources: [3Blue1Brown and StatQuest](sources/youtube.md#youtube), [Deep Learning book](sources/books.md#books).
 
 ## Machine-learning basics
 
 - Supervised vs unsupervised, train/validation/test, leakage, baselines, precision/recall, ROC/PR curves, calibration, drift.
 - Checkpoint: given a new problem, you choose a metric and a dumb baseline before choosing a model.
-- Sources: [Source bank — Courses](source-bank.md#courses), [scikit-learn](source-bank.md#official-docs).
+- Sources: [Source bank — Courses](sources/courses.md#courses), [scikit-learn](sources/docs.md#official-docs).
 
 ## LLM & GenAI basics
 
 - Tokens, context windows, temperature, system/user prompts, structured output, embeddings, retrieval, tool calling, hallucination, prompt injection.
 - Checkpoint: you can build a small LLM feature with an evaluation set and name its top three failure modes.
-- Sources: [Hugging Face Learn](source-bank.md#courses), [official API docs](source-bank.md#official-docs).
+- Sources: [Hugging Face Learn](sources/courses.md#courses), [official API docs](sources/docs.md#official-docs).
 
 ## APIs, deployment & cloud basics
 
 - HTTP, JSON, authentication, environment variables and secrets, Docker, logs, basic CI.
 - Checkpoint: your project runs from a fresh clone using only its README, with secrets kept out of the repo.
-- Sources: [Docker documentation](source-bank.md#official-docs).
+- Sources: [Docker documentation](sources/docs.md#official-docs).
 
 ## Communication & portfolio
 

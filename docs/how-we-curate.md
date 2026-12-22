@@ -10,7 +10,7 @@ A source is included only if it is:
 2. **Useful for a named role or foundation** — not merely popular.
 3. **Tagged** — cost, level, language, approximate time, and why it is included.
 4. **Honest about cost** — free, free-to-audit, freemium and paid are different things and are labelled as such.
-5. **Listed once** — in [shared/source-bank.md](../shared/source-bank.md); role pages link to it.
+5. **Listed once** — in the [source bank](../shared/source-bank.md) (`shared/sources/`, split by type); role pages link to the section holding each source.
 
 We prefer a short list of excellent sources over a long list of everything.
 Beginners drown in link dumps; a guide must choose.

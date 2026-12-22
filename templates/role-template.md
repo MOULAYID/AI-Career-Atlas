@@ -1,7 +1,7 @@
 # <Role Title>
 
 > Category: **<Category>** · Status: **v1 — solid structured guide, deepening in progress** · Last reviewed: YYYY-MM-DD
-> [← Back to the Atlas index](../README.md) · [Foundations](../shared/foundations.md) · [Source bank](../shared/source-bank.md) · [Contribute](../CONTRIBUTING.md)
+> Breadcrumb pattern (as in existing role pages): Atlas index › Category › Role title · Foundations · Source bank · Contribute — copy the exact relative links from a neighbouring role page in the same category folder.
 
 ## Quick decision card
 
@@ -35,7 +35,7 @@
 - Fastest path:
 - Deep path:
 ## Learning sources
-<Link source-bank sections; add role-specific sources to the bank first, tagged cost/level/language/time/why.>
+<Link source-bank sections; add role-specific sources to the correct shared/sources/ file first, tagged cost/level/language/time/why.>
 ## Tools & stack
 ## Projects to build
 <Beginner / intermediate / portfolio, and what each proves.>
@@ -46,3 +46,5 @@
 ## Career progression
 ## Common mistakes
 ## Status & contributing
+
+<!-- Pattern notes: role files live in roles/<category-slug>/; keep the Contents list, breadcrumb, checkpoint checkboxes (- [ ] ✅ Checkpoint) and details-expander wrapping for Learning sources / Jobs, CV & interviews / Freelance & business angle / Common mistakes, matching existing role pages. -->

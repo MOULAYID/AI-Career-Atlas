@@ -19,7 +19,7 @@
         "models",
         "deployment"
       ],
-      "path": "roles/machine-learning-engineer.md",
+      "path": "roles/building-models/machine-learning-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -39,7 +39,7 @@
         "api",
         "genai"
       ],
-      "path": "roles/ai-engineer.md",
+      "path": "roles/building-models/ai-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -58,7 +58,7 @@
         "pytorch",
         "neural-networks"
       ],
-      "path": "roles/deep-learning-engineer.md",
+      "path": "roles/building-models/deep-learning-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -77,7 +77,7 @@
         "papers",
         "maths"
       ],
-      "path": "roles/ai-research-scientist.md",
+      "path": "roles/building-models/ai-research-scientist.md",
       "status": "v2-deepened"
     },
     {
@@ -96,7 +96,7 @@
         "text",
         "transformers"
       ],
-      "path": "roles/nlp-engineer.md",
+      "path": "roles/building-models/nlp-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -115,7 +115,7 @@
         "images",
         "opencv"
       ],
-      "path": "roles/computer-vision-engineer.md",
+      "path": "roles/building-models/computer-vision-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -134,7 +134,7 @@
         "audio",
         "voice"
       ],
-      "path": "roles/speech-audio-ai-engineer.md",
+      "path": "roles/building-models/speech-audio-ai-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -153,7 +153,7 @@
         "llm",
         "creative"
       ],
-      "path": "roles/generative-ai-engineer.md",
+      "path": "roles/building-models/generative-ai-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -172,7 +172,7 @@
         "fine-tuning",
         "rag"
       ],
-      "path": "roles/llm-engineer.md",
+      "path": "roles/building-models/llm-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -191,7 +191,7 @@
         "agents",
         "simulation"
       ],
-      "path": "roles/reinforcement-learning-engineer.md",
+      "path": "roles/building-models/reinforcement-learning-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -210,7 +210,7 @@
         "ros",
         "perception"
       ],
-      "path": "roles/robotics-ai-engineer.md",
+      "path": "roles/building-models/robotics-ai-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -229,7 +229,7 @@
         "statistics",
         "experiments"
       ],
-      "path": "roles/data-scientist.md",
+      "path": "roles/data/data-scientist.md",
       "status": "v2-deepened"
     },
     {
@@ -248,7 +248,7 @@
         "sql",
         "dashboards"
       ],
-      "path": "roles/data-analyst.md",
+      "path": "roles/data/data-analyst.md",
       "status": "v2-deepened"
     },
     {
@@ -267,7 +267,7 @@
         "pipelines",
         "sql"
       ],
-      "path": "roles/data-engineer.md",
+      "path": "roles/data/data-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -286,7 +286,7 @@
         "rlhf",
         "data-quality"
       ],
-      "path": "roles/data-annotation-ai-trainer.md",
+      "path": "roles/data/data-annotation-ai-trainer.md",
       "status": "v2-deepened"
     },
     {
@@ -305,7 +305,7 @@
         "strategy",
         "genai"
       ],
-      "path": "roles/ai-product-manager.md",
+      "path": "roles/product-engineering/ai-product-manager.md",
       "status": "v2-deepened"
     },
     {
@@ -324,7 +324,7 @@
         "cloud",
         "enterprise"
       ],
-      "path": "roles/ai-solutions-architect.md",
+      "path": "roles/product-engineering/ai-solutions-architect.md",
       "status": "v2-deepened"
     },
     {
@@ -343,7 +343,7 @@
         "workflows",
         "no-code"
       ],
-      "path": "roles/ai-automation-engineer.md",
+      "path": "roles/product-engineering/ai-automation-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -362,7 +362,7 @@
         "llm",
         "writing"
       ],
-      "path": "roles/prompt-engineer.md",
+      "path": "roles/product-engineering/prompt-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -381,7 +381,7 @@
         "llm",
         "tools"
       ],
-      "path": "roles/ai-agent-developer.md",
+      "path": "roles/product-engineering/ai-agent-developer.md",
       "status": "v2-deepened"
     },
     {
@@ -400,7 +400,7 @@
         "search",
         "embeddings"
       ],
-      "path": "roles/rag-search-engineer.md",
+      "path": "roles/product-engineering/rag-search-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -419,7 +419,7 @@
         "deployment",
         "devops"
       ],
-      "path": "roles/mlops-engineer.md",
+      "path": "roles/product-engineering/mlops-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -438,7 +438,7 @@
         "infrastructure",
         "llm"
       ],
-      "path": "roles/ai-platform-engineer.md",
+      "path": "roles/product-engineering/ai-platform-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -457,7 +457,7 @@
         "saas",
         "web"
       ],
-      "path": "roles/ai-full-stack-developer.md",
+      "path": "roles/product-engineering/ai-full-stack-developer.md",
       "status": "v2-deepened"
     },
     {
@@ -476,7 +476,7 @@
         "business",
         "strategy"
       ],
-      "path": "roles/ai-consultant.md",
+      "path": "roles/business-applied/ai-consultant.md",
       "status": "v2-deepened"
     },
     {
@@ -495,7 +495,7 @@
         "adoption",
         "training"
       ],
-      "path": "roles/ai-transformation-specialist.md",
+      "path": "roles/business-applied/ai-transformation-specialist.md",
       "status": "v2-deepened"
     },
     {
@@ -514,7 +514,7 @@
         "demos",
         "pre-sales"
       ],
-      "path": "roles/ai-sales-engineer.md",
+      "path": "roles/business-applied/ai-sales-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -533,7 +533,7 @@
         "content",
         "growth"
       ],
-      "path": "roles/ai-marketing-specialist.md",
+      "path": "roles/business-applied/ai-marketing-specialist.md",
       "status": "v2-deepened"
     },
     {
@@ -552,7 +552,7 @@
         "video",
         "creative"
       ],
-      "path": "roles/ai-content-video-creator.md",
+      "path": "roles/business-applied/ai-content-video-creator.md",
       "status": "v2-deepened"
     },
     {
@@ -571,7 +571,7 @@
         "alignment",
         "research"
       ],
-      "path": "roles/ai-safety-alignment-researcher.md",
+      "path": "roles/safety-governance/ai-safety-alignment-researcher.md",
       "status": "v2-deepened"
     },
     {
@@ -590,7 +590,7 @@
         "governance",
         "ethics"
       ],
-      "path": "roles/ai-ethics-policy-compliance-specialist.md",
+      "path": "roles/safety-governance/ai-ethics-policy-compliance-specialist.md",
       "status": "v2-deepened"
     },
     {
@@ -609,7 +609,7 @@
         "red-teaming",
         "qa"
       ],
-      "path": "roles/ai-qa-evaluation-red-teamer.md",
+      "path": "roles/safety-governance/ai-qa-evaluation-red-teamer.md",
       "status": "v2-deepened"
     },
     {
@@ -628,7 +628,7 @@
         "medical",
         "regulated"
       ],
-      "path": "roles/healthcare-ai-specialist.md",
+      "path": "roles/industry-specialists/healthcare-ai-specialist.md",
       "status": "v2-deepened"
     },
     {
@@ -647,7 +647,7 @@
         "fintech",
         "risk"
       ],
-      "path": "roles/finance-ai-specialist.md",
+      "path": "roles/industry-specialists/finance-ai-specialist.md",
       "status": "v2-deepened"
     },
     {
@@ -666,7 +666,7 @@
         "documents",
         "rag"
       ],
-      "path": "roles/legal-ai-specialist.md",
+      "path": "roles/industry-specialists/legal-ai-specialist.md",
       "status": "v2-deepened"
     },
     {
@@ -685,7 +685,7 @@
         "edtech",
         "tutoring"
       ],
-      "path": "roles/education-ai-specialist.md",
+      "path": "roles/industry-specialists/education-ai-specialist.md",
       "status": "v2-deepened"
     },
     {
@@ -704,7 +704,7 @@
         "cyber",
         "llm-security"
       ],
-      "path": "roles/cybersecurity-ai-engineer.md",
+      "path": "roles/industry-specialists/cybersecurity-ai-engineer.md",
       "status": "v2-deepened"
     },
     {
@@ -723,7 +723,7 @@
         "perception",
         "simulation"
       ],
-      "path": "roles/autonomous-vehicles-engineer.md",
+      "path": "roles/industry-specialists/autonomous-vehicles-engineer.md",
       "status": "v2-deepened"
     }
   ]

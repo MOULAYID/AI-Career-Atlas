@@ -13,7 +13,7 @@ Thank you for helping learners everywhere. Quality and honesty beat volume.
 ## Rules that keep the atlas trustworthy
 
 1. **No invented links, courses, books, salaries or statistics.** Link only sources you opened and checked; prefer official documentation and primary sources.
-2. **No duplicates.** External sources live once in [shared/source-bank.md](shared/source-bank.md); role pages link to its sections. Shared basics live in [shared/foundations.md](shared/foundations.md).
+2. **No duplicates.** External sources live once in the [source bank](shared/source-bank.md) (`shared/sources/`, split by type); role pages link to the section holding each source. Shared basics live in [shared/foundations.md](shared/foundations.md).
 3. **Tag every source:** cost (free/paid), level, language, approximate time, and one line on why it is included.
 4. **No affiliate links** and no undisclosed self-promotion. If you made the resource, say so in the pull request.
 5. **Salary/demand honesty:** broad, dated labels with evidence, never precise invented figures. See [docs/how-we-curate.md](docs/how-we-curate.md).
