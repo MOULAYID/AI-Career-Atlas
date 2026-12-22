@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared foundations — AI Career Atlas</title>
+<meta name="description" content="Shared foundations: part of AI Career Atlas, a free open-source map of 38 AI careers.">
+<style>
+:root{--bg:#f7f7f4;--surface:#fff;--text:#17201b;--muted:#5b6a61;--line:#d9ded8;
+--accent:#0b6e4f;--accent-soft:#e2f2ea;--focus:#b25f00;--shadow:0 10px 30px rgba(20,40,30,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#101613;--surface:#18201b;--text:#edf3ee;
+--muted:#a9b8ad;--line:#2c3830;--accent:#55c79a;--accent-soft:#17352a;--focus:#ffb454;
+--shadow:0 10px 30px rgba(0,0,0,.3)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);
+font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:880px;margin:auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--surface)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:800;color:var(--text);text-decoration:none;font-size:1.05rem;margin-right:auto}
+nav.site{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem}
+nav.site a{text-decoration:none;font-weight:650}
+.breadcrumb{color:var(--muted);font-size:.9rem;margin:22px 0 0}
+.breadcrumb a{text-decoration:none}
+main{padding:10px 0 40px}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.12;margin:.4em 0 .5em}
+h2{font-size:1.45rem;margin:1.6em 0 .5em;border-top:1px solid var(--line);padding-top:.9em}
+h3{font-size:1.15rem;margin:1.4em 0 .4em}h4{margin:1.2em 0 .4em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid var(--accent);
+background:var(--accent-soft);border-radius:0 12px 12px 0}
+blockquote p{margin:.3em 0}
+code{background:var(--accent-soft);border-radius:6px;padding:.1em .35em;font-size:.92em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+padding:16px;overflow-x:auto}pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;width:100%;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;border-top:1px solid var(--line);padding:9px 12px;vertical-align:top}
+thead th{border-top:none;background:var(--accent-soft)}
+ul.task-list{list-style:none;padding-left:.2em}
+li{margin:.3em 0}details{margin:1em 0;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+summary{cursor:pointer;font-weight:700;padding:8px 0}
+details h2{border-top:none;padding-top:.2em}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+img{max-width:100%}
+footer.site{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html">AI Career Atlas</a>
+<nav class="site" aria-label="Site"><a href="../index.html">All roles</a><a href="../docs/compare-all-roles.html">Compare</a><a href="foundations.html">Foundations</a><a href="source-bank.html">Source bank</a><a href="../CONTRIBUTING.html">Contribute</a><a href="https://github.com/MOULAYID/AI-Career-Atlas">GitHub repo</a></nav>
+</div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Atlas home</a> › Shared › <span aria-current="page">Shared foundations</span></nav>
+<main>
+<h1 id="shared-foundations">Shared foundations</h1>
+<blockquote><p>Listed once, linked from every role page. Do only the foundations your target role needs — the role page says which. Last reviewed: 2026-12-22.</p></blockquote>
+<h2 id="how-to-use-this-page">How to use this page</h2>
+<ol><li>Open your role page and check its <strong>Prerequisites</strong> section.</li><li>Work the matching blocks below in order.</li><li>Stop when you meet the checkpoint; depth belongs in the role roadmap.</li></ol>
+<h2 id="python--coding">Python &amp; coding</h2>
+<ul><li>Variables, functions, classes, files, errors, virtual environments, pip/uv-style dependency management.</li><li>Reading other people&#x27;s code and debugging with prints, breakpoints and tests.</li><li>Checkpoint: you can write a small script that reads a CSV, transforms it, and writes a report — without copying a tutorial line by line.</li><li>Sources: <a href="sources/courses.html#courses">Source bank — Courses</a>, <a href="sources/docs.html#official-docs">Python documentation</a>.</li></ul>
+<h2 id="git--github">Git &amp; GitHub</h2>
+<ul><li>Clone, branch, commit, pull request, resolve a simple conflict, write a README someone else can follow.</li><li>Checkpoint: your project is on GitHub with a README, requirements and one screenshot or result table.</li><li>Sources: <a href="sources/docs.html#official-docs">Git documentation</a>.</li></ul>
+<h2 id="sql--data-basics">SQL &amp; data basics</h2>
+<ul><li>SELECT, WHERE, JOIN, GROUP BY, window functions, NULL handling, primary/foreign keys.</li><li>Checkpoint: you can answer a business question from three joined tables and explain every join.</li><li>Sources: <a href="sources/data.html#data">Source bank — Data</a>, <a href="sources/courses.html#courses">Kaggle Learn</a>.</li></ul>
+<h2 id="maths-for-ml-only-what-your-role-needs">Maths for ML (only what your role needs)</h2>
+<ul><li><strong>Linear algebra:</strong> vectors, matrices, dot products, what an embedding is.</li><li><strong>Probability &amp; statistics:</strong> distributions, expectation, variance, Bayes&#x27; rule, confidence intervals, p-values and their limits.</li><li><strong>Calculus:</strong> derivatives, gradients, chain rule — enough to understand backpropagation and gradient descent.</li><li>Checkpoint: you can explain, in plain words, what gradient descent does and why a model can overfit.</li><li>Sources: <a href="sources/youtube.html#youtube">3Blue1Brown and StatQuest</a>, <a href="sources/books.html#books">Deep Learning book</a>.</li></ul>
+<h2 id="machine-learning-basics">Machine-learning basics</h2>
+<ul><li>Supervised vs unsupervised, train/validation/test, leakage, baselines, precision/recall, ROC/PR curves, calibration, drift.</li><li>Checkpoint: given a new problem, you choose a metric and a dumb baseline before choosing a model.</li><li>Sources: <a href="sources/courses.html#courses">Source bank — Courses</a>, <a href="sources/docs.html#official-docs">scikit-learn</a>.</li></ul>
+<h2 id="llm--genai-basics">LLM &amp; GenAI basics</h2>
+<ul><li>Tokens, context windows, temperature, system/user prompts, structured output, embeddings, retrieval, tool calling, hallucination, prompt injection.</li><li>Checkpoint: you can build a small LLM feature with an evaluation set and name its top three failure modes.</li><li>Sources: <a href="sources/courses.html#courses">Hugging Face Learn</a>, <a href="sources/docs.html#official-docs">official API docs</a>.</li></ul>
+<h2 id="apis-deployment--cloud-basics">APIs, deployment &amp; cloud basics</h2>
+<ul><li>HTTP, JSON, authentication, environment variables and secrets, Docker, logs, basic CI.</li><li>Checkpoint: your project runs from a fresh clone using only its README, with secrets kept out of the repo.</li><li>Sources: <a href="sources/docs.html#official-docs">Docker documentation</a>.</li></ul>
+<h2 id="communication--portfolio">Communication &amp; portfolio</h2>
+<ul><li>Write the problem, method, result, limits and next step for every project.</li><li>Show failure cases. Honest limits build more trust than perfect demos.</li><li>Checkpoint: a stranger understands your best project in 10 minutes without asking you anything.</li></ul>
+</main>
+</div>
+<footer class="site"><div class="wrap">
+<p><strong>AI Career Atlas</strong> · Content licensed
+<a href="https://github.com/MOULAYID/AI-Career-Atlas/blob/main/LICENSE">CC BY 4.0</a> · Last updated 2026-12-22 ·
+<a href="https://github.com/MOULAYID/AI-Career-Atlas/blob/main/shared/foundations.md">Edit / view source on GitHub</a></p>
+<p>Salary, demand and remote labels are qualitative comparisons between roles,
+not market statistics — always check current listings for your country, city and experience.</p>
+</div></footer>
+</body>
+</html>

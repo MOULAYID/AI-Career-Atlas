@@ -2,6 +2,13 @@
 
 All notable changes to AI Career Atlas are recorded here.
 
+## Website is now a full docs site — 2026-12-22
+
+- The website no longer sends readers to GitHub after the first page: `scripts/build-site.py` now also generates an HTML page for every content Markdown file — all 38 role guides, the 6 category landing pages, shared foundations, the source bank and its 10 sections, the comparison and curation pages, and Contributing (59 pages + the home page). Internal links are rewritten to the local pages with anchors preserved (GitHub-style heading ids); GitHub remains only as a secondary "edit / view source" link and for files with no page (templates, issue templates, licence).
+- Home page cards, category cards, header links and the compare tray now point to the local guide pages; search, filters, sort and compare are unchanged. Each content page carries the site header/nav, a breadcrumb, and the CC BY footer; same inline CSS family, dark/light, responsive, no external assets.
+- The generator is dependency-free (its own Markdown converter for this repo's Markdown: headings, tables, nested/task lists, blockquotes, collapsible sections, fenced code) and deterministic: one command, `python3 scripts/build-site.py`, rebuilds the home page and all 59 content pages.
+- Verified locally: 2,622 internal links/anchors crawled across the 60 HTML files, 0 broken; all 38 role pages render their decision card and roadmap (195 checkpoint checkboxes, matching the Markdown); no Markdown content changed and the 574 verified external sources are untouched.
+
 ## Website (GitHub Pages) — 2026-12-22
 
 - Added a public website at https://moulayid.github.io/AI-Career-Atlas/ : a single self-contained `index.html` at the repo root (inline CSS/JS only, no external assets, works offline), generated from `data/roles.json` by `scripts/build-site.py` so weekly maintenance can regenerate it after data changes.

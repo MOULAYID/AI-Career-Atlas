@@ -4,7 +4,7 @@
 
 `License: CC BY 4.0` · `38 role guides` · `6 categories` · `574 verified sources, none listed twice` · `PRs welcome`
 
-🌐 **Website:** https://moulayid.github.io/AI-Career-Atlas/ — search, filter and compare all 38 roles.
+🌐 **Website:** https://moulayid.github.io/AI-Career-Atlas/ — search, filter and compare all 38 roles, and read every guide on the site.
 
 For students, career changers, developers moving into AI, non-coders who want an AI-adjacent career, freelancers, and founders. Each guide has a decision card, skills map, checkpoint roadmap, free/fastest/deep learning paths, curated sources, projects, interview preparation and a freelance/business angle.
 
