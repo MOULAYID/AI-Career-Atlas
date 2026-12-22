@@ -1,152 +1,238 @@
 # AI Consultant
 
-> Category: **Business & applied** · Status: **v1 — solid structured guide, deepening in progress** · Last reviewed: 2026-12-22
+> Category: **Business & applied** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
 > [← Back to the Atlas index](../README.md) · [Foundations](../shared/foundations.md) · [Source bank](../shared/source-bank.md) · [Contribute](../CONTRIBUTING.md)
 
 ## Quick decision card
 
-Helps organisations find valuable, feasible AI use cases, then scopes, pilots and measures them. Sells outcomes and judgement, not just tools.
+Helps organisations find valuable, feasible AI use cases, then scopes, pilots and measures them. Sells outcomes and judgement, not just tools: which problems are worth solving with AI, what "good enough" looks like, what it will cost to run, what could go wrong, and how everyone will know whether it worked.
 
 | Question | Answer |
 |---|---|
-| Best for | People who enjoy the core work above and want high demand with high remote potential. |
-| Not for you if | You dislike the day-to-day work below, or need a guaranteed job in a few weeks — no honest guide can promise that. |
-| Coding level | Low–Medium |
-| Maths level | Low |
-| Difficulty | Medium–Hard |
-| Realistic time to job-ready | 6–12 months (faster with domain experience) of consistent, project-based study (faster with relevant prior experience) |
+| Best for | People with a business, operations, product or domain background who like ambiguous problems, stakeholder interviews, numbers with caveats, and saying "don't build that" as often as "build this". |
+| Not for you if | You want to write production code all day, avoid clients and workshops, or need a guaranteed job in a few weeks — this role is bought on trust and evidence, and both take time to accumulate. |
+| Coding level | Low–Medium — enough to prototype, query data, read an API response and judge feasibility; you rarely own production systems. |
+| Maths level | Low — estimation, percentages, base rates, simple ROI and sensitivity analysis; statistics literacy matters more than calculus. |
+| Difficulty | Medium–Hard — the tools are easy to demo; the judgement, scoping and measurement are the hard part. |
+| Realistic time to job-ready | 6–12 months of consistent, project-based study (faster with domain experience). |
 | Demand | High |
 | Remote potential | High |
 | Salary | **High relative to other AI roles.** Broad label only — pay varies widely by country, city, industry and experience. Check current listings for your market and see [how we handle salary evidence](../docs/how-we-curate.md#salary-and-demand-evidence). |
 | Similar / next roles | [AI Transformation Specialist](ai-transformation-specialist.md), [AI Solutions Architect](ai-solutions-architect.md), [AI Automation Engineer](ai-automation-engineer.md) |
 
+**Consultant vs Transformation Specialist vs Solutions Architect vs Automation Engineer, in one line each:** the Consultant decides *what is worth doing and proves it in a pilot*; the [Transformation Specialist](ai-transformation-specialist.md) makes *the whole organisation actually adopt it* (training, workflows, champions, governance); the [Solutions Architect](ai-solutions-architect.md) designs *the technical system* that will run it at scale; the [Automation Engineer](ai-automation-engineer.md) *builds the workflow* that removes the manual steps. Small engagements blur all four; the deliverables below show where this role's centre of gravity sits.
+
+Honest risk note: "AI consultant" is also the most hype-exposed title in this Atlas. Anyone can rebrand overnight, clients have been burned by demo-led pitches, and generic advice ("use ChatGPT for emails") is rapidly becoming free. The durable version of this role is narrow and evidenced: a domain you understand, pilots with baselines, and the willingness to recommend *against* AI where a form, a rule or a process fix is cheaper.
+
 ## What this role does day to day
 
-- Turns an ambiguous problem into a scoped piece of work with a measurable definition of success.
-- Works with data, models or AI tools — and with the people who will use, buy or be affected by the result.
-- Evaluates quality honestly, documents limits, and iterates from real feedback rather than demo applause.
-- Core craft for this role: business analysis, ai capability literacy, roi estimation, workshops, prototyping.
+- **Discovery interviews:** sit with the people who do the work, not only the people who buy. Map the current process, volumes, error costs, exceptions and the unofficial workarounds. Artifact: process map with volumes and pain points quantified.
+- **Use-case triage:** score candidate use cases on value, feasibility, data readiness, risk and time-to-pilot; kill most of them in writing. Artifact: prioritised backlog with kill reasons, not just a wish list.
+- **Feasibility and data checks:** inspect sample data, test whether documents/APIs/permissions actually exist, run a model on real examples and count failures. Artifact: feasibility note with sample-based evidence.
+- **Pilot design:** define the smallest test that could change the decision — users, baseline, success metric, guardrails, human review, stop criteria. Artifact: one-page pilot charter.
+- **Prototyping:** build or direct a thin prototype (prompt + retrieval over sample docs, extraction into a spreadsheet, a draft-and-approve workflow) to test the riskiest assumption first. Artifact: demo with failure cases shown, not hidden.
+- **Business case:** estimate build/run costs (including human review time), benefits with ranges and assumptions, and the cost of doing nothing. Artifact: ROI model a finance person can argue with.
+- **Vendor/tool evaluation:** compare build vs buy, run the same test set through shortlisted tools, check data-use terms, security and exit costs. Artifact: scored comparison on *your* cases, not vendor slides.
+- **Stakeholder communication:** workshops, steering updates, plain-language explanations of limits ("it drafts; a human approves; here is the error rate we measured").
+- **Handover:** pilot report with measured results, scale-up requirements, risks, and an explicit go / no-go / iterate recommendation.
+
+Typical collaborators: client sponsor and process owners, frontline users, data/IT/security, legal/compliance, an engineer or architect for build feasibility, and a transformation/change lead when adoption — not the pilot — becomes the bottleneck.
 
 ## Skills map
 
-### Must have
-- Business analysis
-- AI capability literacy
-- ROI estimation
-- workshops
-- prototyping
-- change management
+### Must have — and what "good" looks like
+
+- **Business analysis:** process mapping, requirements, stakeholder analysis. "Good" = you can restate a vague request ("AI for customer service") as a scoped problem with volumes, users, exceptions and a measurable outcome.
+- **AI capability literacy:** what LLMs, RAG, agents, classification, forecasting and computer vision can and cannot do; failure modes (hallucination, stale retrieval, prompt injection, silent quality drift). "Good" = you predict where a proposed use case will break before the pilot proves it.
+- **Evaluation thinking:** baselines, golden/test sets, error counting, human-review sampling. "Good" = every claim in your deck traces to a measured sample, with the sample size stated.
+- **ROI and estimation:** cost per task (including review), benefit ranges, sensitivity to adoption and accuracy. "Good" = your model shows which assumption the decision actually hinges on.
+- **Workshop and interview craft:** structured discovery, separating symptoms from causes, managing the loudest voice in the room. "Good" = frontline staff tell you things they did not tell their own managers.
+- **Prototyping fluency:** prompt design, no/low-code tools, spreadsheets, basic APIs and data wrangling. "Good" = you can test a use case on real examples within days, without waiting for an engineering team.
+- **Risk and governance basics:** data privacy, confidentiality, human oversight, when regulation applies. Start from the governance sources in the [source bank](../shared/source-bank.md#governance). "Good" = you flag the legal/security conversation early instead of discovering it at procurement.
 
 ### Should have
-- Prototyping tools, LLM APIs, slide/report tools, automation tools
-- Clear written communication: READMEs, short reports, and explaining limits to non-specialists.
-- Evaluation thinking: baselines, test sets, and knowing when *not* to use AI.
+
+- A domain specialism (healthcare operations, legal workflows, retail, manufacturing, public sector…) — depth here is the main defence against generic competition.
+- Change-management literacy: adoption curves, champions, training needs — enough to hand over cleanly to a [Transformation Specialist](ai-transformation-specialist.md).
+- Technical architecture literacy: APIs, identity/permissions, integration patterns, build-vs-buy trade-offs, enough to challenge a vendor or brief an [architect](ai-solutions-architect.md).
+- Data skills: SQL/spreadsheet analysis, data-quality assessment, reading a dashboard critically.
 
 ### Nice to have
-- Adjacent-role skills from: [AI Transformation Specialist](ai-transformation-specialist.md), [AI Solutions Architect](ai-solutions-architect.md), [AI Automation Engineer](ai-automation-engineer.md).
-- Public writing, open-source contributions, or community teaching in this niche.
+
+- Adjacent-role skills from: [AI Product Manager](ai-product-manager.md), [AI Solutions Architect](ai-solutions-architect.md), [AI Automation Engineer](ai-automation-engineer.md), [Data Analyst](data-analyst.md).
+- Public writing, talks or case studies in your niche; a network that sends you problems before they become job posts.
 
 ### Keywords from real job posts
-`AI consultant, AI strategy, digital transformation`
+
+`AI consultant, GenAI consultant, AI strategy, AI adoption, use-case discovery, AI pilot, proof of concept, ROI, change management, AI transformation, responsible AI`
 
 ## Prerequisites
 
-No heavy maths. Domain knowledge, communication and AI literacy matter most — see [Foundations](../shared/foundations.md). Role-specific starting point: be comfortable with business analysis before the deep stages, or plan to learn it in stage 1.
+- Some exposure to how organisations actually work — operations, product, sales, support, a profession — is worth more here than advanced maths. If you have none, get close to a real workflow first (a job, volunteering, a family business) and study it.
+- AI/LLM basics and evaluation intuition: see [Foundations](../shared/foundations.md), especially LLM & GenAI basics and Communication & portfolio.
+- Spreadsheet fluency and basic data handling; light Python or no-code prototyping helps but is not the gate.
+- Writing: short, structured documents that busy people can act on.
 
 ## Roadmap with checkpoints
 
-### Foundations (weeks 1–4)
+Timings assume ~8–12 focused hours/week. Compress Phase 1 if you already use AI tools professionally; never compress the measurement phases.
 
-- Learn: What AI can and cannot do, prompting well, privacy and disclosure basics, your target industry's workflows.
-- Role focus: apply it to ai consultant problems using the skills and tools below.
-- ✅ Checkpoint: You can spot a valuable use case and a gimmick, and say why.
+### Phase 1 — AI capability literacy (weeks 1–4)
 
-### Core craft (months 2–4)
+- Learn: how LLMs work at a working level, RAG, agents, fine-tuning vs prompting, evaluation, costs/latency, main failure modes and risks.
+- Build: a personal test set of 30+ tasks from one workflow you know; run them through two tools/models and score the outputs.
+- ✅ Checkpoint: You should now be able to explain, without hand-waving, why a demo that works on five examples can still fail in production — and show your own scored examples as evidence.
 
-- Learn: The main deliverables of this role, produced for a real or realistic client/audience.
-- Role focus: apply it to ai consultant problems using the skills and tools below.
-- ✅ Checkpoint: You have before/after evidence, not just output volume.
+### Phase 2 — Business analysis and discovery (months 2–3)
 
-### Depth (months 4–7)
+- Learn: process mapping, stakeholder interviews, requirements, value/feasibility scoring, estimation and ROI modelling.
+- Build: a discovery report on a real or realistic organisation (anonymised): process map, quantified pain points, 8–12 candidate use cases scored, with kill reasons.
+- ✅ Checkpoint: You should now be able to turn "we should use AI" into a prioritised backlog where every item has an owner, a volume, a baseline and a reason it survived triage.
 
-- Learn: Measurement, pricing, stakeholder management, quality control and repeatable process.
-- Role focus: apply it to ai consultant problems using the skills and tools below.
-- ✅ Checkpoint: Your work survives a sceptical client asking 'how do you know it worked?'
+### Phase 3 — Pilots and measurement (months 3–5)
 
-### Portfolio (months 4–8)
+- Learn: pilot design, baselines, golden sets, human-review workflows, guardrails, success/stop criteria, reading vendor claims critically.
+- Build: run one pilot end to end on sample/real data: charter, prototype, measured results, failure taxonomy, go/no-go report.
+- ✅ Checkpoint: You should now be able to state a pilot's result as "X% of cases handled to standard, Y minutes of review per case, top three failure types" — and defend the numbers.
 
-- Learn: Case studies with problem, process, result and lessons; testimonials where possible.
-- Role focus: apply it to ai consultant problems using the skills and tools below.
-- ✅ Checkpoint: A buyer can see exactly what they would get and what it changed.
+### Phase 4 — Domain depth and governance (months 5–8)
+
+- Learn: your chosen sector's workflows, vocabulary, regulation and data constraints; privacy, security review, procurement and vendor evaluation.
+- Build: a sector playbook: typical use cases, data sources, risks, evaluation patterns and reference architecture options.
+- ✅ Checkpoint: You should now be able to walk into a discovery session in your sector and ask the questions that reveal data, permission and adoption problems early.
+
+### Phase 5 — Portfolio and positioning (months 8–10, overlapping)
+
+- Package the three projects below as case studies; write publicly about one measured pilot (including what failed); practise case interviews.
+- ✅ Checkpoint: A prospective client/employer can see, in 10 minutes, a problem you scoped, a pilot you measured and a recommendation you defended — including one where you advised against building.
+
+### Phase 6 — First engagements and specialisation (months 10–12+)
+
+- Take small, fixed-scope work (audit, pilot, vendor evaluation) before selling transformation programmes; deepen the niche that actually buys.
+- ✅ Checkpoint: You should now be able to name your buyer, their recurring expensive problem, and the evidence that your pilot format de-risks it.
 
 ## Three ways to learn this role
 
-- **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) + [YouTube](../shared/source-bank.md#youtube) + official docs, building the three projects below. Cost: your time and possibly small compute/API usage — set spending limits.
-- **Fastest path:** One structured course for this role, then project 2 and 3 with an evaluation set, then targeted interview preparation. Skip theory you cannot yet use.
-- **Deep path:** Add the [books](../shared/source-bank.md#books) and [research](../shared/source-bank.md#research) sources, reproduce a strong public result, and write up what you learned publicly.
+- **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) and [governance](../shared/source-bank.md#governance) + the free reports and newsletter below + your own pilots on real workflows. Cost: time; the scarce input is access to real problems, so borrow them (volunteer, internal projects, a local business).
+- **Fastest path:** One non-technical AI course, one book on AI-and-work, then straight into Project 1 and 2 with measurement discipline. Skip tool tourism.
+- **Deep path:** Add the economics and strategy reading below, a domain specialism, and repeated pilot cycles with published post-mortems.
 
 ## Learning sources
 
-Curated once in the shared source bank (cost, level, language, time and why each source is included):
+Shared foundations are curated once in the [source bank](../shared/source-bank.md) — start with [courses](../shared/source-bank.md#courses), [books](../shared/source-bank.md#books), [governance](../shared/source-bank.md#governance) and [blogs & newsletters](../shared/source-bank.md#blogs--newsletters) there rather than repeating them here. The role-specific sources below were verified on 2026-12-22. Format: cost · level · language · estimated time · why chosen · roadmap phase.
 
-- [Courses sources](../shared/source-bank.md#courses)
-- [Youtube sources](../shared/source-bank.md#youtube)
-- [Blogs Newsletters sources](../shared/source-bank.md#blogs--newsletters)
-- [Communities sources](../shared/source-bank.md#communities)
-- [Governance sources](../shared/source-bank.md#governance)
+### Courses & structured learning
 
-Start with one course and one project. A second course is rarely the bottleneck; evaluated practice is.
+- [AI for Everyone (DeepLearning.AI)](https://www.deeplearning.ai/courses/ai-for-everyone) — paid certificate · beginner, non-technical · English · ~7 hours over 4 modules · Andrew Ng's map of what AI can/can't do, building AI projects and AI in organisations; the fastest shared vocabulary with executives · Phase 1.
+- [Google AI Essentials](https://grow.google/ai-essentials) — paid via Coursera, Google certificate · beginner · English · 5 modules, under ~10 hours · hands-on productivity use cases and responsible-use basics; useful as the "what staff can do today" baseline in client conversations · Phase 1.
+- [OpenAI Academy — expanding learning paths](https://openai.com/index/expanding-openai-academy-with-new-learning-paths/) — free courses with assessed badges · beginner–intermediate · English · ~1–3 hours per course · vendor-run paths for applying AI at work, scoping solutions and leading adoption; useful both for your own fluency and as a model for client enablement — remember it teaches one vendor's stack · Phases 1–2.
+
+### Books
+
+- [*Co-Intelligence* — Ethan Mollick (Portfolio, 2024)](https://www.penguinrandomhouse.com/books/741805/co-intelligence-by-ethan-mollick/) — paid book · all levels · English · 256 pages · the clearest practitioner account of working *with* AI (centaur/cyborg patterns, jagged frontier); directly reusable in workshops · Phases 1–2.
+- [*Prediction Machines*, updated & expanded edition — Agrawal, Gans & Goldfarb (2022)](https://blackwells.co.uk/bookshop/product/Prediction-Machines-by-Ajay-Agrawal-Joshua-Gans-Avi-Goldfarb/9781647824679) — paid book · intermediate · English · ~280 pages · AI as cheap prediction: where value moves, what complements matter, why workflows — not models — decide ROI. Flagged: 2022 edition, pre-dates the current agent wave; the economics still hold · Phases 2, 4.
+
+### Reports & official guidance
+
+- [Stanford HAI — The 2025 AI Index Report](https://hai.stanford.edu/ai-index/2025-ai-index-report) — free · intermediate · English · skim the takeaways, dip into chapters · data-driven view of technical progress, investment, adoption and policy; your antidote to vendor statistics. Flagged: 2025 edition — check for a newer one before quoting figures · Phases 1, 4.
+- [Anthropic Economic Index report: Undercurrents (Dec 2026)](https://www.anthropic.com/document/economic-index-december-2026-report) — free · intermediate · English · ~1 hour skim · evidence on how AI is actually used in work, from a model provider; read as primary data with an obvious interest, and compare against independent sources · Phase 4.
+- [McKinsey — Agentic AI advances (chart, Jan 2026)](https://www.mckinsey.com/featured-insights/charts/agentic-ai-advances) — free · all levels · English · 15 minutes · a small, citable window into enterprise survey findings on agentic AI; useful for calibrating client expectations, not as proof of ROI · Phase 4.
+- [Deloitte — State of Generative AI in the Enterprise](https://www.deloitte.com/uk/en/issues/generative-ai/state-of-generative-ai-in-enterprise.html) — free · all levels · English · 30–60 minutes · enterprise adoption survey series. Flagged as dated (2024 series): use for the shape of adoption barriers, not current numbers · Phase 4.
+- [OECD AI Principles](https://www.oecd.org/en/topics/ai-principles.html) — free · all levels · English (multilingual site) · 30 minutes · the widely referenced principles (adopted 2019, updated 2024) behind many corporate responsible-AI policies; pair with the EU AI Act / NIST AI RMF in the [source bank](../shared/source-bank.md#governance) · Phase 4.
+
+### Practitioner writing & research hubs
+
+- [One Useful Thing — Ethan Mollick](https://www.oneusefulthing.org/) — free with paid tier · all levels · English · weekly, 10 minutes each · experiments and evidence on AI at work and in education, written for practitioners; a steady source of workshop material · Phases 1–6.
+- [MIT Sloan Management Review — Artificial Intelligence and Business Strategy](https://sloanreview.mit.edu/big-ideas/artificial-intelligence-business-strategy) — partly paywalled · intermediate–advanced · English · per article · management research on AI strategy and organisational change, including MIT SMR–BCG enterprise research; slower and more rigorous than vendor blogs · Phases 4–5.
+
+Start with one course, *Co-Intelligence*, and Project 1. Reports are for calibration; measured pilots are what clients pay for.
 
 ## Tools & stack
 
-- Prototyping tools
-- LLM APIs
-- slide/report tools
-- automation tools
+Learn concepts first, then the current tool; names change faster than concepts.
 
-Tool names change faster than concepts. Learn the concept (evaluation, retrieval, deployment, monitoring), then the current tool.
+- **Discovery & analysis:** process-mapping/diagramming tools, spreadsheets for volumes and ROI models, interview notes you can search.
+- **Prototyping:** a frontier chat model, a document-Q&A/RAG tool, no/low-code automation, basic API clients; enough Python/SQL to inspect data.
+- **Evaluation:** a test-set spreadsheet or eval tool, scoring rubrics, human-review sampling sheets.
+- **Delivery:** slide/docs tooling for charters and reports, a shared workspace clients can actually open, versioned deliverables.
 
 ## Projects to build
 
-1. **Beginner — AI opportunity audit for a small business.** Proves the core workflow end to end on clean data.
-2. **Intermediate — Paid pilot with before/after metrics.** Proves you can handle messy data, evaluation and failure analysis.
-3. **Portfolio — AI roadmap + training session.** Proves job-level judgement: scoping, metrics, trade-offs and communication.
+For every project publish (anonymised where needed): problem, baseline, method, sample size, measured result, failure cases, limits and recommendation. That write-up is your evidence.
 
-For every project, publish: problem, data/source, method, baseline, metrics, failure cases, limits, and how to run it. That README is your evidence.
+### 1. Beginner — Use-case triage for one real workflow
 
-## GitHub repos to study
+Pick one organisation or team you can observe (a local business, a club, your own workplace with permission). Interview 3+ people, map one process, and score 8–12 candidate AI use cases.
 
-- Start from the official projects in the [source bank](../shared/source-bank.md#official-docs) for the tools above — read their READMEs, examples and issues before random tutorials.
-- Study one well-documented project in this niche end to end: how they structure code, tests, evaluation and releases.
-- Contribute a small fix or documentation improvement; maintainers' review teaches professional standards fast.
+- Acceptance criteria: process map with volumes/time/error costs; each candidate scored on value, feasibility, data readiness and risk; at least half killed with written reasons (including one "no AI needed" fix); top candidate has an owner, baseline and pilot sketch.
+- Proves to an employer/client: you can find and prioritise problems instead of selling a tool looking for a problem.
+
+### 2. Intermediate — Measured pilot with a go/no-go report
+
+Run the top use case from Project 1 (or equivalent) as a time-boxed pilot on real/sample data with human review.
+
+- Acceptance criteria: pilot charter written before building (users, baseline, metric, guardrails, stop criteria); test set of 30+ representative cases scored before/after; failure taxonomy with counts; cost-per-task including review time; explicit go / no-go / iterate recommendation with scale-up requirements.
+- Proves: you can de-risk an AI investment with evidence — the core hiring/buying signal for this role.
+
+### 3. Portfolio — Vendor/build-vs-buy evaluation on your own test set
+
+Take one use case and evaluate 2–3 options (build with APIs, buy a product, do nothing/process fix) against the same test cases and criteria.
+
+- Acceptance criteria: identical test set and rubric for every option; data-use, security, integration and exit-cost checks documented; total cost model with assumptions and sensitivity; recommendation that names what would change your mind.
+- Proves: independent judgement — you are not a reseller in disguise.
+
+## Public artefacts & case studies to study
+
+Study these as consulting artefacts — structure, evidence, caveats — not as copy-paste sources. (Links above; not repeated here to keep one canonical listing per source.)
+
+- The Stanford AI Index and Anthropic Economic Index: how adoption claims are sourced, sampled and caveated.
+- McKinsey/Deloitte enterprise surveys: how executives frame adoption — and where survey optimism diverges from measured pilots.
+- Mollick's newsletter experiments: how to design a small, honest test of an AI claim and report the failures.
+- OECD AI Principles plus the governance sources in the [source bank](../shared/source-bank.md#governance): the language clients' legal teams will use.
 
 ## Certifications: worth it or skip?
 
-Vendor/product certifications can help credibility with that ecosystem. Client results and case studies usually matter more. Skip certificates that teach only button-clicking.
+Mostly skip generic "AI consultant" certificates — clients buy evidence, references and domain knowledge. A cloud/vendor AI certification is worth it only when target employers (consultancies, partners) explicitly require it for staffing or partner status, and only on the stack your clients use. A recognised change-management or project credential can help for transformation-adjacent roles; it does not substitute for a measured pilot.
 
 ## Jobs, CV & interviews
 
-- Search job boards and company pages with: `AI consultant, AI strategy, digital transformation`. Read 20 real postings and tally repeated requirements — that tally is your personal syllabus.
-- CV: lead with projects and measured results, mirror the posting's keywords honestly, link your GitHub/portfolio, and cut skills you cannot discuss.
-- Interviews: Expect: how you find use cases, estimate ROI honestly, handle a sceptical stakeholder, quality-control AI output, and an example with measured results.
+- Search with: `AI consultant, GenAI consultant, AI strategy consultant, AI adoption lead`. Read 20 real postings and tally repeated requirements — that tally is your personal syllabus. Note how many ask for a domain, pilots and measurement vs only "prompt engineering"; target the former.
+- **CV/LinkedIn keywords (only ones you can defend):** AI strategy, use-case discovery, AI pilots/proofs of concept, ROI modelling, evaluation, RAG, agents, responsible AI, change management, stakeholder workshops, vendor evaluation, process mapping, data readiness.
+- CV bullets should carry numbers you measured: cases scored, error-rate change, review minutes saved, pilot decision reached. Never invent client impact; label portfolio pilots as portfolio pilots.
+- **Interview topics and example question types:**
+  - Case: "A retailer wants AI everywhere. Where do you start?" (Discovery, triage, one pilot, baseline, kill criteria.)
+  - Measurement: "The pilot demo impressed the CEO. How do you decide whether to scale?" (Test set, failure counts, review cost, adoption.)
+  - Judgement: "When would you recommend *against* AI?" (Rules/forms/process fixes, risk, data quality, unit economics.)
+  - Risk: "The use case touches customer data and automated decisions. What do you check first?"
+  - Commercial: "How do you price/scope a first engagement so both sides can say no cheaply?"
+  - Domain: "What breaks first when AI meets [sector] workflows, and how would you test for it?"
 
 ## Freelance & business angle
 
-This category is naturally freelance-friendly: audits, pilots, training, content systems and automation packages. Productise one offer before offering everything.
+Sell a decision, not a deck. Productised offers that fit this role (package by scope, data access and risk — not by hours alone; no prices are quoted here because they depend on market, sector and liability):
+
+- **AI opportunity audit (fixed scope):** interviews, process map, scored use-case backlog with kill reasons, one pilot charter. Deliverable ends with a decision meeting, not a 90-slide deck.
+- **Pilot sprint:** one use case, time-boxed, with baseline, test set, human review and a go/no-go report. The natural follow-on to the audit.
+- **Vendor evaluation:** same-test-set comparison of shortlisted tools, including data/security/exit checks and total cost.
+- **Fractional AI advisor (retainer):** monthly triage of new requests, pilot reviews and governance checks for a leadership team — only after a pilot has built trust.
+- Put data-use, confidentiality, IP and "advice vs implementation" boundaries in writing before starting; be explicit about what you will not guarantee (model behaviour, regulatory outcomes, savings you do not control).
 
 ## Career progression
 
-Typical growth: junior/associate → independent practitioner → senior/lead → specialist, architect, manager or founder, depending on whether you deepen craft, scope or people leadership. Natural adjacent moves: [AI Transformation Specialist](ai-transformation-specialist.md), [AI Solutions Architect](ai-solutions-architect.md), [AI Automation Engineer](ai-automation-engineer.md).
+Typical growth: analyst/associate consultant → AI consultant (owns discovery and pilots) → senior/principal (owns sector, client relationship, programme decisions) → practice lead, head of AI, or founder of a niche consultancy. Natural adjacent moves: [AI Transformation Specialist](ai-transformation-specialist.md) (adoption at scale), [AI Product Manager](ai-product-manager.md), [AI Solutions Architect](ai-solutions-architect.md), [AI Ethics, Policy & Compliance Specialist](ai-ethics-policy-compliance-specialist.md). Seniority here is mostly judgement under commercial pressure: scoping, measurement and honest noes.
 
 ## Common mistakes
 
-- Selling tools instead of outcomes.
-- Publishing AI output without fact-checking or disclosure where required.
-- No baseline, so improvement cannot be proved.
-- Promising full automation where human review is legally or ethically required.
+- Selling the tool first: arriving with a platform and hunting for a problem it fits.
+- Demo-led pilots: five cherry-picked examples, no baseline, no failure count, then surprise at scale.
+- Ignoring human review cost: the model is cheap; the checking, exceptions and rework are the real unit cost.
+- Skipping data/permissions reality: the documents exist, but nobody may legally or practically feed them to the model.
+- ROI theatre: benefits with no ranges, no adoption assumption and no cost of doing nothing.
+- Generic positioning: "AI for any business" competes with everyone, including free advice; a sector and a measured pilot do not.
+- Promising transformation when you sold a pilot: adoption, training and workflow redesign are a second job — staff it or hand it over explicitly.
 
 ## Status & contributing
 
-- Status: **v1 — solid structured guide, deepening in progress.** Sources are curated in the [shared source bank](../shared/source-bank.md); role-specific deepening happens through reviewed contributions.
+- Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources live in the [shared source bank](../shared/source-bank.md); role-specific sources above were checked on the date shown.
 - Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../docs/how-we-curate.md).
 - Improve this page: [Contributing](../CONTRIBUTING.md) · [Suggest a resource](../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../.github/ISSUE_TEMPLATE/broken-link.md)

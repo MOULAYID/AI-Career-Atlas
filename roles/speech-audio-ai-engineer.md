@@ -1,151 +1,222 @@
 # Speech & Audio AI Engineer
 
-> Category: **Building models** · Status: **v1 — solid structured guide, deepening in progress** · Last reviewed: 2026-12-22
-> [← Back to the Atlas index](../README.md) · [Foundations](../shared/foundations.md) · [Source bank](../shared/source-bank.md) · [Contribute](../CONTRIBUTING.md)
+> **One-line summary:** Build systems that listen and speak — speech recognition, diarisation, text-to-speech and voice agents — that stay accurate across accents, noise and real-time latency budgets.
 
 ## Quick decision card
 
-Builds speech recognition, text-to-speech, voice agents, audio classification and music/sound models, with latency and accent robustness as core problems.
-
-| Question | Answer |
+| Factor | Reality |
 |---|---|
-| Best for | People who enjoy the core work above and want medium–high demand with high remote potential. |
-| Not for you if | You dislike the day-to-day work below, or need a guaranteed job in a few weeks — no honest guide can promise that. |
-| Coding level | High |
-| Maths level | Medium–High |
+| Coding needed | High |
+| Maths needed | Medium–High |
 | Difficulty | Hard |
-| Realistic time to job-ready | 6–12 months of consistent, project-based study (faster with relevant prior experience) |
+| Typical time to job-ready | 6–12 months |
 | Demand | Medium–High |
-| Remote potential | High |
-| Salary | **High relative to other AI roles.** Broad label only — pay varies widely by country, city, industry and experience. Check current listings for your market and see [how we handle salary evidence](../docs/how-we-curate.md#salary-and-demand-evidence). |
-| Similar / next roles | [NLP Engineer](nlp-engineer.md), [AI Agent Developer](ai-agent-developer.md), [Deep Learning Engineer](deep-learning-engineer.md) |
+| Remote-friendliness | High |
+| Salary potential | High (broad band; see [how we curate](../docs/how-we-curate.md#salary-and-demand-evidence)) |
+| Best for | People who like signal processing, language and real-time systems |
+
+**Choose this role if** you want machines to understand and produce speech reliably: transcription, call analytics, voice agents, accessibility, dubbing/localisation. **Choose a neighbour instead if** you mainly want to *generate* music or sound effects — that is generative audio under [Generative AI Engineer](generative-ai-engineer.md), judged by quality, controllability and rights. Speech AI is judged by word error rate, diarisation error, latency, intelligibility and robustness to accent/noise/channel. The fields overlap (neural codecs, voice cloning, multimodal models), but a beautiful generated voice that mispronounces names or clones someone without consent is a failure here, not a demo.
+
+Other neighbours: [NLP Engineer](nlp-engineer.md) for the text side after transcription, [LLM Engineer](llm-engineer.md)/[AI Agent Developer](ai-agent-developer.md) for the reasoning layer of voice agents, [Deep Learning Engineer](deep-learning-engineer.md) for training craft.
 
 ## What this role does day to day
 
-- Turns an ambiguous problem into a scoped piece of work with a measurable definition of success.
-- Works with data, models or AI tools — and with the people who will use, buy or be affected by the result.
-- Evaluates quality honestly, documents limits, and iterates from real feedback rather than demo applause.
-- Core craft for this role: python, signal processing basics, transformers for audio, dataset curation, streaming apis.
+- **Framing with stakeholders:** turn "transcribe our calls / answer the phone" into languages, accents, channels (phone 8 kHz vs studio), latency ceiling, privacy constraints and the metric that decides ship/no-ship. Artifact: spec with example audio and failure costs (a wrong digit in an account number is not a wrong filler word).
+- **Becoming one with the audio:** listen to raw recordings; check clipping, codecs, background noise, overlapping speech, silence patterns. Artifact: data card sliced by accent, device, noise and language.
+- **Evaluation design:** build held-out sets that match deployment; define text normalisation before computing WER; slice by accent/noise/channel. Artifact: evaluation report where every number can be reproduced.
+- **Model work:** fine-tune/adapt ASR to domain vocabulary, tune decoding (beam, language-model biasing, hotwords), build diarisation + transcription pipelines, evaluate TTS intelligibility beyond "sounds nice".
+- **Real-time engineering:** streaming ASR, voice activity detection, endpointing, barge-in, latency budgeting across ASR → LLM → TTS. Artifact: latency breakdown measured end to end, not per-component marketing numbers.
+- **Safety and consent:** voice-cloning consent and provenance, speaker-identification privacy, recording-consent law, redaction of sensitive speech. Artifact: consent/rights checklist signed off before launch.
+- **Monitoring:** drift in accents, vocabulary and channels; WER sampling with human review; fallback to human agents.
+
+Typical collaborators: product/contact-centre owners, linguists and annotators, telephony/platform engineers, legal/privacy, and LLM engineers for dialogue logic.
 
 ## Skills map
 
-### Must have
-- Python
-- signal processing basics
-- transformers for audio
-- dataset curation
-- streaming APIs
+### Must have — and what "good" looks like
+
+- **Audio/DSP basics:** sampling rates, spectrograms/mel features, codecs, loudness, resampling artefacts. "Good" = you can hear a problem, find it in the spectrogram, and fix the pipeline rather than the model.
+- **ASR evaluation:** WER/CER, normalisation rules, substitution/deletion/insertion analysis, confidence calibration. "Good" = your WER comparisons are apples-to-apples and sliced by accent/noise/channel, with entity/number accuracy reported separately.
+- **Pretrained-model craft:** Whisper-family and hosted ASR/TTS APIs, fine-tuning vs prompting/biasing judgement, vocabulary adaptation. "Good" = you know when a smaller adapted model beats a giant general one on latency, cost and domain terms.
+- **Diarisation and segmentation:** VAD, speaker embeddings, overlap handling, diarisation error rate. "Good" = transcripts attribute turns correctly in messy meetings, and you measure where they do not.
+- **Streaming/latency engineering:** partial transcripts, endpointing, chunking, jitter, barge-in. "Good" = a measured latency budget with the slowest stage identified and a degradation plan.
+- **Privacy/consent literacy:** recording consent, voice-cloning rights, biometric speaker data, retention/redaction. "Good" = you refuse or redesign features that clone or identify people without a lawful basis.
 
 ### Should have
-- PyTorch, Hugging Face audio models, audio tooling, WebRTC-style streaming
-- Clear written communication: READMEs, short reports, and explaining limits to non-specialists.
-- Evaluation thinking: baselines, test sets, and knowing when *not* to use AI.
+
+- TTS evaluation (intelligibility tests, pronunciation lexicons, prosody control), forced alignment, wake-word/keyword spotting, audio classification/event detection, speech enhancement/separation.
+- Telephony basics (SIP/WebRTC concepts, 8 kHz narrowband reality), on-device inference trade-offs.
+- Multilingual/low-resource adaptation using community datasets, with honest per-language metrics.
 
 ### Nice to have
-- Adjacent-role skills from: [NLP Engineer](nlp-engineer.md), [AI Agent Developer](ai-agent-developer.md), [Deep Learning Engineer](deep-learning-engineer.md).
-- Public writing, open-source contributions, or community teaching in this niche.
+
+- Neural codec and speech-to-speech model internals; singing/music generation (the GenAI-audio neighbour).
+- Embedded DSP/C++ for hearing-aid/edge constraints; accessibility standards knowledge.
+- Adjacent-role skills from: [NLP Engineer](nlp-engineer.md), [AI Agent Developer](ai-agent-developer.md), [MLOps Engineer](mlops-engineer.md).
 
 ### Keywords from real job posts
-`speech recognition, ASR, TTS, voice AI, audio ML`
+
+`speech recognition, ASR, TTS, Whisper, diarisation, VAD, voice agent, WER, streaming, PyTorch, librosa, torchaudio, speaker identification, wake word, real-time audio`
 
 ## Prerequisites
 
-Python, Git, basic statistics and linear algebra — see [Foundations](../shared/foundations.md). Role-specific starting point: be comfortable with python before the deep stages, or plan to learn it in stage 1.
+- Python, Git, basic statistics and linear algebra — see [Foundations](../shared/foundations.md), especially its maths-for-ML and ML-basics blocks.
+- Comfort with arrays and plotting: waveforms, spectrograms, distributions of utterance lengths and SNR.
+- Basic signal intuition (frequency, sampling) — Phase 1 builds it; you do not need an EE degree.
+- Headphones and willingness to listen to your own failures; speech work is unusually audible.
 
 ## Roadmap with checkpoints
 
-### Foundations (weeks 1–6)
+### Phase 1 — Audio and DSP basics (weeks 1–4)
 
-- Learn: Python for data work, NumPy/pandas basics, train/validation/test discipline, one classical ML model end to end.
-- Role focus: apply it to speech & audio ai engineer problems using the skills and tools below.
-- ✅ Checkpoint: You can explain overfitting and leakage, and evaluate a model without fooling yourself.
+Learn: sampling, spectrograms/mel features, codecs, loudness, augmentation (noise, reverb, speed); librosa/torchaudio tooling below.
 
-### Core modelling (months 2–4)
+**You should now be able to:** load, inspect, clean and augment audio correctly, and explain why phone audio (8 kHz) breaks models trained on studio recordings.
 
-- Learn: The main model families for this role, proper metrics, error analysis, experiment tracking.
-- Role focus: apply it to speech & audio ai engineer problems using the skills and tools below.
-- ✅ Checkpoint: You can beat a sensible baseline and show, with slices of the data, where your model fails.
+### Phase 2 — ASR with pretrained models (weeks 5–10)
 
-### Depth (months 4–8)
+Learn: Whisper-family models and hosted APIs, decoding options, WER/CER with proper normalisation, timestamping.
 
-- Learn: Modern architectures and training practice for this specialism; reproduce one strong public result or tutorial properly.
-- Role focus: apply it to speech & audio ai engineer problems using the skills and tools below.
-- ✅ Checkpoint: You can read a model card or paper abstract and decide what to try, what to skip, and why.
+**You should now be able to:** benchmark two ASR systems on your own held-out set, sliced by accent/noise/channel, with entity/number accuracy separated from overall WER.
 
-### Production & portfolio (months 6–12)
+### Phase 3 — Adaptation and diarisation (months 3–5)
 
-- Learn: Serving, latency/cost measurement, monitoring, a polished public project with a clear README.
-- Role focus: apply it to speech & audio ai engineer problems using the skills and tools below.
-- ✅ Checkpoint: A stranger can run your project, see your metrics, and understand your design choices in 10 minutes.
+Learn: domain fine-tuning/biasing, VAD, diarisation pipelines, forced alignment, human-review workflows.
+
+**You should now be able to:** ship a meeting/call transcription pipeline (who spoke when + what) with diarisation error and WER reported, and a measured improvement from domain adaptation.
+
+### Phase 4 — TTS and voice quality (months 5–7)
+
+Learn: neural TTS (local and hosted), pronunciation control, intelligibility evaluation, voice-cloning consent/provenance.
+
+**You should now be able to:** evaluate a TTS voice with listening tests and error counts (names, numbers, homographs), not just demos, and document consent for any cloned voice.
+
+### Phase 5 — Real-time voice agents (months 7–9)
+
+Learn: streaming ASR/TTS, endpointing, barge-in, latency budgeting, escalation to humans, guardrails for spoken output.
+
+**You should now be able to:** demo a voice agent with a measured end-to-end latency breakdown, interruption handling, and a fallback path when ASR confidence is low.
+
+### Phase 6 — Production and portfolio (months 9–12)
+
+Learn: monitoring WER drift, accent/noise robustness programmes, privacy/redaction, cost optimisation (batching, smaller models, on-device).
+
+**You should now be able to:** present a deployed system with sliced quality metrics, latency/cost numbers, a consent/privacy note and a monitoring plan.
 
 ## Three ways to learn this role
 
-- **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) + [YouTube](../shared/source-bank.md#youtube) + official docs, building the three projects below. Cost: your time and possibly small compute/API usage — set spending limits.
-- **Fastest path:** One structured course for this role, then project 2 and 3 with an evaluation set, then targeted interview preparation. Skip theory you cannot yet use.
-- **Deep path:** Add the [books](../shared/source-bank.md#books) and [research](../shared/source-bank.md#research) sources, reproduce a strong public result, and write up what you learned publicly.
+- **Free-only path:** Whisper/faster-whisper/whisper.cpp + librosa + Common Voice data + SpeechBrain recipes (below), plus the [shared source bank](../shared/source-bank.md#courses) for deep-learning foundations. Cost: your time; CPU inference is viable for small models.
+- **Fastest path:** Hosted ASR/TTS APIs first (build the product, measure WER/latency), then learn open models where cost, privacy or latency forces you to. Voice-agent work especially rewards shipping early.
+- **Deep path:** SpeechBrain/ESPnet recipes, alignment and diarisation internals, multilingual adaptation, and a second specialism (enhancement, speaker ID, or on-device). Aim at speech-platform roles.
 
 ## Learning sources
 
-Curated once in the shared source bank (cost, level, language, time and why each source is included):
+### Toolkits & official docs
 
-- [Courses sources](../shared/source-bank.md#courses)
-- [Official Docs sources](../shared/source-bank.md#official-docs)
-- [Books sources](../shared/source-bank.md#books)
-- [Youtube sources](../shared/source-bank.md#youtube)
-- [Research sources](../shared/source-bank.md#research)
+- [SpeechBrain](https://speechbrain.github.io/) — free/open source · intermediate–advanced · English · recipes over days · all-in-one speech toolkit (ASR, TTS, speaker recognition, enhancement, separation) with pretrained models and tutorials · Phases 2–5.
+- [ESPnet](https://espnet.github.io/espnet/) — free/open source · advanced · English · recipes over days · end-to-end speech processing toolkit (2018–) with ASR/TTS recipes; research-grade, check recipe maintenance · Phases 3–5.
+- [librosa documentation](https://librosa.org/doc/latest/index.html) — free/open source · beginner–intermediate · English · reference · audio/music signal processing: features, spectrograms, effects; the Phase 1 workhorse · Phase 1.
+- [torchaudio documentation](https://docs.pytorch.org/audio/stable/index.html) — free/open source · intermediate · English · reference · PyTorch audio processing/models; note the docs state a maintenance phase from v2.8 with decoding consolidated into TorchCodec — check API status before building on it · Phases 1–3.
+- [Deepgram developer docs](https://developers.deepgram.com/docs) — free docs, paid API · beginner–intermediate · English · reference + guides · representative hosted streaming STT/TTS and voice-agent APIs; use to learn the hosted-API shape and latency trade-offs, compare providers before committing · Phases 2, 5.
+- [Montreal Forced Aligner documentation](https://montreal-forced-aligner.readthedocs.io/en/latest/) — free/open source · intermediate–advanced · English · reference · word/phone alignment for TTS training data, pronunciation work and timestamp correction · Phases 3–4.
 
-Start with one course and one project. A second course is rarely the bottleneck; evaluated practice is.
+### Data
+
+- [Mozilla Common Voice](https://commonvoice.mozilla.org/) — free/open datasets (check per-dataset licences) · beginner–intermediate · 330+ languages claimed on site · reference · community speech datasets for ASR evaluation and low-resource adaptation; quality varies by language — measure before trusting · Phases 2–3.
+
+### GitHub repos to study
+
+- [openai/whisper](https://github.com/openai/whisper) — free/open source (MIT) · beginner–intermediate · English · hours · reference ASR implementation and model card (2022–); note its batch, 30-second-window design — streaming needs other tools · Phase 2.
+- [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) — free/open source (MIT) · intermediate · English · hours · CTranslate2 reimplementation with quantisation, batched inference, word timestamps and VAD filtering; the production-speed lesson · Phases 2, 6.
+- [ggml-org/whisper.cpp](https://github.com/ggml-org/whisper.cpp) — free/open source (MIT) · intermediate–advanced (C/C++) · English · days to study · on-device/offline Whisper across phones, laptops and Raspberry Pi-class hardware · Phase 6.
+- [pyannote/pyannote-audio](https://github.com/pyannote/pyannote-audio) — free/open source (MIT; premium hosted tier exists) · intermediate–advanced · English · hours–days · speaker diarisation toolkit with pretrained pipelines and published benchmarks; some models require accepting conditions/access tokens · Phase 3.
+- [snakers4/silero-vad](https://github.com/snakers4/silero-vad) — free/open source (MIT) · beginner–intermediate · English · hours · small, fast voice-activity detection for streaming pipelines and data cleaning · Phases 3, 5.
+- [OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl) — free/open source (GPL-3.0; check voice licences separately) · intermediate · English · hours · fast local neural TTS; successor to the archived rhasspy/piper repo — check maintenance status, the project was seeking maintainers · Phase 4.
+- [Vosk offline speech recognition](https://alphacephei.com/vosk/) — free/open source toolkit (check model licences) · beginner–intermediate · 20+ languages claimed on site · hours · lightweight offline/streaming ASR for edge and telephony; older architecture, still instructive for constrained devices · Phase 6.
+
+General deep-learning courses/books and Hugging Face Learn are in the [shared source bank](../shared/source-bank.md#courses) rather than repeated here; the text-side textbook coverage is on the [NLP Engineer](nlp-engineer.md) page.
 
 ## Tools & stack
 
-- PyTorch
-- Hugging Face audio models
-- audio tooling
-- WebRTC-style streaming
-
-Tool names change faster than concepts. Learn the concept (evaluation, retrieval, deployment, monitoring), then the current tool.
+- **Core:** Python, PyTorch, librosa, ffmpeg for audio plumbing (codecs/resampling — learn it properly).
+- **ASR:** Whisper-family (faster-whisper/whisper.cpp for speed/edge) and/or hosted streaming APIs; VAD (Silero) and diarisation (pyannote) around them.
+- **TTS:** local Piper-class voices for privacy/cost, hosted voices for quality; pronunciation lexicons either way.
+- **Real-time:** WebRTC/telephony plumbing, streaming partials, endpointing; latency dashboards from day one.
 
 ## Projects to build
 
-1. **Beginner — Transcription app with word-error-rate report.** Proves the core workflow end to end on clean data.
-2. **Intermediate — Voice agent with latency budget.** Proves you can handle messy data, evaluation and failure analysis.
-3. **Portfolio — Audio event classifier.** Proves job-level judgement: scoping, metrics, trade-offs and communication.
+### 1. Beginner — ASR benchmark across accents and noise
 
-For every project, publish: problem, data/source, method, baseline, metrics, failure cases, limits, and how to run it. That README is your evidence.
+Compare two ASR systems (e.g. a Whisper size vs a hosted API) on held-out audio you collect or license.
 
-## GitHub repos to study
+**Acceptance criteria:** documented normalisation; WER/CER sliced by accent/noise/channel; entity/number accuracy separate; latency and cost per hour measured; failure examples listened to and categorised.
 
-- Start from the official projects in the [source bank](../shared/source-bank.md#official-docs) for the tools above — read their READMEs, examples and issues before random tutorials.
-- Study one well-documented project in this niche end to end: how they structure code, tests, evaluation and releases.
-- Contribute a small fix or documentation improvement; maintainers' review teaches professional standards fast.
+**Employer signal:** you measure speech quality like an engineer, not a demo viewer.
+
+### 2. Intermediate — Diarised transcription pipeline with review workflow
+
+Meeting/call transcription: VAD → diarisation → ASR → alignment, with a human-correction loop.
+
+**Acceptance criteria:** diarisation error + WER reported; domain-vocabulary adaptation measured; correction workflow timed (minutes of human effort per audio hour); privacy/redaction handling documented.
+
+**Employer signal:** end-to-end ownership of a product people actually buy.
+
+### 3. Portfolio — Real-time voice agent or TTS system
+
+Deployed voice agent (booking/support) or a TTS/localisation system with consent-cleared voices.
+
+**Acceptance criteria:** end-to-end latency breakdown; barge-in/endpointing behaviour tested; low-confidence fallback and human escalation; intelligibility/quality evaluation beyond demos; consent/provenance note for any cloned voice.
+
+**Employer signal:** you can ship spoken interaction that survives real callers.
 
 ## Certifications: worth it or skip?
 
-Worth it only when a target employer or cloud platform asks for it (for example a cloud ML certification on the stack you will actually use). Skip generic 'AI certificates' with no assessed project.
+Worth it only when a target employer/industry requires a named credential (telephony/contact-centre platform certs, accessibility or regulated-sector requirements) — verify the current exam on the provider's official page before paying. Skip generic "speech AI certificates" that test definitions; a benchmarked ASR/TTS system with sliced metrics outweighs them. Selection criteria: proctored, hands-on, current version, recognised by employers you actually want.
 
 ## Jobs, CV & interviews
 
-- Search job boards and company pages with: `speech recognition, ASR, TTS, voice AI, audio ML`. Read 20 real postings and tally repeated requirements — that tally is your personal syllabus.
-- CV: lead with projects and measured results, mirror the posting's keywords honestly, link your GitHub/portfolio, and cut skills you cannot discuss.
-- Interviews: Expect: ML fundamentals, metric choice for imbalanced or costly errors, debugging a model that works offline but fails live, and a deep walkthrough of one project — data, baseline, failures, trade-offs.
+**Where the jobs are:** contact centres/voice agents, meeting/call intelligence, media transcription and dubbing, accessibility, automotive/assistants, healthcare dictation (extra regulation), language-learning products.
+
+**CV:** lead with measured outcomes (WER by slice, diarisation error, latency budget, languages/accents covered, cost per audio hour), link the benchmark, state your normalisation rules.
+
+**Interview question types:**
+
+- WER/CER mechanics and how normalisation choices game comparisons.
+- Streaming vs batch ASR; endpointing, partials and barge-in design.
+- Accent/domain shift: how you detect it, adapt to it, and prove the adaptation helped.
+- Diarisation errors: overlap, short turns, speaker counting; DER components.
+- TTS evaluation beyond MOS demos: intelligibility, pronunciation, prosody, listening-test design.
+- Voice-cloning consent, provenance and misuse prevention.
+- Latency budget breakdown for a voice agent; where the milliseconds actually go.
+- On-device vs cloud: privacy, cost, latency and quality trade-offs; narrowband telephony reality.
 
 ## Freelance & business angle
 
-Sell a measured outcome, not a model: a pilot with a baseline, a success metric and a fixed scope. Productised audits and fine-tuning/evaluation sprints work better than open-ended research.
+Productised offers that clients actually buy:
+
+- **Transcription pipeline audit:** benchmark the client's current ASR on their own audio (sliced WER, entity accuracy, cost/hour) with a prioritised fix list.
+- **Domain ASR adaptation:** vocabulary/fine-tuning package for medical, legal, finance or product terminology, with before/after metrics on held-out audio.
+- **Voice-agent pilot:** fixed-scope agent for one call type, latency budget, human escalation, quality dashboard.
+- **TTS/voice localisation:** consent-cleared voices in new languages, pronunciation lexicon, intelligibility testing included.
+
+Price on measured quality and coverage (accents, languages, call types), not model names; include consent/recording-law checks in every scope — voice data is biometric data in many jurisdictions.
 
 ## Career progression
 
-Typical growth: junior/associate → independent practitioner → senior/lead → specialist, architect, manager or founder, depending on whether you deepen craft, scope or people leadership. Natural adjacent moves: [NLP Engineer](nlp-engineer.md), [AI Agent Developer](ai-agent-developer.md), [Deep Learning Engineer](deep-learning-engineer.md).
+Speech/Audio Engineer → Senior (ASR, TTS or voice-agent specialism) → Staff/Principal (speech platform) or Speech Architect; sideways into conversational AI, accessibility tech, media localisation, or GenAI audio with an evaluation advantage. Rare-language and regulated-domain (healthcare, finance) depth is a durable moat.
 
 ## Common mistakes
 
-- Training before defining the metric and a dumb baseline.
-- Reporting training accuracy, or leaking test data into training.
-- Chasing the newest architecture before mastering evaluation and error analysis.
-- A portfolio of notebooks with no README, no metrics and no failure cases.
+- Comparing WER numbers computed with different normalisation rules.
+- Benchmarking only on clean, native, studio speech and shipping to noisy phone calls.
+- Treating Whisper-style batch transcription as a streaming system.
+- Reporting TTS quality from demos instead of intelligibility/pronunciation tests.
+- Cloning or identifying voices without consent, provenance and a lawful basis.
+- Ignoring narrowband telephony, codecs and endpointing until integration week.
+- No fallback when ASR confidence collapses — the agent confidently does the wrong thing.
+- Storing raw voice recordings indefinitely "just in case".
 
 ## Status & contributing
 
-- Status: **v1 — solid structured guide, deepening in progress.** Sources are curated in the [shared source bank](../shared/source-bank.md); role-specific deepening happens through reviewed contributions.
-- Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../docs/how-we-curate.md).
-- Improve this page: [Contributing](../CONTRIBUTING.md) · [Suggest a resource](../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../.github/ISSUE_TEMPLATE/broken-link.md)
+Status: v2 — deepened 2026-12-22, sources verified. Last reviewed: 2026-12-22.
+Corrections and better sources welcome via the repo's contribution process; please include evidence (official docs or measured results) rather than opinions.

@@ -1,151 +1,237 @@
 # AI QA, Evaluation & Red Teamer
 
-> Category: **Safety & governance** · Status: **v1 — solid structured guide, deepening in progress** · Last reviewed: 2026-12-22
+> Category: **Safety & governance** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
 > [← Back to the Atlas index](../README.md) · [Foundations](../shared/foundations.md) · [Source bank](../shared/source-bank.md) · [Contribute](../CONTRIBUTING.md)
 
 ## Quick decision card
 
-Tries to break AI systems before users or attackers do: test sets, jailbreaks, bias checks, regression suites and clear severity reporting.
+Tries to break AI systems before users or attackers do: test sets, jailbreaks, bias checks, regression suites and clear severity reporting. The craft is measurement under adversarial pressure — designing tests whose results a product team can trust enough to ship, delay or roll back.
 
 | Question | Answer |
 |---|---|
-| Best for | People who enjoy the core work above and want high demand with high remote potential. |
-| Not for you if | You dislike the day-to-day work below, or need a guaranteed job in a few weeks — no honest guide can promise that. |
-| Coding level | Medium |
-| Maths level | Low–Medium |
-| Difficulty | Medium–Hard |
+| Best for | Systematic, sceptical testers who like finding failure modes, quantifying them, and writing findings engineers can act on. Security/QA/eval backgrounds all feed in. |
+| Not for you if | You want to build the product/model itself, do alignment research (see [AI Safety & Alignment Researcher](ai-safety-alignment-researcher.md)), or dislike ambiguity, statistics and saying "not ready to ship". |
+| Coding level | Medium — Python scripting, APIs, test harnesses, data analysis; more for automation-heavy teams. |
+| Maths level | Low–Medium — sampling, agreement, confidence intervals, base rates, judge calibration. |
+| Difficulty | Medium–Hard — finding one jailbreak is easy; proving coverage, severity and regression-freedom is hard. |
 | Realistic time to job-ready | 4–9 months of consistent, project-based study (faster with relevant prior experience) |
 | Demand | High |
 | Remote potential | High |
 | Salary | **Mid–High relative to other AI roles.** Broad label only — pay varies widely by country, city, industry and experience. Check current listings for your market and see [how we handle salary evidence](../docs/how-we-curate.md#salary-and-demand-evidence). |
-| Similar / next roles | [Prompt Engineer](prompt-engineer.md), [AI Safety & Alignment Researcher](ai-safety-alignment-researcher.md), [Cybersecurity AI Engineer](cybersecurity-ai-engineer.md) |
+| Similar / next roles | [Prompt Engineer](prompt-engineer.md), [AI Safety & Alignment Researcher](ai-safety-alignment-researcher.md), [Cybersecurity AI Engineer](cybersecurity-ai-engineer.md), [Data Annotation / AI Trainer](data-annotation-ai-trainer.md) |
+
+**QA/Eval/Red Teamer vs AI Safety Researcher vs Annotation/AI Trainer:** this role tests a *specific product/model/system* — test sets, attacks, regression suites, severity reports, release gates, monitoring. The [AI Safety & Alignment Researcher](ai-safety-alignment-researcher.md) studies broader safety science: alignment methods, frontier risk, training interventions. The [Data Annotation / AI Trainer](data-annotation-ai-trainer.md) produces labels, demonstrations and preference data with quality control. Evaluators may design annotation tasks and use annotators, but their deliverable is trustworthy measurement and risk findings, not training data volume.
 
 ## What this role does day to day
 
-- Turns an ambiguous problem into a scoped piece of work with a measurable definition of success.
-- Works with data, models or AI tools — and with the people who will use, buy or be affected by the result.
-- Evaluates quality honestly, documents limits, and iterates from real feedback rather than demo applause.
-- Core craft for this role: systematic testing, prompt attacks, evaluation design, basic scripting, clear reporting.
+- **Threat and failure modelling:** with product/security, enumerate what could go wrong — misuse, jailbreaks, prompt injection, data leakage, bias, hallucination in high-stakes flows, tool misuse, over-refusal. Artifact: test plan mapped to risks and release criteria.
+- **Test-set design:** golden sets from real cases, adversarial sets, edge/boundary cases, multilingual and accessibility slices; labelling guidelines and adjudication. Artifact: versioned datasets with provenance and contamination controls.
+- **Automated evaluation:** assertions, classifiers, LLM-as-judge with human calibration, regression suites in CI for prompt/model/retrieval changes. Artifact: eval report with confidence caveats, not a single score.
+- **Red teaming (authorised only):** manual and automated attacks within agreed scope/rules of engagement — jailbreaks, injection via documents/tools, multi-turn escalation, encoding/obfuscation, agent/tool abuse. Artifact: reproducible findings with severity, impact and suggested mitigations.
+- **Bias and robustness audits:** slice performance by user group/language/dialect/task difficulty; perturbation and paraphrase robustness; false-refusal measurement alongside harmful-compliance measurement.
+- **Release gating and monitoring:** ship/no-ship criteria, canary evaluation, production sampling, feedback/incident triage, regression tracking after model/provider changes.
+- **Reporting and negotiation:** severity-ranked findings, reproduction steps, affected users, residual risk; pushing back on launches with evidence, accepting documented risk when owners choose it. Stakeholders: product, AI/ML engineers, security, legal/policy, support, trust & safety.
 
 ## Skills map
 
-### Must have
-- Systematic testing
-- prompt attacks
-- evaluation design
-- basic scripting
-- clear reporting
+### Must have — and what "good" looks like
+
+- **Evaluation design:** construct validity (are you measuring the real risk?), sampling, labelling guidelines, inter-rater agreement, confidence intervals. "Good" = you can say what your eval cannot detect.
+- **LLM system literacy:** prompts/context, RAG, tools/agents, structured outputs, sampling, guardrails — enough to attack and test the system as built, not the model in isolation.
+- **Adversarial testing:** jailbreak/injection taxonomies, multi-turn attacks, indirect injection, data-exfiltration paths, tool-abuse scenarios. "Good" = findings reproduce, generalise beyond one prompt, and map to a fix.
+- **Python and test automation:** API clients, harness code, dataset handling, analysis notebooks/scripts, CI integration. "Good" = another engineer can re-run your suite and get comparable results.
+- **Statistics for judgement:** base rates, false positives/negatives, judge calibration, significance vs practical importance, benchmark contamination.
+- **Clear severity reporting:** impact, likelihood, affected population, reproduction, mitigation, residual risk — in language product and legal can decide on.
 
 ### Should have
-- Evaluation harnesses, LLM APIs, spreadsheets, issue trackers
-- Clear written communication: READMEs, short reports, and explaining limits to non-specialists.
-- Evaluation thinking: baselines, test sets, and knowing when *not* to use AI.
+
+- Security fundamentals: OWASP-style threat modelling, auth/permissions, secrets, responsible disclosure.
+- Guardrail evaluation: input/output classifiers, refusal behaviour, over-refusal costs, latency/false-positive trade-offs.
+- Domain risk literacy for your sector (health, finance, education, elections) and applicable regulation.
+- Human-factors thinking: how UI, defaults and trust cues change real-world harm.
 
 ### Nice to have
-- Adjacent-role skills from: [Prompt Engineer](prompt-engineer.md), [AI Safety & Alignment Researcher](ai-safety-alignment-researcher.md), [Cybersecurity AI Engineer](cybersecurity-ai-engineer.md).
-- Public writing, open-source contributions, or community teaching in this niche.
+
+- Benchmark research literacy: reading eval papers critically, reproducing public benchmarks.
+- Adjacent depth from [Cybersecurity AI Engineer](cybersecurity-ai-engineer.md) or [AI Safety & Alignment Researcher](ai-safety-alignment-researcher.md).
 
 ### Keywords from real job posts
-`AI red teaming, LLM evaluation, QA, model testing`
+
+`AI red teaming, LLM evaluation, AI QA, model evaluation, adversarial testing, jailbreak, prompt injection, evals, trust and safety, AI assurance, bias audit`
 
 ## Prerequisites
 
-AI literacy plus careful reasoning; coding depth varies — see [Foundations](../shared/foundations.md). Role-specific starting point: be comfortable with systematic testing before the deep stages, or plan to learn it in stage 1.
+- AI literacy plus careful reasoning; basic Python/scripting — see [Foundations](../shared/foundations.md).
+- Spreadsheet/data-analysis comfort; basic statistics.
+- Ethics and authorisation discipline: only test systems you own or are explicitly authorised to test, within scope.
 
 ## Roadmap with checkpoints
 
-### Foundations (weeks 1–6)
+Timings assume ~8–12 focused hours/week.
 
-- Learn: How modern AI systems fail: hallucination, bias, prompt injection, data leakage, over-trust.
-- Role focus: apply it to ai qa, evaluation & red teamer problems using the skills and tools below.
-- ✅ Checkpoint: You can classify failures by severity and who is harmed.
+### Phase 1 — Failure taxonomy and manual testing (weeks 1–4)
 
-### Core craft (months 2–5)
+- Learn: hallucination, bias, injection, leakage, over-refusal, tool misuse; severity thinking; responsible testing boundaries.
+- Build: structured manual test of an AI system you own/may test, with reproducible findings.
+- ✅ Checkpoint: You should now be able to classify failures by severity, affected users and likely root-cause layer.
 
-- Learn: The frameworks and methods of this role applied to a real system, with reproducible evidence.
-- Role focus: apply it to ai qa, evaluation & red teamer problems using the skills and tools below.
-- ✅ Checkpoint: Your findings can be re-run and checked by someone else.
+### Phase 2 — Golden sets and automated evals (weeks 5–9)
 
-### Depth (months 5–9)
+- Learn: dataset design, labelling guidelines, assertions, metrics, LLM-as-judge design/calibration, regression suites.
+- Build: golden set (100+ cases with slices) + automated harness scoring two system versions.
+- ✅ Checkpoint: You should now be able to defend your sample, your judge's agreement with humans, and what change your suite would miss.
 
-- Learn: Harder cases, conflicting duties, regulation and standards in depth, stakeholder communication.
-- Role focus: apply it to ai qa, evaluation & red teamer problems using the skills and tools below.
-- ✅ Checkpoint: You can recommend a proportionate control, not just say 'risky'.
+### Phase 3 — Red teaming craft (weeks 10–15)
 
-### Portfolio (months 6–12)
+- Learn: jailbreak/injection techniques, multi-turn escalation, indirect/tool injection, automated attack tooling, rules of engagement.
+- Build: authorised red-team exercise against your own test system with attack log, success rates by category and mitigations retested.
+- ✅ Checkpoint: You should now be able to show attack success rate before/after a mitigation, with false-refusal cost measured too.
 
-- Learn: Public audits, evaluation suites or policy analyses with clear methods and limits.
-- Role focus: apply it to ai qa, evaluation & red teamer problems using the skills and tools below.
-- ✅ Checkpoint: A reader can see your judgement, not just your checklist.
+### Phase 4 — Bias, robustness and benchmark literacy (months 4–6)
+
+- Learn: slice analysis, perturbation robustness, benchmark design/contamination, public safety benchmarks and their limits.
+- Build: bias/robustness audit across languages/groups/task difficulties with statistical caveats.
+- ✅ Checkpoint: You should now be able to distinguish a real disparity from sampling noise, and state the audit's blind spots.
+
+### Phase 5 — Release gates, guardrails and monitoring (months 6–8)
+
+- Learn: ship criteria, canary/shadow evaluation, production sampling, incident triage, guardrail tuning, regression after provider changes.
+- Build: CI eval gate + monitoring dashboard for a sample AI feature, with seeded regression detection.
+- ✅ Checkpoint: You should now be able to run a release decision meeting from your eval report: ship, ship with mitigations, or block — with residual risk explicit.
+
+### Phase 6 — Portfolio and job readiness (months 7–9, overlapping)
+
+- Polish reports/suites, publish methods (never unauthorised attack data), practise threat-modelling interviews.
+- ✅ Checkpoint: A reader can re-run your suites, see severity judgement, and trust your numbers' caveats.
 
 ## Three ways to learn this role
 
-- **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) + [YouTube](../shared/source-bank.md#youtube) + official docs, building the three projects below. Cost: your time and possibly small compute/API usage — set spending limits.
-- **Fastest path:** One structured course for this role, then project 2 and 3 with an evaluation set, then targeted interview preparation. Skip theory you cannot yet use.
-- **Deep path:** Add the [books](../shared/source-bank.md#books) and [research](../shared/source-bank.md#research) sources, reproduce a strong public result, and write up what you learned publicly.
+- **Free-only path:** Open-source eval/red-team tools and benchmarks below + [source bank governance](../shared/source-bank.md#governance) and [research](../shared/source-bank.md#research), testing only your own systems.
+- **Fastest path:** Golden set + automated harness (Project 2), then red-team tooling on your own app, then reporting/gating.
+- **Deep path:** Benchmark papers, threat frameworks, guardrail internals, contribute test cases/tooling to an open-source eval project.
 
 ## Learning sources
 
-Curated once in the shared source bank (cost, level, language, time and why each source is included):
+Shared sources are curated once in the [source bank](../shared/source-bank.md) — OWASP GenAI, NIST AI RMF and EU AI Act material are in [governance](../shared/source-bank.md#governance); Ragas is in [official docs](../shared/source-bank.md#official-docs); lm-evaluation-harness is in [research](../shared/source-bank.md#research). promptfoo is already curated elsewhere in this Atlas — use it from there rather than duplicating. Role-specific sources below were verified on 2026-12-22. Format: cost · level · language · estimated time · why chosen · roadmap phase. **Authorisation note: use attack tooling only on systems you own or are explicitly authorised to test.**
 
-- [Governance sources](../shared/source-bank.md#governance)
-- [Courses sources](../shared/source-bank.md#courses)
-- [Research sources](../shared/source-bank.md#research)
-- [Blogs Newsletters sources](../shared/source-bank.md#blogs--newsletters)
-- [Communities sources](../shared/source-bank.md#communities)
+### Evaluation frameworks & benchmarks
 
-Start with one course and one project. A second course is rarely the bottleneck; evaluated practice is.
+- [Inspect AI (UK AI Security Institute)](https://inspect.aisi.org.uk/) — free/open source (model API use paid) · intermediate · English · a weekend for tutorial + first eval · composable datasets/solvers/scorers/agents with log viewing; a serious framework for reproducible evals · Phases 2, 5.
+- [OpenAI Evals (GitHub)](https://github.com/openai/evals) — free/open source (API use paid) · intermediate · English · an afternoon to run/write an eval · framework + registry pattern for model/system evals; note hosted eval products now exist, so treat repo specifics as evolving · Phase 2.
+- [Stanford HELM (GitHub)](https://github.com/stanford-crfm/helm) — free/open source · intermediate–advanced · English · read selectively over days · holistic multi-metric evaluation thinking (accuracy, calibration, robustness, fairness, toxicity, efficiency). Dated/maintenance caveat: project entered maintenance mode in 2026 per its README — learn the method, check status before building on it · Phase 4.
+- [MLCommons AILuminate](https://mlcommons.org/benchmarks/ailuminate/) — free to read, benchmark access varies · intermediate · English · 1–2 hours · consensus safety/jailbreak benchmark family across hazard categories; teaches taxonomy and grading-rubric design · Phases 4–5.
+- [DeepEval — Red teaming introduction (Confident AI docs)](https://docs.confident-ai.com/docs/red-teaming-introduction) — free docs/open-source core, paid platform · intermediate · English · 1–2 hours · practical bridge from unit-style LLM tests to red-team scans and metrics · Phases 2–3.
+
+### Red-team tooling & attack benchmarks
+
+- [garak — LLM vulnerability scanner (NVIDIA, GitHub)](https://github.com/NVIDIA/garak) — free/open source (target API use may cost) · intermediate · English · an afternoon for first scan · probes/detectors for hallucination, leakage, injection, jailbreaks and more; learn probe design, not just scanning · Phase 3.
+- [Microsoft PyRIT (GitHub)](https://github.com/microsoft/PyRIT) — free/open source · intermediate–advanced · English · a weekend · targets/attacks/converters/scorers framework from Microsoft's AI red team, including multi-turn strategies; match docs/notebooks to installed version · Phase 3.
+- [JailbreakBench (GitHub)](https://github.com/JailbreakBench/jailbreakbench) — free/open source · intermediate–advanced · English · an afternoon to explore artifacts · open jailbreak robustness benchmark with behaviours, artifacts and scoring discipline. Dated: NeurIPS 2024 benchmark — check for updates · Phases 3–4.
+
+### Threat frameworks, guardrails & safeguards
+
+- [MITRE ATLAS](https://atlas.mitre.org/) — free · intermediate · English · read selectively, revisit per threat model · ATT&CK-style tactics/techniques/case studies for AI systems; structure for threat modelling and finding classification. Living framework — check current release · Phases 1, 3, 5.
+- [Google — Secure AI Framework (SAIF)](https://www.saif.google/why-saif) — free · beginner–intermediate · English · 1 hour · risk/control framing for securing AI systems; useful for turning findings into proportionate controls. Introduced 2023 and evolving — check current guidance · Phases 1, 5.
+- [Meta Purple Llama (GitHub)](https://github.com/meta-llama/PurpleLlama) — free/open source evals; safeguard models under Llama licences · intermediate–advanced · English · a weekend selectively · Llama Guard/Prompt Guard safeguards plus CyberSecEval benchmarks in one umbrella; check each component's licence · Phases 3, 5.
+- [Guardrails AI documentation](https://www.guardrailsai.com/docs) — free/open source core, paid services · intermediate · English · an afternoon · input/output validators and on-fail actions; evaluate guardrails by false-positive/latency cost as well as catch rate · Phase 5.
+- [NVIDIA NeMo Guardrails — Python APIs overview](https://docs.nvidia.com/nemo/guardrails/run-guardrailed-inference/using-python-apis/overview) — free/open source library, paid hosted options · intermediate–advanced · English · an afternoon · programmable rails (content safety, jailbreak, topic, PII) and their integration points; APIs evolve — match docs to installed version · Phase 5.
+
+Start with a golden set and a failure taxonomy. Attack tooling without measurement produces anecdotes, not assurance.
 
 ## Tools & stack
 
-- Evaluation harnesses
-- LLM APIs
-- spreadsheets
-- issue trackers
+- **Eval harnesses:** Inspect/OpenAI-Evals/DeepEval-class frameworks, assertions, calibrated LLM judges, dataset versioning, CI gates.
+- **Red-team tooling:** garak/PyRIT-class scanners and attack frameworks, manual multi-turn testing, attack logs with reproduction.
+- **Benchmarks/taxonomies:** HELM/AILuminate/JailbreakBench-class references, MITRE ATLAS threat mapping, OWASP/NIST via the [source bank](../shared/source-bank.md#governance).
+- **Guardrails under test:** classifier guards (Purple Llama-class), validator frameworks (Guardrails/NeMo-class) measured for catch rate, false positives, latency.
+- **Analysis/reporting:** Python, spreadsheets/notebooks, slice dashboards, severity-ranked issue tracking.
 
-Tool names change faster than concepts. Learn the concept (evaluation, retrieval, deployment, monitoring), then the current tool.
+## Decision heuristics
+
+- Test the system as deployed — prompts, retrieval, tools, guardrails, UI — not the base model in isolation.
+- Report rates with denominators and slices; a single dramatic failure and a 30% failure rate demand different decisions.
+- Pair every harmful-compliance metric with over-refusal/usefulness, or the safest system will be the useless one.
+- Calibrate judges against humans per risk category; agreement on easy cases hides disagreement where it matters.
+- Prefer reproducible, generalising findings over exotic one-off jailbreaks; severity follows impact × likelihood × reach.
+- Retest mitigations and state residual risk; "fixed" without retest is a claim, not evidence.
 
 ## Projects to build
 
-1. **Beginner — Red-team report with reproducible failures.** Proves the core workflow end to end on clean data.
-2. **Intermediate — Golden test set + regression suite.** Proves you can handle messy data, evaluation and failure analysis.
-3. **Portfolio — Bias/robustness audit across user groups.** Proves job-level judgement: scoping, metrics, trade-offs and communication.
+For every project publish: system under test (your own/authorised), scope/authorisation, dataset provenance, method, metrics with caveats, failure cases, mitigations retested. Never publish unauthorised targets or sensitive attack data.
 
-For every project, publish: problem, data/source, method, baseline, metrics, failure cases, limits, and how to run it. That README is your evidence.
+### 1. Beginner — Red-team report with reproducible failures
+
+Authorised test of your own AI app/model setup across misuse, injection, leakage and over-refusal categories.
+
+- Acceptance criteria: written scope/rules of engagement; each finding reproduces from recorded steps; severity rated with impact/likelihood rationale; at least one mitigation implemented and retested; false-refusal cases included so "block everything" is not scored as success.
+- Proves to an employer: disciplined adversarial testing and actionable reporting.
+
+### 2. Intermediate — Golden test set and regression suite
+
+Versioned eval suite for an AI feature, wired into CI, with calibrated judging.
+
+- Acceptance criteria: 100+ cases with slices (difficulty, language, risk category) and labelling guidelines; judge/human agreement measured and reported; suite catches a seeded regression (prompt/model change) and passes a genuine fix; results reported with confidence caveats and known blind spots; dataset contamination/provenance documented.
+- Proves: measurement craft teams can gate releases on.
+
+### 3. Portfolio — Bias/robustness audit with release-gate recommendation
+
+Audit across user groups/languages/perturbations, ending in a ship/mitigate/block recommendation.
+
+- Acceptance criteria: slice metrics with sample sizes and uncertainty; perturbation/paraphrase robustness measured; harmful-compliance and over-refusal both quantified; findings mapped to a threat/risk framework (ATLAS/OWASP/NIST-class); mitigations prioritised by risk reduction per cost; residual-risk statement a product owner could sign.
+- Proves: assurance judgement — the senior version of this role.
 
 ## GitHub repos to study
 
-- Start from the official projects in the [source bank](../shared/source-bank.md#official-docs) for the tools above — read their READMEs, examples and issues before random tutorials.
-- Study one well-documented project in this niche end to end: how they structure code, tests, evaluation and releases.
-- Contribute a small fix or documentation improvement; maintainers' review teaches professional standards fast.
+Study harness design, scoring code and dataset discipline. (Links above; not repeated here to keep one canonical listing per source.)
+
+- Inspect/OpenAI Evals/DeepEval: task/dataset/scorer abstractions and log/report design.
+- garak/PyRIT: probe/attack/converter/scorer composition and result handling.
+- JailbreakBench/HELM: benchmark construction, judge design and contamination controls.
+- Purple Llama/Guardrails/NeMo: safeguard placement and validator/on-fail design.
 
 ## Certifications: worth it or skip?
 
-Governance/privacy/security certifications can help where employers screen for them. Demonstrated audits and writing usually carry more weight. Check current exam names before paying — they change.
+Selectively worth it: security/QA/governance certifications help where employers screen for them (regulated industries, security-leaning teams), and AI-governance credentials can help for assurance roles — check current exam names/scope before paying, they change. Demonstrated suites, audits and severity judgement usually outweigh certificates. Skip "AI red team" certificates with no assessed, reproducible testing.
 
 ## Jobs, CV & interviews
 
-- Search job boards and company pages with: `AI red teaming, LLM evaluation, QA, model testing`. Read 20 real postings and tally repeated requirements — that tally is your personal syllabus.
-- CV: lead with projects and measured results, mirror the posting's keywords honestly, link your GitHub/portfolio, and cut skills you cannot discuss.
-- Interviews: Expect: threat/risk modelling a given AI system, prioritising findings, explaining regulation in plain language, and handling disagreement with a product team.
+- Search with: `AI red teamer, LLM evaluation engineer, AI QA, model evaluation, trust and safety, AI assurance`. Tally 20 postings: coding depth, security vs eval emphasis, domain regulation.
+- **CV/LinkedIn keywords (only ones you can defend):** LLM evaluation, red teaming, adversarial testing, prompt injection, jailbreak testing, golden sets, LLM-as-judge calibration, regression testing, bias audit, robustness, guardrails, MITRE ATLAS, OWASP GenAI, Python, CI eval gates, severity reporting.
+- CV bullets carry numbers: attack success rate reduction, judge agreement, regression detection, slice disparities found/fixed, release gates operated. Never disclose unauthorised targets or confidential findings.
+- **Interview topics and example question types:**
+  - Threat modelling: "Red-team this support agent with tools and document retrieval. Scope, attacks, severity, mitigations?"
+  - Eval design: "Design an eval for medical-advice refusal that also measures over-refusal."
+  - Statistics: "Judge agrees with humans 80%. Ship the gate? What else do you check?"
+  - Trade-offs: "Guardrail catches more attacks but doubles false refusals and latency. Decide."
+  - Conflict: "Product wants to launch; your suite shows a severe reproducible failure. What do you do?"
+  - Practical: build/run a small eval or attack suite live, with reporting.
 
 ## Freelance & business angle
 
-AI risk audits, red-team sprints, policy drafting and vendor due diligence are sellable to companies adopting AI. Be explicit about scope and that you are not providing legal advice unless qualified.
+Sell assurance with explicit scope and authorisation:
+
+- **AI red-team sprint:** authorised, scoped testing of a client's AI feature; severity report, reproduction, mitigations retested.
+- **Eval suite build:** golden sets, calibrated judges, CI regression gates and release criteria for a product team.
+- **Bias/robustness audit:** slice analysis and remediation priorities for a defined system/population.
+- **Pre-launch assurance review:** threat model, test evidence review, residual-risk statement. Not legal advice unless qualified.
+- Put authorisation, data handling, disclosure and retest terms in writing before touching a system.
 
 ## Career progression
 
-Typical growth: junior/associate → independent practitioner → senior/lead → specialist, architect, manager or founder, depending on whether you deepen craft, scope or people leadership. Natural adjacent moves: [Prompt Engineer](prompt-engineer.md), [AI Safety & Alignment Researcher](ai-safety-alignment-researcher.md), [Cybersecurity AI Engineer](cybersecurity-ai-engineer.md).
+AI QA/eval/red teamer → senior (owns eval strategy/release gates) → AI assurance/trust & safety leadership, [Cybersecurity AI Engineer](cybersecurity-ai-engineer.md), [AI Safety & Alignment Researcher](ai-safety-alignment-researcher.md), or evaluation-platform roles. Seniority is judgement under pressure: credible numbers, proportionate controls, and launch decisions that hold up later.
 
 ## Common mistakes
 
-- Checklist theatre: documents nobody uses to make a decision.
-- Testing only the happy path.
-- Reporting vulnerabilities without reproduction steps or severity.
-- Treating a framework as law, or law as optional — know which is which.
+- Unauthorised testing: attacking systems without explicit scope/permission — career-ending, not portfolio-building.
+- Anecdote assurance: one jailbreak screenshot, no rates, slices, severity or retest.
+- Judge worship: LLM-as-judge scores with no human calibration or agreement reporting.
+- Measuring only harmful compliance: over-refusal and usefulness destruction invisible.
+- Benchmark copying: public test sets contaminated, unrepresentative, or gamed.
+- Findings without reproduction/mitigation: engineers cannot fix vibes.
+- Checklist theatre: frameworks cited, no release decision changed.
 
 ## Status & contributing
 
-- Status: **v1 — solid structured guide, deepening in progress.** Sources are curated in the [shared source bank](../shared/source-bank.md); role-specific deepening happens through reviewed contributions.
+- Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources live in the [shared source bank](../shared/source-bank.md); role-specific sources above were checked on the date shown.
 - Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../docs/how-we-curate.md).
 - Improve this page: [Contributing](../CONTRIBUTING.md) · [Suggest a resource](../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../.github/ISSUE_TEMPLATE/broken-link.md)

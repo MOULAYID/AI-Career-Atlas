@@ -2,6 +2,14 @@
 
 All notable changes to AI Career Atlas are recorded here.
 
+## Completion pass — 2026-12-22
+
+- Deepened the remaining 32 role guides to v2, completing the deepening programme: **all 38 roles** now carry role-specific day-to-day work, proficiency-barred skills maps, checkpoint roadmaps, projects with acceptance criteria and employer signal, interview question types, productised freelance offers, and roughly 12–14 verified role-specific sources each (422 new verified sources in this pass; 532 unique external URLs repo-wide, zero duplicate listings).
+- Explicit near-neighbour differentiation on every page (e.g. Data Analyst vs Data Scientist, MLOps vs AI Platform, Prompt Engineer vs AI Automation, Safety vs Ethics/Policy vs QA/Red Teaming).
+- Dated or versioned sources flagged in-page; certifications named only where verified current; no invented salary figures, statistics, or affiliate links.
+- `data/roles.json`: all 38 roles now `status: v2-deepened`.
+- From here the cadence is weekly perfection maintenance: link checks, stale/missing content, new sources, refinement.
+
 ## Refinement pass 1 — 2026-12-22
 
 - Deepened six flagship role guides to v2 (AI Engineer, LLM Engineer, Machine Learning Engineer, Generative AI Engineer, AI Agent Developer, Data Scientist): role-specific day-to-day, proficiency-barred skills, checkpoint roadmaps, projects with acceptance criteria, interview question types, freelance offers, and 14 verified role-specific sources each.

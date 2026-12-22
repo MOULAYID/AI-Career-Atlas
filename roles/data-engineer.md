@@ -1,16 +1,16 @@
 # Data Engineer
 
-> Category: **Data** · Status: **v1 — solid structured guide, deepening in progress** · Last reviewed: 2026-12-22
+> Category: **Data** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
 > [← Back to the Atlas index](../README.md) · [Foundations](../shared/foundations.md) · [Source bank](../shared/source-bank.md) · [Contribute](../CONTRIBUTING.md)
 
 ## Quick decision card
 
-Builds the pipelines and platforms that collect, clean, store and serve data reliably for analysts and AI models. No good AI without this role.
+Builds the pipelines and platforms that collect, clean, store and serve data reliably for analysts and AI models. No good AI without this role. The craft is trustworthy data movement at scale: ingestion from messy sources, idempotent transformations, schema evolution without breakage, orchestration with backfills, quality/lineage/observability, and cost-aware storage — with freshness and correctness SLAs other teams can build on.
 
 | Question | Answer |
 |---|---|
-| Best for | People who enjoy the core work above and want very high demand with high remote potential. |
-| Not for you if | You dislike the day-to-day work below, or need a guaranteed job in a few weeks — no honest guide can promise that. |
+| Best for | People who like software engineering + data systems, and want very high demand with high remote potential. |
+| Not for you if | You mainly want dashboards/business answers ([Data Analyst](data-analyst.md)) or model training/serving lifecycles ([MLOps Engineer](mlops-engineer.md)), or you dislike on-call-style reliability ownership. |
 | Coding level | High |
 | Maths level | Low–Medium |
 | Difficulty | Hard |
@@ -20,136 +20,218 @@ Builds the pipelines and platforms that collect, clean, store and serve data rel
 | Salary | **High relative to other AI roles.** Broad label only — pay varies widely by country, city, industry and experience. Check current listings for your market and see [how we handle salary evidence](../docs/how-we-curate.md#salary-and-demand-evidence). |
 | Similar / next roles | [MLOps Engineer](mlops-engineer.md), [AI Platform Engineer](ai-platform-engineer.md), [Data Scientist](data-scientist.md) |
 
+**Data Engineer vs MLOps / Data Analyst, in one line:** the data engineer owns data foundations for everyone — ingestion, storage, transformation, orchestration, quality, lineage, access, reliability and cost; MLOps owns the model lifecycle on top (training/serving, inference reliability, drift), and the analyst consumes modelled data to answer questions. Overlap is real (pipelines, orchestration, quality), but the primary customer and failure mode differ: wrong/late data vs wrong/late predictions vs wrong decisions.
+
 ## What this role does day to day
 
-- Turns an ambiguous problem into a scoped piece of work with a measurable definition of success.
-- Works with data, models or AI tools — and with the people who will use, buy or be affected by the result.
-- Evaluates quality honestly, documents limits, and iterates from real feedback rather than demo applause.
-- Core craft for this role: python, sql, data modelling, etl/elt, orchestration.
+- **Ingestion:** APIs, databases (CDC), files, event streams; connectors (Airbyte-style) vs hand-rolled extractors; handling rate limits, pagination, late/duplicate/out-of-order data. Artifact: source contract — schema, freshness, volume, owner, failure behaviour.
+- **Transformation and modelling:** SQL/dbt models, dimensional modelling, incremental merges, deduplication, slowly changing dimensions, semantic-layer definitions shared with analytics. Artifact: tested, documented models with lineage from source to mart.
+- **Storage and table formats:** warehouse vs lakehouse, partitioning/clustering, Iceberg/Delta-style table formats, retention and compaction. Artifact: storage design with query-pattern and cost justification.
+- **Orchestration:** Airflow/Dagster-style DAGs, scheduling, dependencies, retries, backfills, idempotency, environment promotion (dev/staging/prod). Artifact: pipeline that can re-run any historical window safely and prove it.
+- **Data quality and observability:** freshness/volume/schema checks, anomaly alerts, data contracts with producers, incident response when (not if) upstream breaks. Artifact: quality dashboard + runbook linking alert → impact → fix → backfill.
+- **Streaming where it earns it:** Kafka/Flink-style event pipelines, exactly-once semantics honestly scoped, stream-batch unification trade-offs. Artifact: latency/cost comparison proving streaming beats micro-batch for this use case — or not building it.
+- **Platform and cost engineering:** compute sizing, query optimisation, storage lifecycle, access control/privacy (PII handling, masking, retention/deletion), infrastructure as code. Artifact: cost-per-pipeline report with optimisation actions.
+- **Serving AI/analytics consumers:** feature/data products for ML, training-data snapshots with reproducibility, vector/embedding pipelines where relevant, SLAs negotiated with consumers. Artifact: data-product spec — schema, freshness, quality, owner, consumers.
+- **Communication:** negotiate SLAs and schema changes with producers/consumers, announce breaking changes with migration windows, write incident post-mortems without blame.
+
+Typical collaborators: data analysts/scientists (consumers), backend engineers (producers), MLOps/AI platform engineers, analytics engineers, security/privacy reviewers, and finance on cost.
 
 ## Skills map
 
-### Must have
-- Python
-- SQL
-- data modelling
-- ETL/ELT
-- orchestration
-- cloud storage
-- testing
+### Must have — and what "good" looks like
+
+- **SQL deeply:** joins, window functions, CTEs, incremental logic, query-plan reading, warehouse-specific optimisation. "Good" = you model in tested SQL/dbt, check row counts/grain at each step, and can explain why a query is slow or a join duplicated rows.
+- **Python for data systems:** APIs, file formats (Parquet/JSON/CSV), testing, packaging, error handling/retries. "Good" = pipelines are code-reviewed, tested, idempotent and observable — not notebooks scheduled by hope.
+- **Data modelling:** dimensional modelling, grain, facts/dimensions, slowly changing dimensions, normalisation trade-offs, semantic definitions. "Good" = analysts can self-serve without reverse-engineering your tables; grain is documented on every model.
+- **Orchestration and reliability:** DAG design, scheduling, backfills, idempotency, retry/alerting, environment promotion. "Good" = re-running any window is safe, failures page with impact context, and recovery is a runbook, not heroics.
+- **Storage/table-format literacy:** warehouse vs lakehouse, partitioning/clustering, Iceberg/Delta concepts (snapshots, schema evolution, time travel), retention/compaction. "Good" = storage choices justified by query patterns and cost, schema changes never silently break consumers.
+- **Data quality, lineage and contracts:** freshness/volume/schema checks, lineage from source to consumption, producer contracts, incident response. "Good" = bad data fails loudly before dashboards/models consume it, and impact analysis takes minutes.
+- **Cloud/platform basics:** object storage, compute sizing, IAM/access control, infrastructure as code, cost monitoring. "Good" = least-privilege access, PII handled deliberately, cost per pipeline known.
 
 ### Should have
-- Airflow, dbt, Spark, SQL warehouses
-- Clear written communication: READMEs, short reports, and explaining limits to non-specialists.
-- Evaluation thinking: baselines, test sets, and knowing when *not* to use AI.
+
+- One warehouse/lakehouse stack deeply (match target employers) plus dbt for transformation/testing/documentation.
+- Streaming: Kafka concepts (topics, partitions, consumer groups, schema registry), Flink/stream processing at working level, CDC patterns.
+- Distributed processing: Spark (batch/streaming) when single-node tools (DuckDB) stop being enough — and knowing when they are enough.
+- Ingestion tooling: Airbyte-style connectors, reverse-ETL awareness, API/CDC source patterns.
+- AI-data skills: training-data snapshots/versioning, feature pipelines, embedding/vector ingestion, data products for ML consumers.
 
 ### Nice to have
+
 - Adjacent-role skills from: [MLOps Engineer](mlops-engineer.md), [AI Platform Engineer](ai-platform-engineer.md), [Data Scientist](data-scientist.md).
-- Public writing, open-source contributions, or community teaching in this niche.
+- Public writing, open-source contributions, or community teaching in this niche; reproduced benchmarks with honest deltas from the original.
 
 ### Keywords from real job posts
-`data engineer, ETL, pipelines, Airflow, dbt, Spark`
+
+`data engineer, SQL, Python, dbt, Airflow, Dagster, Spark, Kafka, data warehouse, lakehouse, Iceberg, Delta Lake, ETL, ELT, data modelling, data quality, lineage, CDC, streaming, DuckDB`
 
 ## Prerequisites
 
-SQL and spreadsheet fluency help immediately; Python grows in importance by role — see [Foundations](../shared/foundations.md). Role-specific starting point: be comfortable with python before the deep stages, or plan to learn it in stage 1.
+- Strong SQL and Python, Git and testing habits — see [Foundations](../shared/foundations.md) (Python, Git, maths for ML, ML basics) and take the engineering parts first.
+- Basic distributed-systems intuition (partitions, replication, eventual consistency) — built during Phase 3 if missing; *Designing Data-Intensive Applications* below is the companion.
+- Linux/shell and cloud-account basics; a free-tier or local-first setup (DuckDB/dbt) is enough to start without cloud bills.
+- No ML depth required to start; consumer literacy (what analysts/models need) matters more.
 
 ## Roadmap with checkpoints
 
-### Foundations (weeks 1–4)
+Timings assume ~8–12 focused hours/week and prior SQL/Python. Software engineers compress Phases 1–2; analysts compress modelling and spend longer on systems/reliability.
 
-- Learn: SQL, data cleaning, descriptive statistics, one BI or notebook workflow done cleanly.
-- Role focus: apply it to data engineer problems using the skills and tools below.
-- ✅ Checkpoint: You can answer a business question from raw tables and show your working.
+### Phase 1 — SQL, modelling and local-first pipelines (weeks 1–6)
 
-### Core craft (months 2–4)
+- Learn: advanced SQL, dimensional modelling, dbt (models, tests, docs, lineage) with DuckDB as the local engine; Parquet and columnar thinking.
+- Build: Project 1 — ingest public data, model staging → marts in dbt-duckdb, with tests and documentation.
+- ✅ Checkpoint: You should now be able to state the grain of every model, prove row counts reconcile source-to-mart, and re-run the pipeline idempotently.
 
-- Learn: The main methods of this role, data-quality checks, reproducible workflows.
-- Role focus: apply it to data engineer problems using the skills and tools below.
-- ✅ Checkpoint: Your work can be re-run by someone else and gives the same answer.
+### Phase 2 — Orchestration, quality and reliability (months 2–4)
 
-### Depth (months 4–7)
+- Learn: Airflow (source bank) or Dagster-style orchestration, scheduling/dependencies/backfills, data-quality checks, alerting, environment promotion, incident runbooks.
+- Build: schedule Project 1 with backfill support, freshness/volume/schema checks and a failure drill (break upstream, detect, recover, backfill).
+- ✅ Checkpoint: You should now be able to re-run any historical window safely, show an alert firing on bad data before consumers see it, and walk through your recovery runbook.
 
-- Learn: Harder cases: messy joins, bias, leakage, scale, stakeholder disagreement about definitions.
-- Role focus: apply it to data engineer problems using the skills and tools below.
-- ✅ Checkpoint: You can defend a metric definition and quantify uncertainty instead of hiding it.
+### Phase 3 — Warehouse/lakehouse and scale-out processing (months 3–6)
 
-### Portfolio (months 5–9)
+- Learn: warehouse vs lakehouse architecture, Iceberg/Delta table formats, partitioning/clustering, Spark batch processing, cost optimisation. Data Engineering Zoomcamp (below) is a structured spine for this phase.
+- Build: Project 2 on a warehouse/lakehouse (or local Iceberg/Delta + Spark), with partitioning/cost analysis and schema-evolution exercise.
+- ✅ Checkpoint: You should now be able to justify storage/compute choices by query pattern and cost, evolve a schema without breaking consumers, and explain when Spark beats DuckDB — and when it does not.
 
-- Learn: Two or three public projects with a question, method, result and recommendation — not just charts.
-- Role focus: apply it to data engineer problems using the skills and tools below.
-- ✅ Checkpoint: A hiring manager can see the decision your work would change.
+### Phase 4 — Streaming, CDC and ingestion breadth (months 5–8)
+
+- Learn: Kafka (topics/partitions/consumer groups/schema registry), CDC patterns, Airbyte-style connectors, stream processing basics (Confluent courses below), exactly-once honesty.
+- Build: streaming or CDC pipeline into your lakehouse/warehouse with late/duplicate/out-of-order handling and a micro-batch comparison.
+- ✅ Checkpoint: You should now be able to prove whether streaming earns its complexity for a use case, and handle duplicates/late data without double-counting.
+
+### Phase 5 — Data products, AI consumers and platform judgement (months 7–11)
+
+- Learn: data contracts, semantic layers, training-data snapshots/versioning, feature/embedding pipelines, privacy/access/retention design, cost governance.
+- Build: Project 3 — a data product with contract, SLAs, quality/lineage, access control and cost report, serving an analytics and/or ML consumer.
+- ✅ Checkpoint: You should now be able to negotiate an SLA, design a breaking-change migration, and state your platform's cost and residual risks honestly.
+
+### Phase 6 — Portfolio and job readiness (months 9–12, overlapping)
+
+- Polish projects with architecture diagrams, runbooks and cost reports; practise SQL live-coding, pipeline/system-design and incident-scenario interviews.
+- ✅ Checkpoint: A hiring manager can trace data source-to-consumption, watch a failure drill, and see your reliability/cost judgement in 10 minutes.
 
 ## Three ways to learn this role
 
-- **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) + [YouTube](../shared/source-bank.md#youtube) + official docs, building the three projects below. Cost: your time and possibly small compute/API usage — set spending limits.
-- **Fastest path:** One structured course for this role, then project 2 and 3 with an evaluation set, then targeted interview preparation. Skip theory you cannot yet use.
-- **Deep path:** Add the [books](../shared/source-bank.md#books) and [research](../shared/source-bank.md#research) sources, reproduce a strong public result, and write up what you learned publicly.
+- **Free-only path:** Data Engineering Zoomcamp, dbt/DuckDB/Spark/Kafka/Iceberg/Delta/Airbyte docs, Confluent courses, Airflow via the [shared source bank](../shared/source-bank.md#data) (all free below). Cost: your time; local-first tooling avoids cloud bills until Phase 3.
+- **Fastest path:** SQL + dbt + DuckDB project → orchestration + quality/backfill drill → one warehouse/lakehouse stack matching target employers → streaming/CDC breadth → interview practice. Skip hand-rolling connectors where Airbyte-style tooling exists.
+- **Deep path:** *Designing Data-Intensive Applications* in full, Spark/Kafka internals, table-format deep dives, contributions to dbt/DuckDB/Airflow-ecosystem projects, and platform/cost-governance portfolio work. This is the staff-leaning route.
 
 ## Learning sources
 
-Curated once in the shared source bank (cost, level, language, time and why each source is included):
+Shared foundations are curated once in the [source bank](../shared/source-bank.md) — start with [courses](../shared/source-bank.md#courses), [official docs](../shared/source-bank.md#official-docs) and [data](../shared/source-bank.md#data) (including Apache Airflow) there. The role-specific sources below were verified on 2026-12-22. Format: cost · level · language · estimated time · why chosen · roadmap phase.
 
-- [Courses sources](../shared/source-bank.md#courses)
-- [Data sources](../shared/source-bank.md#data)
-- [Youtube sources](../shared/source-bank.md#youtube)
-- [Books sources](../shared/source-bank.md#books)
-- [Communities sources](../shared/source-bank.md#communities)
+### Courses & structured learning
 
-Start with one course and one project. A second course is rarely the bottleneck; evaluated practice is.
+- [Data Engineering Zoomcamp (GitHub)](https://github.com/DataTalksClub/data-engineering-zoomcamp) — free · beginner–intermediate · English · weeks (annual cohort + self-paced materials) · the standard free spine: ingestion, warehouse, dbt, batch/streaming with projects; check the repo for the current cohort/tools before starting · Phases 2–4.
+- [Confluent Developer courses](https://developer.confluent.io/courses/) — free (hands-on cloud exercises may need an account — set spend limits and delete clusters) · beginner–advanced · English · per-course hours–days · Kafka/Flink/streaming taught by the Kafka company, from fundamentals to stream processing · Phase 4.
+- [Microsoft DP-700 study guide (Fabric Data Engineer Associate)](https://learn.microsoft.com/en-gb/credentials/certifications/resources/study-guides/dp-700) — free study guide (exam paid; check current pricing) · intermediate · English · weeks of preparation · official skills outline for the Microsoft Fabric data-engineering exam; verified current at review time (skills measured as of 2026-10-19 per the guide). Worth it only for Microsoft/Fabric targets · Phases 3, 6.
+
+### Official docs — transformation, storage & processing
+
+- [dbt documentation — introduction](https://docs.getdbt.com/docs/introduction) — free/open source (paid cloud exists) · beginner–advanced · English · reference + tutorials · SQL transformation with tests, docs and lineage; the analytics-engineering standard and this role's daily driver · Phases 1–3.
+- [DuckDB documentation](https://duckdb.org/docs/stable/) — free/open source · beginner–advanced · English · reference · fast local analytical SQL over Parquet/CSV; the zero-bill engine for learning modelling/dbt before cloud scale · Phases 1–3.
+- [Apache Spark documentation](https://spark.apache.org/documentation.html) — free/open source · intermediate–advanced · English · reference · distributed batch/streaming processing when single-node tools stop being enough; learn partitioning/shuffle costs, not just APIs · Phase 3.
+- [Apache Kafka documentation](https://kafka.apache.org/documentation/) — free/open source · intermediate–advanced · English · reference · event streaming fundamentals: topics, partitions, producers/consumers, delivery semantics · Phase 4.
+- [Apache Iceberg documentation](https://iceberg.apache.org/docs/latest/) — free/open source · intermediate–advanced · English · reference · open table format: snapshots, schema/partition evolution, time travel on lakehouse storage · Phase 3.
+- [Delta Lake documentation](https://docs.delta.io/latest/index.html) — free/open source · intermediate–advanced · English · reference · the other major open table format (ACID transactions, schema enforcement/evolution); learn one deeply, compare honestly · Phase 3.
+- [Airbyte documentation](https://docs.airbyte.com/) — free/open source (paid cloud exists) · beginner–intermediate · English · reference · connector-based ingestion (APIs/databases/files) so you build contracts and quality, not hundreds of extractors · Phases 2, 4.
+
+### Books & codebases to study
+
+- Kleppmann — *Designing Data-Intensive Applications* (book; already linked from another role page, so named here without repeating the URL — a source-bank promotion candidate) — paid book (check edition before buying; a newer edition was announced around review time) · intermediate–advanced · English · weeks, read selectively · replication, partitioning, transactions, batch/stream processing — the systems intuition behind every pipeline decision. First edition is 2017; concepts endure, tool examples date · Phases 3–5.
+- [Data Engineering Zoomcamp — video playlist (YouTube)](https://www.youtube.com/playlist?list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb) — free · beginner–intermediate · English · per-video hours · recorded Zoomcamp sessions to follow alongside the GitHub materials above, especially for warehouse/dbt/streaming walkthroughs · Phases 2–4.
+- [dbt-duckdb (GitHub)](https://github.com/duckdb/dbt-duckdb) — free/open source · intermediate · English · study + use · run dbt against DuckDB locally; the modern-data-stack-in-a-box for Phase 1 projects and CI · Phases 1–2.
+
+Start with dbt + DuckDB and Project 1, Zoomcamp as the spine. A second warehouse certification is rarely the bottleneck; idempotent, observable, cost-aware pipelines are.
 
 ## Tools & stack
 
-- Airflow
-- dbt
-- Spark
-- SQL warehouses
-- Docker
-- cloud platforms
+Learn concepts first, then the current tool; names change faster than concepts.
 
-Tool names change faster than concepts. Learn the concept (evaluation, retrieval, deployment, monitoring), then the current tool.
+- **Core:** SQL, Python, Git, testing, Parquet/columnar formats, infrastructure as code, cost monitoring.
+- **Transformation/modelling:** dbt (tests/docs/lineage), dimensional modelling, semantic-layer definitions, data contracts.
+- **Storage/processing:** DuckDB locally; warehouse/lakehouse with Iceberg/Delta; Spark at scale; partitioning/clustering and retention/compaction.
+- **Ingestion/streaming:** Airbyte-style connectors, CDC, Kafka + schema registry, stream processing where it earns it.
+- **Orchestration/reliability:** Airflow via the [source bank](../shared/source-bank.md#data) or Dagster-style assets, backfills, quality/observability, alerting and runbooks.
 
 ## Projects to build
 
-1. **Beginner — Batch pipeline with tests and lineage.** Proves the core workflow end to end on clean data.
-2. **Intermediate — Streaming ingestion demo.** Proves you can handle messy data, evaluation and failure analysis.
-3. **Portfolio — Warehouse model with documentation.** Proves job-level judgement: scoping, metrics, trade-offs and communication.
+For every project publish: architecture diagram, source contracts, grain/model documentation, quality checks, backfill/idempotency proof, failure drill, cost report, and how to re-run it. A pipeline that only ran once on happy-path data is marketing, not evidence. Public/sample data only — never employer/client data.
 
-For every project, publish: problem, data/source, method, baseline, metrics, failure cases, limits, and how to run it. That README is your evidence.
+### 1. Beginner — Local-first dbt + DuckDB warehouse
+
+Ingest a messy public dataset (API/files), model staging → intermediate → marts in dbt-duckdb with tests and docs.
+
+- Acceptance criteria: grain documented per model; source-to-mart row counts reconciled; dbt tests (unique/not-null/relationships/custom) passing; idempotent re-runs proven; lineage/docs generated; README lets a stranger rebuild it locally at zero cloud cost.
+- Proves to an employer: SQL/modelling craft, testing discipline and documentation — the daily core of the job.
+
+### 2. Intermediate — Orchestrated pipeline with quality, backfills and failure drill
+
+Schedule Project 1 (or a warehouse/lakehouse version) with orchestration, incremental loads, schema-evolution handling and observability.
+
+- Acceptance criteria: any historical window backfillable safely; freshness/volume/schema checks alert before consumers are affected; failure drill documented (break upstream → detect → impact analysis → fix → backfill); partitioning/cost analysis included; breaking-change migration demonstrated.
+- Proves: reliability engineering — idempotency, observability and incident handling, not just ETL.
+
+### 3. Portfolio — Data product serving analytics + AI consumers
+
+End-to-end data product: ingestion (batch + streaming/CDC element), lakehouse/warehouse storage, modelled marts/semantic definitions, training-data snapshot or feature output, access control and SLAs.
+
+- Acceptance criteria: data contract and SLA (freshness, quality, owner, consumers) written; late/duplicate/out-of-order data handled without double-counting; privacy/access/retention design stated; cost-per-pipeline report with optimisation actions; design doc covering alternatives (batch vs streaming, warehouse vs lakehouse, build vs connector) and residual risks.
+- Proves: job-level judgement — platform, cost, governance and consumer communication.
 
 ## GitHub repos to study
 
-- Start from the official projects in the [source bank](../shared/source-bank.md#official-docs) for the tools above — read their READMEs, examples and issues before random tutorials.
-- Study one well-documented project in this niche end to end: how they structure code, tests, evaluation and releases.
-- Contribute a small fix or documentation improvement; maintainers' review teaches professional standards fast.
+Study these as engineering artefacts — structure, tests, docs, issues — not as copy-paste sources. (Links above; not repeated here to keep one canonical listing per source.)
+
+- Data Engineering Zoomcamp: project structure across ingestion/warehouse/dbt/streaming, and peer-review standards.
+- dbt-duckdb and the dbt ecosystem: adapter design, testing patterns, documentation generation.
+- Iceberg/Delta/Spark/Kafka: table-format and streaming internals at the level your target jobs probe.
+- Contribute a small fix, test or docs improvement to one of them; maintainers' review teaches professional standards fast.
 
 ## Certifications: worth it or skip?
 
-A recognised data/BI or cloud data certification can help for screening, but a portfolio with real questions beats a pile of badges. Skip certificates that never make you write SQL.
+Worth it selectively, by stack. The Microsoft DP-700 (Fabric Data Engineer Associate) is a real proctored exam — verified current via the official study guide above — and helps only when target employers run Microsoft Fabric and screen for it. By the same rule, a warehouse/cloud data-engineering exam is worth it only on the exact stack your target postings name, after the portfolio exists; generic multi-cloud certificate stacking does not hire. Spend first on projects with failure drills and cost reports.
 
 ## Jobs, CV & interviews
 
-- Search job boards and company pages with: `data engineer, ETL, pipelines, Airflow, dbt, Spark`. Read 20 real postings and tally repeated requirements — that tally is your personal syllabus.
-- CV: lead with projects and measured results, mirror the posting's keywords honestly, link your GitHub/portfolio, and cut skills you cannot discuss.
-- Interviews: Expect: live SQL, metric definition, spotting a misleading chart, explaining a result to a non-technical stakeholder, and how you checked the data was trustworthy.
+- Search with: `data engineer, analytics engineer, data platform engineer, ETL developer, streaming engineer`. Read 20 real postings and tally repeated requirements — warehouse choice, dbt/Airflow/Spark/Kafka expectations and cloud vary by market; aim your stack at your targets.
+- **CV/LinkedIn keywords (only ones you can defend):** data engineering, SQL, Python, dbt, Airflow, Spark, Kafka, data warehouse, lakehouse, Iceberg, Delta Lake, data modelling, data quality, lineage, CDC, streaming, DuckDB, cost optimisation.
+- CV bullets should carry measured impact: freshness/latency achieved, data volume, quality incidents prevented/caught, backfill safety, cost saved. Never claim scale or reliability you cannot evidence.
+- **Interview topics and example question types:**
+  - SQL live-coding: deduplication, incremental merges, sessionisation, slowly changing dimensions — narrate grain and row-count checks.
+  - Pipeline design: "Design ingestion + modelling for this source at this volume/freshness. Where does it break first?"
+  - Reliability: "Upstream silently changed schema at 03:00 and dashboards are wrong. Walk me through detection, impact, fix, backfill, prevention."
+  - Modelling: "Model orders/customers/products for analytics and ML training. Grain, keys, history, semantic definitions?"
+  - Streaming vs batch: "When does this use case earn Kafka/Flink complexity? Prove it with latency/cost."
+  - Cost/platform: "Warehouse spend doubled. How do you find and fix the drivers without breaking SLAs?"
 
 ## Freelance & business angle
 
-Dashboards, reporting automation, data cleaning and audit packages for small businesses are sellable early. Price the decision and the maintenance, not the chart count.
+Sell trustworthy, cost-aware data foundations — not pipelines nobody owns. Productised offers that fit this role:
+
+- **Pipeline build sprint:** fixed-scope ingestion → warehouse/lakehouse → dbt marts for agreed sources, with tests, docs, lineage and handover runbook.
+- **Data-quality & lineage audit:** find where numbers break between source and dashboard/model; deliver contracts, checks, alerting and prioritised fixes.
+- **Warehouse/lakehouse foundation:** storage/modelling/orchestration setup with access control, environments and cost guardrails for a team outgrowing spreadsheets/scripts.
+- **Cost & reliability optimisation:** query/storage/compute audit with measured savings actions that preserve SLAs.
+- Price against reliability and risk: agree data access, PII handling, environments and on-call boundaries in writing first; never take production credentials or personal data without a contract covering them.
 
 ## Career progression
 
-Typical growth: junior/associate → independent practitioner → senior/lead → specialist, architect, manager or founder, depending on whether you deepen craft, scope or people leadership. Natural adjacent moves: [MLOps Engineer](mlops-engineer.md), [AI Platform Engineer](ai-platform-engineer.md), [Data Scientist](data-scientist.md).
+Typical growth: junior data/analytics engineer → data engineer owning pipelines/domains end to end → senior/staff (platform architecture, data products, cost/governance) → data platform lead, or sideways into [MLOps Engineer](mlops-engineer.md), [AI Platform Engineer](ai-platform-engineer.md) or [Data Scientist](data-scientist.md). Seniority here is mostly judgement: contracts, reliability, cost, schema evolution and knowing when batch beats streaming.
 
 ## Common mistakes
 
-- Charts with no question, no denominator and no caveat.
-- Silent data cleaning that changes the answer.
-- Treating correlation as causation in recommendations.
-- No data-quality checks before analysis or modelling.
+- Notebook pipelines: untested, non-idempotent, unobservable jobs that double-count on re-run and fail silently.
+- Grain blindness: models with undocumented grain, joins that multiply rows, metrics nobody can reconcile.
+- Schema-evolution roulette: upstream changes breaking consumers with no contracts, versioning or migration windows.
+- Streaming by fashion: Kafka/Flink complexity where micro-batch would meet the SLA at a fraction of the cost and failure modes.
+- Quality as an afterthought: no freshness/volume/schema checks, bad data discovered by stakeholders or models first.
+- Cost and access neglect: unpartitioned scans, immortal storage, over-privileged access, PII copied everywhere without retention/deletion design.
+- Portfolio of one-off ETL scripts with no tests, backfills, failure drills or cost reports — indistinguishable from coursework.
 
 ## Status & contributing
 
-- Status: **v1 — solid structured guide, deepening in progress.** Sources are curated in the [shared source bank](../shared/source-bank.md); role-specific deepening happens through reviewed contributions.
+- Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources live in the [shared source bank](../shared/source-bank.md); role-specific sources above were checked on the date shown, with dated material flagged in place.
 - Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../docs/how-we-curate.md).
 - Improve this page: [Contributing](../CONTRIBUTING.md) · [Suggest a resource](../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../.github/ISSUE_TEMPLATE/broken-link.md)

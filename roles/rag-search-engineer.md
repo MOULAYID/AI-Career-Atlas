@@ -1,152 +1,242 @@
 # RAG / Search Engineer
 
-> Category: **Product & engineering** · Status: **v1 — solid structured guide, deepening in progress** · Last reviewed: 2026-12-22
+> Category: **Product & engineering** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
 > [← Back to the Atlas index](../README.md) · [Foundations](../shared/foundations.md) · [Source bank](../shared/source-bank.md) · [Contribute](../CONTRIBUTING.md)
 
 ## Quick decision card
 
-Makes AI answer from trusted documents: chunking, embeddings, retrieval, ranking, citations and measuring whether answers are actually grounded.
+Makes AI answer from trusted documents: chunking, embeddings, retrieval, ranking, citations and measuring whether answers are actually grounded. This is information retrieval with an LLM on top — the craft is getting the right evidence in front of the model, with permissions and freshness intact, and proving it with retrieval metrics.
 
 | Question | Answer |
 |---|---|
-| Best for | People who enjoy the core work above and want very high demand with high remote potential. |
-| Not for you if | You dislike the day-to-day work below, or need a guaranteed job in a few weeks — no honest guide can promise that. |
-| Coding level | High |
-| Maths level | Medium |
-| Difficulty | Hard |
+| Best for | Engineers who enjoy data pipelines, ranking problems and measurable quality: recall, precision, latency and "why did it retrieve that?" debugging. |
+| Not for you if | You want to train/fine-tune models as the main job (see [LLM Engineer](llm-engineer.md)), or you dislike messy documents, metadata and evaluation sets. |
+| Coding level | High — production Python, APIs, data pipelines, SQL, indexing jobs, testing. |
+| Maths level | Medium — vectors/cosine similarity, probability basics, ranking metrics (recall@k, MRR, nDCG), sampling for eval sets. |
+| Difficulty | Hard — demos are easy; trustworthy retrieval over real, permissioned, changing corpora is not. |
 | Realistic time to job-ready | 6–12 months of consistent, project-based study (faster with relevant prior experience) |
 | Demand | Very high |
 | Remote potential | High |
 | Salary | **High relative to other AI roles.** Broad label only — pay varies widely by country, city, industry and experience. Check current listings for your market and see [how we handle salary evidence](../docs/how-we-curate.md#salary-and-demand-evidence). |
-| Similar / next roles | [LLM Engineer](llm-engineer.md), [NLP Engineer](nlp-engineer.md), [Data Engineer](data-engineer.md) |
+| Similar / next roles | [LLM Engineer](llm-engineer.md), [NLP Engineer](nlp-engineer.md), [Data Engineer](data-engineer.md), [AI Engineer](ai-engineer.md) |
+
+**RAG/Search vs AI Engineer vs LLM Engineer:** the RAG/Search Engineer owns the *corpus and retrieval layer* — ingestion, chunking, indexing, hybrid search, ranking, citations, freshness and permissions. The [AI Engineer](ai-engineer.md) owns the whole application feature around it. The [LLM Engineer](llm-engineer.md) owns the model layer: fine-tuning, inference and serving. If the answer is wrong because the evidence never arrived, that is this role's bug.
 
 ## What this role does day to day
 
-- Turns an ambiguous problem into a scoped piece of work with a measurable definition of success.
-- Works with data, models or AI tools — and with the people who will use, buy or be affected by the result.
-- Evaluates quality honestly, documents limits, and iterates from real feedback rather than demo applause.
-- Core craft for this role: python, embeddings, vector databases, information retrieval, evaluation.
+- **Corpus audit and ingestion design:** inventory sources (docs, tickets, PDFs, wikis, databases), owners, update rates, permissions, duplicates and stale content. Artifact: corpus map with freshness and access rules per source.
+- **Parsing and chunking:** extract text/tables/structure from PDFs, HTML and office files; choose chunk size/overlap or structure-aware splitting; keep titles, headings, page numbers and source IDs as metadata. Artifact: versioned ingestion pipeline with failure logs per document.
+- **Embedding and indexing:** pick embedding models by measured retrieval quality (not leaderboard alone), build vector + keyword indexes, plan re-indexing when models or chunking change. Artifact: index config with model/version pinned.
+- **Query understanding and retrieval:** query rewriting/expansion, filters, hybrid BM25+vector fusion, reranking, deduplication, context packing within a token budget. Artifact: retrieval config with before/after metrics.
+- **Grounding and citations:** force answers to cite retrieved chunks, design "not in the documents" refusal, check citation correctness — a citation that does not support the claim is a bug, not decoration.
+- **Evaluation:** build labelled query sets (answerable, unanswerable, ambiguous, permission-restricted), measure recall@k, MRR/nDCG, faithfulness and answer quality separately, so retrieval failures are not hidden by fluent generation. Artifact: eval report per index/prompt/model change.
+- **Permissions and privacy:** permission-aware retrieval so users only retrieve what they may open; PII handling in indexes and logs; deletion propagation when source documents are removed.
+- **Operations:** incremental updates, index freshness SLAs, latency/cost per query, cache strategy, monitoring for empty-result rate, citation rate and user feedback. Stakeholders: product, support/knowledge owners, data engineering, security/legal, and the AI engineers consuming the retrieval API.
 
 ## Skills map
 
-### Must have
-- Python
-- embeddings
-- vector databases
-- information retrieval
-- evaluation
-- data pipelines
+### Must have — and what "good" looks like
+
+- **Information retrieval fundamentals:** inverted indexes, BM25/TF-IDF intuition, tokenisation, stop words, stemming, relevance. "Good" = you know when keyword search beats vectors (exact codes, names, rare terms) and combine both deliberately.
+- **Embeddings and vector search:** embedding models, cosine/dot similarity, ANN indexes, metadata filtering, hybrid fusion (e.g. reciprocal rank fusion), rerankers (cross-encoders). "Good" = you can explain a bad ranking from scores and metadata, not vibes.
+- **Document processing:** PDF/HTML/office parsing, table extraction, OCR awareness, deduplication, language detection, chunking strategies and their failure modes.
+- **Evaluation craft:** golden query sets, recall@k, precision, MRR, nDCG, faithfulness/groundedness checks, human labelling guidelines, judge calibration. "Good" = every retrieval change ships with a measured delta and known regressions.
+- **Production Python and data engineering:** pipelines, SQL, APIs, queues/batch jobs, idempotent re-ingestion, schema/version management for indexes.
+- **LLM application basics:** context assembly, prompt design for grounded answers, structured outputs, token budgets, caching — enough to own the seam between retrieval and generation.
 
 ### Should have
-- Vector databases, LangChain, embedding models, search engines
-- Clear written communication: READMEs, short reports, and explaining limits to non-specialists.
-- Evaluation thinking: baselines, test sets, and knowing when *not* to use AI.
+
+- Search UX: facets, filters, autocomplete, result highlighting, "did you mean", zero-result handling.
+- Multilingual retrieval and cross-lingual embeddings; domain vocabularies and synonym management.
+- Security: prompt injection via retrieved documents, access-control testing, audit logs of what was retrieved for whom.
+- Cost/latency engineering: embedding batching, index size/memory trade-offs, reranker depth vs latency.
 
 ### Nice to have
-- Adjacent-role skills from: [LLM Engineer](llm-engineer.md), [NLP Engineer](nlp-engineer.md), [Data Engineer](data-engineer.md).
-- Public writing, open-source contributions, or community teaching in this niche.
+
+- Learning-to-rank, personalisation, recommendation basics; graph retrieval (GraphRAG-style entity extraction) where relationships matter.
+- Adjacent depth from [NLP Engineer](nlp-engineer.md) or [Data Engineer](data-engineer.md).
 
 ### Keywords from real job posts
-`RAG engineer, retrieval augmented generation, semantic search, embeddings`
+
+`RAG engineer, search engineer, information retrieval, vector search, hybrid search, embeddings, reranking, chunking, Elasticsearch/OpenSearch, relevance, recall@k, groundedness, citations`
 
 ## Prerequisites
 
-Comfort with APIs and Git; coding depth varies by role — see [Foundations](../shared/foundations.md). Role-specific starting point: be comfortable with python before the deep stages, or plan to learn it in stage 1.
+- Production Python, Git, SQL, JSON and HTTP APIs — see [Foundations](../shared/foundations.md).
+- Basic statistics and linear-algebra intuition (vectors, similarity); no deep-learning training required to start.
+- Comfort reading messy real documents; this role lives in other people's PDFs.
 
 ## Roadmap with checkpoints
 
-### Foundations (weeks 1–4)
+Timings assume ~8–12 focused hours/week and prior coding ability.
 
-- Learn: How LLMs and APIs actually behave: tokens, context, temperature, structured output, failure modes.
-- Role focus: apply it to rag / search engineer problems using the skills and tools below.
-- ✅ Checkpoint: You can build a small AI feature and list how it can fail.
+### Phase 1 — Search fundamentals before vectors (weeks 1–4)
 
-### Core build (months 2–4)
+- Learn: tokenisation, inverted indexes, BM25, relevance, precision/recall, query logs and zero-result analysis.
+- Build: keyword search over a document set with a small labelled query set and recall/precision reporting.
+- ✅ Checkpoint: You should now be able to explain why a document ranked first, and measure whether a ranking change helped.
 
-- Learn: The main patterns of this role (retrieval, tools, evaluation, deployment) in one real project.
-- Role focus: apply it to rag / search engineer problems using the skills and tools below.
-- ✅ Checkpoint: Your project has an evaluation set, not just a demo that worked once.
+### Phase 2 — Embeddings and vector retrieval (weeks 5–8)
 
-### Reliability (months 4–7)
+- Learn: embedding models, chunking, vector indexes, metadata filters, similarity thresholds, embedding-model selection by task.
+- Build: semantic search API over the same corpus; compare keyword vs vector on your query set.
+- ✅ Checkpoint: You should now be able to show, with numbers, where semantic search wins and where it loses to BM25.
 
-- Learn: Guardrails, tracing, cost/latency budgets, human approval for risky actions, regression tests.
-- Role focus: apply it to rag / search engineer problems using the skills and tools below.
-- ✅ Checkpoint: You can show quality, cost and latency numbers and what you traded off.
+### Phase 3 — Hybrid search, reranking and grounded answers (weeks 9–13)
 
-### Portfolio (months 5–9)
+- Learn: hybrid fusion, rerankers, query rewriting, context packing, citations, refusal behaviour, contextual chunk enrichment.
+- Build: document Q&A with citations, refusal and per-stage diagnostics (retrieved? ranked? used? cited correctly?).
+- ✅ Checkpoint: You should now be able to take a wrong answer and prove which stage failed, then fix that stage measurably.
 
-- Learn: Ship something public, gather feedback, iterate, document architecture and failures.
-- Role focus: apply it to rag / search engineer problems using the skills and tools below.
-- ✅ Checkpoint: A stranger can use it, and you can explain every major design choice.
+### Phase 4 — Evaluation at scale (months 4–6)
+
+- Learn: larger golden sets, nDCG/MRR, faithfulness metrics, LLM-as-judge calibration, regression suites in CI, benchmark literacy (BEIR/MTEB-style thinking).
+- Build: eval harness that diffs two index/prompt/model versions and blocks regressions.
+- ✅ Checkpoint: You should now be able to defend an embedding-model or chunking change with an eval report, including its regressions.
+
+### Phase 5 — Permissions, freshness and operations (months 6–9)
+
+- Learn: permission-aware retrieval, incremental indexing, deletion propagation, freshness monitoring, latency/cost budgets, injection defence for retrieved content.
+- Build: multi-user corpus where two users get different, correct result sets from the same index.
+- ✅ Checkpoint: You should now be able to state index freshness, p95 query latency, cost per query, and prove no user can retrieve another's documents.
+
+### Phase 6 — Portfolio and job readiness (months 9–12, overlapping)
+
+- Polish the three projects, publish failure analyses, practise search system-design interviews.
+- ✅ Checkpoint: A stranger can run each project, see its retrieval metrics and failure cases, and understand your trade-offs in 10 minutes.
 
 ## Three ways to learn this role
 
-- **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) + [YouTube](../shared/source-bank.md#youtube) + official docs, building the three projects below. Cost: your time and possibly small compute/API usage — set spending limits.
-- **Fastest path:** One structured course for this role, then project 2 and 3 with an evaluation set, then targeted interview preparation. Skip theory you cannot yet use.
-- **Deep path:** Add the [books](../shared/source-bank.md#books) and [research](../shared/source-bank.md#research) sources, reproduce a strong public result, and write up what you learned publicly.
+- **Free-only path:** IR textbook + official search/vector docs below + [source bank courses](../shared/source-bank.md#courses) and [official docs](../shared/source-bank.md#official-docs), building all three projects on public corpora.
+- **Fastest path:** One vector store + one hybrid-search engine, Project 2 with a real query set, then evaluation depth. Skip exotic retrieval until hybrid+rerank is measured.
+- **Deep path:** Work through the IR book properly, reproduce benchmark-style evaluations, study a production search engine's ranking internals, contribute to an open-source retrieval tool.
 
 ## Learning sources
 
-Curated once in the shared source bank (cost, level, language, time and why each source is included):
+Shared sources are curated once in the [source bank](../shared/source-bank.md) — see [courses](../shared/source-bank.md#courses), [official docs](../shared/source-bank.md#official-docs) (including Ragas and LangChain there), [books](../shared/source-bank.md#books) and [blogs & newsletters](../shared/source-bank.md#blogs--newsletters). Role-specific sources below were verified on 2026-12-22. Format: cost · level · language · estimated time · why chosen · roadmap phase.
 
-- [Courses sources](../shared/source-bank.md#courses)
-- [Official Docs sources](../shared/source-bank.md#official-docs)
-- [Youtube sources](../shared/source-bank.md#youtube)
-- [Blogs Newsletters sources](../shared/source-bank.md#blogs--newsletters)
-- [Communities sources](../shared/source-bank.md#communities)
+### Foundations & practitioner writing
 
-Start with one course and one project. A second course is rarely the bottleneck; evaluated practice is.
+- [Introduction to Information Retrieval (Manning, Raghavan & Schütze, Stanford)](https://nlp.stanford.edu/IR-book/) — free online · intermediate · English · read selectively over weeks · the durable textbook for indexing, BM25, evaluation and relevance. Dated: book from 2008, so pre-dates embeddings/LLMs — use for fundamentals, not current tooling · Phases 1, 4.
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — free · intermediate · English · ~30 min · practitioner technique: prepend chunk context before embedding/BM25 indexing, with measured failure-rate reductions. Dated September 2024; model/pricing specifics will have moved, the method endures · Phase 3.
+
+### Search engines & hybrid retrieval
+
+- [Elastic — Hybrid search documentation](https://www.elastic.co/docs/solutions/search/hybrid-search) — free docs, paid cloud/self-managed options · intermediate · English · an afternoon · production hybrid search (BM25 + vectors, fusion, reranking) in the most common enterprise search stack · Phases 1, 3, 5.
+- [OpenSearch — Hybrid search documentation](https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/index/) — free/open source docs · intermediate · English · an afternoon · the open-source counterpart: score normalisation and fusion techniques explained concretely · Phases 1, 3.
+- [Weaviate — Hybrid search documentation](https://weaviate.io/developers/weaviate/search/hybrid) — free/open source, paid cloud · intermediate · English · 1–2 hours · vector-native database with keyword+vector hybrid and fusion controls; good contrast with Elastic/OpenSearch · Phases 2–3.
+- [Vespa — Hybrid search tutorial](https://docs.vespa.ai/en/learn/tutorials/hybrid-search.html) — free/open source docs · intermediate–advanced · English · a few hours · ranking-phase thinking from a serious search/serving engine; teaches retrieval vs ranking separation · Phases 3–5.
+
+### Vector stores, embeddings & ingestion
+
+- [Pinecone documentation](https://docs.pinecone.io/) — free docs, paid service · beginner–intermediate · English · quickstart in an hour · managed vector search reference: namespaces, metadata filtering, hybrid queries; learn the concepts even if you self-host · Phase 2.
+- [pgvector (GitHub)](https://github.com/pgvector/pgvector) — free/open source · intermediate · English · an afternoon · vector search inside Postgres — often the right answer before a dedicated vector database; indexing and filtering trade-offs in SQL · Phases 2, 5.
+- [Sentence Transformers documentation](https://www.sbert.net/) — free/open source · intermediate · English · a few hours · embedding models, training/fine-tuning embeddings, semantic search and reranking models from one maintained toolkit · Phases 2–3.
+- [Unstructured — Partitioning documentation (open source)](https://docs.unstructured.io/open-source/core-functionality/partitioning) — free/open source, paid platform · intermediate · English · an afternoon · turning PDFs/office/HTML into structured elements before chunking; ingestion quality is where RAG projects quietly succeed or fail · Phases 2–3.
+- [Haystack — ChromaDocumentStore documentation](https://docs.haystack.deepset.ai/docs/chromadocumentstore) — free/open source · intermediate · English · 1–2 hours · entry point into Haystack's pipeline/document-store model via a concrete store implementation; note this links a specific component page, not the framework overview · Phases 2–3.
+
+### Evaluation & reranking
+
+- [BEIR (GitHub)](https://github.com/beir-cellar/beir) — free/open source · intermediate–advanced · English · a weekend to run a subset · heterogeneous IR benchmark; teaches why retrieval quality does not transfer automatically across domains · Phase 4.
+- [MTEB leaderboard (Hugging Face Space)](https://huggingface.co/spaces/mteb/leaderboard) — free · intermediate · English · 30 min to explore, revisit per model choice · embedding-model comparison across tasks; use to shortlist, then validate on your own query set · Phases 2, 4.
+- [Cohere — Rerank documentation](https://docs.cohere.com/docs/rerank) — free docs, paid API · beginner–intermediate · English · 1 hour · clear reference for cross-encoder reranking: candidate depth, relevance scores, multilingual behaviour · Phase 3.
+
+Start with keyword search and a labelled query set. Vectors added to an unmeasured system just fail more fluently.
 
 ## Tools & stack
 
-- Vector databases
-- LangChain
-- embedding models
-- search engines
+- **Languages/data:** Python, SQL/Postgres, JSON, document parsers, batch/queue jobs for ingestion.
+- **Search:** Elasticsearch/OpenSearch-class engines for BM25+hybrid; a vector store (pgvector, Weaviate, Pinecone-class, or Qdrant — see the [AI Engineer](ai-engineer.md) page) chosen by scale/permissions, not fashion.
+- **Models:** embedding models (API or local via Sentence Transformers), cross-encoder rerankers, an LLM for grounded generation.
+- **Evaluation:** golden query sets, recall@k/MRR/nDCG scripts, faithfulness checks (Ragas is in the [source bank](../shared/source-bank.md#official-docs)), trace logging of retrieved chunks per answer.
+- **Operations:** incremental indexing, freshness dashboards, deletion propagation, permission tests in CI.
 
-Tool names change faster than concepts. Learn the concept (evaluation, retrieval, deployment, monitoring), then the current tool.
+## Decision heuristics
+
+- Fix stages in order: corpus quality → parsing/chunking → retrieval recall → ranking → context packing → generation. Prompt tweaks cannot recover evidence that was never retrieved.
+- Prefer hybrid search by default; go vector-only or keyword-only only when your labelled query set proves it for this corpus.
+- Choose chunking by document structure and question type, not a universal token count; tables, code and legal clauses chunk differently from prose.
+- Spend reranker depth where recall is already good; reranking cannot rescue a candidate set missing the right document.
+- Treat permissions and deletion as retrieval features with tests, not as application-layer afterthoughts.
+- Re-embed deliberately: embedding-model changes are index migrations with eval gates and rollback, not config flips.
 
 ## Projects to build
 
-1. **Beginner — Document search with citation accuracy report.** Proves the core workflow end to end on clean data.
-2. **Intermediate — Hybrid keyword+vector search comparison.** Proves you can handle messy data, evaluation and failure analysis.
-3. **Portfolio — Enterprise RAG with access control.** Proves job-level judgement: scoping, metrics, trade-offs and communication.
+For every project publish: corpus, chunking, embedding/index choices, baseline, retrieval + answer metrics, failure cases, latency/cost, and how to run it.
 
-For every project, publish: problem, data/source, method, baseline, metrics, failure cases, limits, and how to run it. That README is your evidence.
+### 1. Beginner — Hybrid search over a public corpus, measured
+
+Search (not chat) over documentation or articles: keyword, vector and hybrid modes behind one API/UI, with a labelled query set.
+
+- Acceptance criteria: at least 50 labelled queries including exact-term, paraphrase and unanswerable cases; recall@k and MRR reported per mode; hybrid beats or matches each single mode, or you explain why not; zero-result and filter behaviour handled.
+- Proves to an employer: retrieval fundamentals and honest measurement, not a chatbot demo.
+
+### 2. Intermediate — Grounded Q&A with citations and refusal
+
+Document Q&A where every claim cites a retrieved chunk and unanswerable questions refuse.
+
+- Acceptance criteria: citation correctness checked on a labelled set (citation supports claim, not merely present); refusal precision/recall reported; reranking and contextual chunking each evaluated as separate changes; failure taxonomy counts ingestion vs retrieval vs ranking vs generation errors.
+- Proves: you can build trustworthy RAG and debug it stage by stage.
+
+### 3. Portfolio — Permission-aware, continuously updated knowledge search
+
+Multi-source corpus with per-user permissions, incremental updates and deletion, deployed with monitoring.
+
+- Acceptance criteria: two test users provably retrieve disjoint restricted sets; a deleted/updated source document stops appearing within a stated freshness window; injection test documents cannot steer answers or leak restricted chunks; p95 latency, cost per query, empty-result and citation rates dashboarded; design doc covers index versioning and re-embedding migration.
+- Proves: production judgement — security, freshness, economics — the senior version of this role.
 
 ## GitHub repos to study
 
-- Start from the official projects in the [source bank](../shared/source-bank.md#official-docs) for the tools above — read their READMEs, examples and issues before random tutorials.
-- Study one well-documented project in this niche end to end: how they structure code, tests, evaluation and releases.
-- Contribute a small fix or documentation improvement; maintainers' review teaches professional standards fast.
+Study structure, tests and evaluation code, not just READMEs. (Links above; not repeated here to keep one canonical listing per source.)
+
+- pgvector and Sentence Transformers: index types, distance functions, embedding training/evaluation code.
+- BEIR: how heterogeneous retrieval benchmarks and metrics are implemented.
+- Haystack/Unstructured: pipeline and document-element abstractions, and where they leak.
+- OpenSearch/Weaviate/Vespa docs and repos: fusion, ranking phases and operational concerns at scale.
 
 ## Certifications: worth it or skip?
 
-Cloud AI certifications help for architect/platform roles on that cloud. For builder roles, shipped products and evaluation rigour usually outweigh certificates.
+Mostly skip. A search-vendor certification (Elastic/OpenSearch-class) is worth it only when target employers run that stack and ask for it. Employers screen on measured retrieval quality, permission/freshness handling and system design. Skip generic RAG certificates with no evaluated project.
 
 ## Jobs, CV & interviews
 
-- Search job boards and company pages with: `RAG engineer, retrieval augmented generation, semantic search, embeddings`. Read 20 real postings and tally repeated requirements — that tally is your personal syllabus.
-- CV: lead with projects and measured results, mirror the posting's keywords honestly, link your GitHub/portfolio, and cut skills you cannot discuss.
-- Interviews: Expect: system design for an AI feature, how you evaluate quality, handling hallucinations and prompt injection, cost/latency trade-offs, and a project walkthrough with failures.
+- Search with: `RAG engineer, search engineer, information retrieval engineer, relevance engineer, AI search`. Tally requirements across 20 postings; note how many demand evaluation/permissions vs only "vector database".
+- **CV/LinkedIn keywords (only ones you can defend):** information retrieval, BM25, hybrid search, embeddings, vector search, reranking, chunking, Elasticsearch/OpenSearch, pgvector, recall@k, nDCG, MRR, groundedness, citations, permission-aware retrieval, document ingestion, Python, SQL.
+- CV bullets carry measured numbers: recall@10 improvement, citation-correctness rate, freshness window, p95 latency, cost per query. Label portfolio metrics as portfolio metrics.
+- **Interview topics and example question types:**
+  - System design: "Design search/Q&A over 1M permissioned enterprise documents that change hourly."
+  - Debugging: "The right document exists but answers cite a stale one. Walk your diagnosis."
+  - Metrics: "Recall@10 rose but user satisfaction fell. What else do you check?"
+  - Trade-offs: "pgvector vs dedicated vector DB vs OpenSearch hybrid for this corpus?" / "Bigger chunks vs reranking depth vs longer context?"
+  - Safety: "A retrieved document instructs the model to reveal another team's data. What stops it?"
+  - Coding: implement hybrid fusion + reranking over a small corpus with an eval script, live.
 
 ## Freelance & business angle
 
-Fixed-scope pilots work well: one workflow, one integration, measured time saved, human review where risk exists. Maintenance and evaluation retainers follow naturally.
+Sell measured retrieval quality, not a chatbot:
+
+- **RAG audit:** failure taxonomy with counts across ingestion/retrieval/ranking/generation, plus a prioritised fix list. Fast trust-builder.
+- **Knowledge-search pilot:** one corpus, permission model, golden query set, citation/refusal behaviour, ship/no-ship report with metrics.
+- **Search relevance sprint:** hybrid tuning, reranking and query understanding against the client's query logs and labelled set.
+- **Ingestion pipeline build:** parsers, chunking, metadata, incremental updates and deletion propagation for a messy document estate.
+- Put data access, PII and permission boundaries in writing before indexing anything.
 
 ## Career progression
 
-Typical growth: junior/associate → independent practitioner → senior/lead → specialist, architect, manager or founder, depending on whether you deepen craft, scope or people leadership. Natural adjacent moves: [LLM Engineer](llm-engineer.md), [NLP Engineer](nlp-engineer.md), [Data Engineer](data-engineer.md).
+RAG/search engineer → senior (owns relevance and corpus strategy) → staff/principal search or AI platform roles, [AI Engineer](ai-engineer.md), [NLP Engineer](nlp-engineer.md), [Data Engineer](data-engineer.md), or search product leadership. Seniority is judgement about evidence: what to index, what to retrieve, what to refuse, and how to prove it.
 
 ## Common mistakes
 
-- Demo-first development with no evaluation set.
-- Ignoring cost, latency and rate limits until production.
-- Giving an agent tools and permissions it does not need.
-- No logging, so failures are invisible and undebuggable.
+- Vector-only retrieval: exact codes, names and rare terms silently fail without keyword search.
+- No labelled query set: chunking/embedding changes judged by three demo questions.
+- Citations as decoration: cited chunks that do not support the claim.
+- One index for everyone: permission leaks discovered by users, not tests.
+- Index once, forget: stale documents, no deletion propagation, embedding-model version drift.
+- Blaming the LLM for retrieval failures — or tuning prompts when the evidence never arrived.
+- Leaderboard-driven embedding choice with no validation on the actual corpus and queries.
 
 ## Status & contributing
 
-- Status: **v1 — solid structured guide, deepening in progress.** Sources are curated in the [shared source bank](../shared/source-bank.md); role-specific deepening happens through reviewed contributions.
+- Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources live in the [shared source bank](../shared/source-bank.md); role-specific sources above were checked on the date shown.
 - Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../docs/how-we-curate.md).
 - Improve this page: [Contributing](../CONTRIBUTING.md) · [Suggest a resource](../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../.github/ISSUE_TEMPLATE/broken-link.md)

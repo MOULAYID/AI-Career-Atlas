@@ -129,8 +129,9 @@ AI roles inside a regulated or specialised industry, where domain knowledge is h
 ## Status & roadmap
 
 - **v1 (2026-12-22):** 38 structured role guides, shared foundations, source bank, contribution system and structured data.
-- **Refinement pass 1 (2026-12-22):** six flagship roles deepened to v2 with role-specific roadmaps, projects, interview preparation and verified sources — [AI Engineer](roles/ai-engineer.md), [LLM Engineer](roles/llm-engineer.md), [Machine Learning Engineer](roles/machine-learning-engineer.md), [Generative AI Engineer](roles/generative-ai-engineer.md), [AI Agent Developer](roles/ai-agent-developer.md) and [Data Scientist](roles/data-scientist.md). Full link audit completed; shared sources promoted into the source bank so nothing is listed twice. Remaining pages are marked *“v1 — solid structured guide, deepening in progress.”*
-- Next: deepen the next tier of roles the same way, translations, a searchable website generated from [`data/roles.json`](data/roles.json), and quarterly link/salary-label reviews.
+- **Refinement pass 1 (2026-12-22):** six flagship roles deepened to v2 with role-specific roadmaps, projects, interview preparation and verified sources — [AI Engineer](roles/ai-engineer.md), [LLM Engineer](roles/llm-engineer.md), [Machine Learning Engineer](roles/machine-learning-engineer.md), [Generative AI Engineer](roles/generative-ai-engineer.md), [AI Agent Developer](roles/ai-agent-developer.md) and [Data Scientist](roles/data-scientist.md). Full link audit completed; shared sources promoted into the source bank so nothing is listed twice.
+- **Completion pass (2026-12-22): all 38 roles are now v2-deepened** to the same standard — role-specific day-to-day work, proficiency-barred skills, checkpoint roadmaps, projects with acceptance criteria, interview preparation, freelance offers, and roughly 12–14 verified role-specific sources per guide (532 unique external sources repo-wide, none listed twice). Every page carries its status and last-reviewed date; dated sources are flagged rather than hidden.
+- Next: weekly perfection maintenance (link checks, stale/missing content, new sources), translations, and a searchable website generated from [`data/roles.json`](data/roles.json).
 - Changes are recorded in the [changelog](CHANGELOG.md).
 
 ## FAQ

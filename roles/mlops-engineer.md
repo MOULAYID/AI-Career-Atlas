@@ -1,154 +1,238 @@
 # MLOps Engineer
 
-> Category: **Product & engineering** · Status: **v1 — solid structured guide, deepening in progress** · Last reviewed: 2026-12-22
+> Category: **Product & engineering** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
 > [← Back to the Atlas index](../README.md) · [Foundations](../shared/foundations.md) · [Source bank](../shared/source-bank.md) · [Contribute](../CONTRIBUTING.md)
 
 ## Quick decision card
 
-Puts models into production and keeps them healthy: CI/CD, deployment, monitoring, drift detection, rollback and cost control.
+Puts models into production and keeps them healthy: CI/CD, deployment, monitoring, drift detection, rollback and cost control. The job is the lifecycle of specific models — training pipelines, registry, serving, monitoring, retraining — made reproducible, observable and boring in the best sense.
 
 | Question | Answer |
 |---|---|
-| Best for | People who enjoy the core work above and want high demand with high remote potential. |
-| Not for you if | You dislike the day-to-day work below, or need a guaranteed job in a few weeks — no honest guide can promise that. |
-| Coding level | High |
-| Maths level | Low–Medium |
-| Difficulty | Hard |
+| Best for | Software/platform engineers who like reliability, automation and measurable systems, and want ML without research maths as the main job. |
+| Not for you if | You mainly want to design models (see [Machine Learning Engineer](machine-learning-engineer.md)) or avoid on-call, infrastructure and incident work. |
+| Coding level | High — Python, CI/CD, containers, cloud/Kubernetes, infrastructure as code, APIs. |
+| Maths level | Low–Medium — statistics for drift/monitoring, metrics literacy; little model derivation. |
+| Difficulty | Hard — many moving parts, and failures are silent (a model can be up and wrong). |
 | Realistic time to job-ready | 6–12 months of consistent, project-based study (faster with relevant prior experience) |
 | Demand | High |
 | Remote potential | High |
 | Salary | **High relative to other AI roles.** Broad label only — pay varies widely by country, city, industry and experience. Check current listings for your market and see [how we handle salary evidence](../docs/how-we-curate.md#salary-and-demand-evidence). |
 | Similar / next roles | [AI Platform Engineer](ai-platform-engineer.md), [Machine Learning Engineer](machine-learning-engineer.md), [Data Engineer](data-engineer.md) |
 
+**MLOps vs AI Platform Engineer vs Data Engineer:** MLOps owns the *lifecycle of particular models* — train, register, deploy, monitor, retrain, roll back. The [AI Platform Engineer](ai-platform-engineer.md) builds the *shared internal platform* (gateways, evals, observability, GPU serving, golden paths) that many teams consume. The [Data Engineer](data-engineer.md) owns upstream data pipelines, warehouses and data quality; MLOps consumes that data/features and owns what happens to the model afterwards. Overlap is real at feature pipelines and data validation — agree the seam explicitly.
+
 ## What this role does day to day
 
-- Turns an ambiguous problem into a scoped piece of work with a measurable definition of success.
-- Works with data, models or AI tools — and with the people who will use, buy or be affected by the result.
-- Evaluates quality honestly, documents limits, and iterates from real feedback rather than demo applause.
-- Core craft for this role: python, docker, ci/cd, cloud, monitoring.
+- **Training pipelines:** turn notebooks into versioned, scheduled, reproducible pipelines with pinned data/code/dependencies and experiment tracking. Artifact: pipeline definition + run metadata anyone can re-run.
+- **Model registry and promotion:** version models with lineage (data, code, metrics), staging/production promotion gates, approval and audit trail. Artifact: registry entry that answers "which model is live, trained on what, approved by whom?"
+- **Deployment and serving:** containerise models, canary/shadow deployments, autoscaling, batch vs online inference, latency/throughput budgets, rollback in minutes. Artifact: deployment runbook tested before it is needed.
+- **CI/CD for ML:** code tests plus data validation, model quality gates, infrastructure tests; continuous training triggers when data/performance shifts. Artifact: pipeline that fails loudly on bad data or a worse model.
+- **Monitoring:** input/feature drift, prediction drift, performance proxies, data quality, latency/errors, cost per prediction; alerting with owners and thresholds that mean something. Artifact: dashboard + alert runbooks, not just charts.
+- **Incident response:** a model degrades or a pipeline breaks; diagnose data vs code vs infrastructure vs concept drift; roll back, communicate impact. Artifact: post-incident note with detection gap fixed.
+- **Cost and capacity:** GPU/CPU right-sizing, batching, caching, spot capacity, idle-resource cleanup. Stakeholders: ML/data scientists, data engineering, platform/SRE, product, security/compliance for regulated models.
 
 ## Skills map
 
-### Must have
-- Python
-- Docker
-- CI/CD
-- cloud
-- monitoring
-- model serving
-- infrastructure basics
+### Must have — and what "good" looks like
+
+- **Python and software engineering:** packaging, testing, APIs, logging; pipelines as code, not notebook archaeology. "Good" = a stranger can reproduce your training run from the repo.
+- **Containers and orchestration:** Docker, Kubernetes basics (deployments, services, resources, probes), Helm/GitOps awareness. "Good" = you can debug a failing pod and explain requests vs limits.
+- **CI/CD and infrastructure as code:** pipelines, artifact registries, Terraform-class IaC, environments, secrets. "Good" = production changes are reviewed, versioned and reversible.
+- **Model lifecycle tooling:** experiment tracking, model registry, pipeline orchestration, feature/data versioning concepts. "Good" = lineage from prediction back to training data exists.
+- **Serving:** REST/gRPC inference, batch scoring, model formats (ONNX-class export), autoscaling, canary/shadow, rollback. "Good" = p95 latency and cost per 1k predictions are known numbers.
+- **Monitoring and statistics:** drift types (covariate, label, concept), data-quality checks, alert design, sampling. "Good" = alerts fire on real degradation, not noise, and each has a runbook.
 
 ### Should have
-- Docker, Kubernetes basics, MLflow, GitHub Actions-style CI
-- Clear written communication: READMEs, short reports, and explaining limits to non-specialists.
-- Evaluation thinking: baselines, test sets, and knowing when *not* to use AI.
+
+- Cloud ML services on one cloud deeply, plus portability awareness.
+- Data engineering literacy: warehouses, feature stores, streaming vs batch, schema evolution.
+- Security/compliance: model/data access control, audit logs, supply-chain checks for model artifacts.
+- LLM serving basics: token throughput, KV-cache intuition, GPU memory — increasingly part of the job.
 
 ### Nice to have
-- Adjacent-role skills from: [AI Platform Engineer](ai-platform-engineer.md), [Machine Learning Engineer](machine-learning-engineer.md), [Data Engineer](data-engineer.md).
-- Public writing, open-source contributions, or community teaching in this niche.
+
+- SRE practices (SLOs, error budgets), chaos/game days for ML systems.
+- Adjacent depth from [AI Platform Engineer](ai-platform-engineer.md) or [Data Engineer](data-engineer.md).
 
 ### Keywords from real job posts
-`MLOps engineer, model deployment, ML platform, monitoring`
+
+`MLOps engineer, model deployment, ML platform, model registry, drift monitoring, CI/CD for ML, Kubernetes, Kubeflow, MLflow, model serving, continuous training`
 
 ## Prerequisites
 
-Comfort with APIs and Git; coding depth varies by role — see [Foundations](../shared/foundations.md). Role-specific starting point: be comfortable with python before the deep stages, or plan to learn it in stage 1.
+- Production Python, Git, Linux/command line, HTTP APIs — see [Foundations](../shared/foundations.md).
+- Docker and one cloud's basics; basic SQL.
+- Enough ML literacy to train/evaluate a simple model and read its metrics; deep modelling is not the gate.
 
 ## Roadmap with checkpoints
 
-### Foundations (weeks 1–4)
+Timings assume ~8–12 focused hours/week and prior coding ability.
 
-- Learn: How LLMs and APIs actually behave: tokens, context, temperature, structured output, failure modes.
-- Role focus: apply it to mlops engineer problems using the skills and tools below.
-- ✅ Checkpoint: You can build a small AI feature and list how it can fail.
+### Phase 1 — Reproducible training (weeks 1–4)
 
-### Core build (months 2–4)
+- Learn: environments/dependencies, experiment tracking, data versioning concepts, train/validation discipline, model packaging.
+- Build: scripted training pipeline that logs params/metrics/artifacts and reproduces from a clean checkout.
+- ✅ Checkpoint: You should now be able to re-run training and get the same model, and prove which data/code produced it.
 
-- Learn: The main patterns of this role (retrieval, tools, evaluation, deployment) in one real project.
-- Role focus: apply it to mlops engineer problems using the skills and tools below.
-- ✅ Checkpoint: Your project has an evaluation set, not just a demo that worked once.
+### Phase 2 — Serving and deployment (weeks 5–9)
 
-### Reliability (months 4–7)
+- Learn: containerised inference API, health/readiness, batch scoring, model export formats, load/latency measurement.
+- Build: model API in Docker with tests, structured logs and a load-test report.
+- ✅ Checkpoint: You should now be able to state p50/p95 latency, throughput and failure behaviour of your endpoint.
 
-- Learn: Guardrails, tracing, cost/latency budgets, human approval for risky actions, regression tests.
-- Role focus: apply it to mlops engineer problems using the skills and tools below.
-- ✅ Checkpoint: You can show quality, cost and latency numbers and what you traded off.
+### Phase 3 — CI/CD and promotion gates (weeks 10–14)
 
-### Portfolio (months 5–9)
+- Learn: CI for code+data+model, registry promotion, canary/shadow deploys, rollback, IaC basics.
+- Build: pipeline that trains, validates against a quality gate, registers, deploys to staging, and can roll back production in one action.
+- ✅ Checkpoint: You should now be able to ship a worse model and watch the gate stop it — then explain the gate's limits.
 
-- Learn: Ship something public, gather feedback, iterate, document architecture and failures.
-- Role focus: apply it to mlops engineer problems using the skills and tools below.
-- ✅ Checkpoint: A stranger can use it, and you can explain every major design choice.
+### Phase 4 — Orchestration and Kubernetes (months 4–6)
+
+- Learn: pipeline orchestration, Kubernetes concepts, GitOps deployment, resource management, GPU scheduling basics.
+- Build: scheduled retraining pipeline on Kubernetes (or a managed equivalent) with retries and alerting on failure.
+- ✅ Checkpoint: You should now be able to debug a failed training/serving workload from logs, events and resource metrics.
+
+### Phase 5 — Monitoring, drift and incidents (months 6–9)
+
+- Learn: data-quality validation, drift detection, performance monitoring with delayed labels, alert/runbook design, cost dashboards.
+- Build: drift + data-quality monitoring that catches an injected distribution shift and a broken upstream schema.
+- ✅ Checkpoint: You should now be able to distinguish data bug, drift and infrastructure failure from monitoring signals, and run the rollback.
+
+### Phase 6 — Portfolio and job readiness (months 9–12, overlapping)
+
+- Polish projects, write runbooks/postmortems, practise ML system-design and incident interviews.
+- ✅ Checkpoint: A stranger can deploy, monitor, break and roll back your system from the README and runbooks.
 
 ## Three ways to learn this role
 
-- **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) + [YouTube](../shared/source-bank.md#youtube) + official docs, building the three projects below. Cost: your time and possibly small compute/API usage — set spending limits.
-- **Fastest path:** One structured course for this role, then project 2 and 3 with an evaluation set, then targeted interview preparation. Skip theory you cannot yet use.
-- **Deep path:** Add the [books](../shared/source-bank.md#books) and [research](../shared/source-bank.md#research) sources, reproduce a strong public result, and write up what you learned publicly.
+- **Free-only path:** Official docs below + [source bank](../shared/source-bank.md#official-docs) (MLflow, Airflow, Docker there) + local Kubernetes, building all three projects.
+- **Fastest path:** One cloud's ML stack end to end, Project 2, then monitoring depth. Learn Kubernetes concepts, not every operator.
+- **Deep path:** Add platform/SRE reading, run a multi-model serving setup, contribute to an open-source MLOps tool, publish incident-style write-ups.
 
 ## Learning sources
 
-Curated once in the shared source bank (cost, level, language, time and why each source is included):
+Shared sources are curated once in the [source bank](../shared/source-bank.md) — MLflow, Apache Airflow and Docker are in [official docs](../shared/source-bank.md#official-docs); see also [courses](../shared/source-bank.md#courses) and [data](../shared/source-bank.md#data). Role-specific sources below were verified on 2026-12-22. Format: cost · level · language · estimated time · why chosen · roadmap phase.
 
-- [Courses sources](../shared/source-bank.md#courses)
-- [Official Docs sources](../shared/source-bank.md#official-docs)
-- [Youtube sources](../shared/source-bank.md#youtube)
-- [Blogs Newsletters sources](../shared/source-bank.md#blogs--newsletters)
-- [Communities sources](../shared/source-bank.md#communities)
+### Architecture & pipelines
 
-Start with one course and one project. A second course is rarely the bottleneck; evaluated practice is.
+- [Google Cloud — MLOps: Continuous delivery and automation pipelines in ML](https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) — free · intermediate · English · ~1 hour · the reference maturity model (manual → ML pipeline automation → CI/CD/CT) hiring managers actually quote; primarily predictive-ML framing, apply judgement to LLM systems · Phases 1, 3.
+- [Kubeflow Pipelines — Pipeline concepts](https://www.kubeflow.org/docs/components/pipelines/concepts/pipeline/) — free/open source · intermediate–advanced · English · an afternoon · Kubernetes-native ML pipelines: components, DAGs, artifacts and lineage in the ecosystem where MLOps meets platform · Phase 4.
+- [ZenML — Production guide](https://docs.zenml.io/user-guides/production-guide) — free/open source, paid cloud · intermediate · English · a few hours · vendor-neutral pipeline/stack thinking: orchestrators, artifact stores, deployers as swappable components · Phases 1, 3–4.
+- [Dagster — API documentation](https://docs.DAGster.io/api/dagster) — free/open source, paid cloud · intermediate · English · reference, dip in per project · asset-based orchestration popular for data+ML pipelines; note the URL's capitalisation is as returned by search — if it fails, navigate from Dagster's docs home · Phases 1, 4.
+
+### Serving
+
+- [KServe — Serving runtime overview](https://kserve.github.io/archive/0.14/modelserving/v1beta1/serving_runtime/) — free/open source · advanced · English · a few hours · Kubernetes model serving: runtimes, autoscaling, canary. Dated/versioned: this is archived 0.14 docs — check the current version before relying on specifics · Phases 2, 4.
+- [Ray Serve documentation](https://docs.ray.io/en/releases-2.52.1/serve/index.html) — free/open source · intermediate–advanced · English · an afternoon · scalable Python model serving with composition/autoscaling; versioned URL (2.52.1) — check for newer releases · Phase 2.
+- [Triton Inference Server (GitHub)](https://github.com/triton-inference-server/server) — free/open source · advanced · English · a weekend to run a model · high-performance GPU/CPU inference server: batching, concurrent models, metrics; the serving layer under many production systems · Phases 2, 5.
+- [ONNX — Get started](https://onnx.ai/get-started.html) — free/open source · intermediate · English · 1–2 hours · portable model format for export/serving across runtimes; learn to validate exported-model parity, not assume it · Phase 2.
+
+### Platform, delivery & observability
+
+- [Kubernetes — Concepts](https://kubernetes.io/docs/concepts/) — free/open source · intermediate · English · read selectively over weeks · the substrate under most MLOps platforms: workloads, services, storage, scheduling, resource management · Phase 4.
+- [Argo CD — Getting started](https://argo-cd.readthedocs.io/en/latest/getting_started/) — free/open source · intermediate · English · an afternoon · GitOps deployment: desired state in Git, drift detection, rollback — the delivery pattern for model services · Phases 3–4.
+- [Terraform — Introduction](https://developer.hashicorp.com/terraform/intro) — free/open source core, paid cloud · beginner–intermediate · English · a few hours · infrastructure as code fundamentals: state, plan/apply, modules; ML infrastructure must be reproducible too · Phase 3.
+- [Prometheus — Getting started](https://prometheus.io/docs/prometheus/2.55/getting_started/) — free/open source · intermediate · English · an afternoon · metrics collection/alerting fundamentals for model and pipeline health; versioned URL (2.55) — check for newer docs · Phase 5.
+- [Grafana — Link alert rules to panels](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/link-alert-rules-to-panels/?pg=oncall) — free/open source, paid cloud · intermediate · English · 30 min · small but telling: alerts tied to the dashboard panel that diagnoses them — the alert-to-runbook habit · Phase 5.
+- [Great Expectations — Overview](https://docs.greatexpectations.io/docs/0.18/reference/learn/conceptual_guides/gx_overview/) — free/open source, paid cloud · intermediate · English · an afternoon · data validation expectations/suites/checkpoints; catches upstream breakage before it becomes model degradation. Dated/versioned: 0.18 docs — check current version · Phases 3, 5.
+
+Start with reproducible training and one serving path. Kubernetes before a model worth deploying is theatre.
 
 ## Tools & stack
 
-- Docker
-- Kubernetes basics
-- MLflow
-- GitHub Actions-style CI
-- cloud platforms
+- **Languages/pipelines:** Python, SQL, pipeline orchestrator (Airflow in the [source bank](../shared/source-bank.md#official-docs), Kubeflow/Dagster/ZenML-class), experiment tracking + registry (MLflow in the source bank).
+- **Delivery:** Docker, Kubernetes, GitOps (Argo CD-class), Terraform-class IaC, CI with data/model gates.
+- **Serving:** FastAPI-class APIs for simple cases; KServe/Ray Serve/Triton-class for scale/GPU; ONNX export where portability matters.
+- **Monitoring:** Prometheus/Grafana-class metrics, data validation (Great Expectations-class), drift reports, structured logs/traces.
+- **Cloud:** one cloud's ML/storage/identity stack learned deeply; cost dashboards per model.
 
-Tool names change faster than concepts. Learn the concept (evaluation, retrieval, deployment, monitoring), then the current tool.
+## Decision heuristics
+
+- Automate the second occurrence: first deployment can be manual and documented; the repeat must be pipeline, gate and runbook.
+- Gate on data quality before model quality; a great model trained/served on broken data is still broken.
+- Prefer boring serving (container + autoscaling + rollback) until load/latency measurements justify specialised runtimes.
+- Every alert needs an owner, a dashboard and a runbook; otherwise delete or downgrade it before it trains people to ignore alerts.
+- Retrain on evidence — drift, performance decay, new labelled data — with scheduled retraining as backstop, not superstition.
+- Rollback is a feature: rehearse it, time it, and keep the previous model/data/config deployable.
 
 ## Projects to build
 
-1. **Beginner — Model API with CI/CD + rollback.** Proves the core workflow end to end on clean data.
-2. **Intermediate — Drift monitoring dashboard.** Proves you can handle messy data, evaluation and failure analysis.
-3. **Portfolio — Training pipeline with reproducibility.** Proves job-level judgement: scoping, metrics, trade-offs and communication.
+For every project publish: architecture, how to run/deploy, metrics, failure cases, rollback procedure, cost, and limits.
 
-For every project, publish: problem, data/source, method, baseline, metrics, failure cases, limits, and how to run it. That README is your evidence.
+### 1. Beginner — Model API with CI/CD and rollback
+
+Train a small model, serve it as a containerised API, deploy through CI with tests and a tested rollback.
+
+- Acceptance criteria: training reproducible from clean checkout with tracked run; API has health checks, input validation, structured logs; CI runs code+data tests; rollback to previous model version demonstrated and timed; latency/throughput measured under load.
+- Proves to an employer: the core delivery loop, end to end.
+
+### 2. Intermediate — Drift and data-quality monitoring
+
+Serve a model with input/prediction monitoring, data validation and alerting; inject faults to prove detection.
+
+- Acceptance criteria: schema/range validation catches a broken upstream feed; drift detector fires on an injected distribution shift with stated false-alarm behaviour on normal data; alerts link to dashboard/runbook; delayed-label performance tracking simulated; incident note written for one injected failure.
+- Proves: you can keep a model healthy after launch, where most MLOps value lives.
+
+### 3. Portfolio — Continuous training pipeline with promotion gates
+
+Scheduled retraining with registry, quality gates, canary deployment and automatic rollback on degradation.
+
+- Acceptance criteria: pipeline runs unattended on schedule/trigger with retries and failure alerts; a deliberately worse model is blocked by the gate; canary compares new vs old on live or replayed traffic; lineage from production prediction to data/code/run is demonstrable; cost per training run and per 1k predictions reported; design doc covers batch vs online and build-vs-managed choices.
+- Proves: job-level lifecycle ownership, not just deployment.
 
 ## GitHub repos to study
 
-- Start from the official projects in the [source bank](../shared/source-bank.md#official-docs) for the tools above — read their READMEs, examples and issues before random tutorials.
-- Study one well-documented project in this niche end to end: how they structure code, tests, evaluation and releases.
-- Contribute a small fix or documentation improvement; maintainers' review teaches professional standards fast.
+Study structure, tests and operational docs. (Links above; not repeated here to keep one canonical listing per source.)
+
+- KServe/Triton/Ray Serve: serving runtimes, autoscaling, metrics and failure handling.
+- Kubeflow Pipelines/ZenML/Dagster: pipeline/asset abstractions and artifact lineage.
+- Argo CD/Prometheus/Great Expectations: GitOps reconciliation, alerting model, validation suites.
+- MLflow (source bank): tracking/registry data model — the lineage habit.
 
 ## Certifications: worth it or skip?
 
-Cloud AI certifications help for architect/platform roles on that cloud. For builder roles, shipped products and evaluation rigour usually outweigh certificates.
+Worth it selectively: a cloud ML/platform certification helps when target employers run that cloud and screen for it (consultancies, enterprises, regulated industries). Kubernetes certification can help for platform-leaning roles. Skip generic MLOps certificates with no hands-on pipeline/serving assessment; projects with rollback and monitoring evidence outweigh them.
 
 ## Jobs, CV & interviews
 
-- Search job boards and company pages with: `MLOps engineer, model deployment, ML platform, monitoring`. Read 20 real postings and tally repeated requirements — that tally is your personal syllabus.
-- CV: lead with projects and measured results, mirror the posting's keywords honestly, link your GitHub/portfolio, and cut skills you cannot discuss.
-- Interviews: Expect: system design for an AI feature, how you evaluate quality, handling hallucinations and prompt injection, cost/latency trade-offs, and a project walkthrough with failures.
+- Search with: `MLOps engineer, ML platform engineer, model deployment, ML infrastructure`. Tally 20 postings: cloud, Kubernetes, orchestrator and registry requirements form your syllabus.
+- **CV/LinkedIn keywords (only ones you can defend):** MLOps, CI/CD, continuous training, model registry, model serving, Kubernetes, Docker, Terraform, Kubeflow/Airflow, MLflow, drift monitoring, data validation, Prometheus/Grafana, canary deployment, rollback, GPU serving, Python.
+- CV bullets carry numbers: deployment frequency/lead time, rollback time, p95 latency, cost per prediction, drift incidents caught. Label portfolio metrics as portfolio metrics.
+- **Interview topics and example question types:**
+  - System design: "Design training + serving for a fraud model retrained daily with delayed labels."
+  - Incident: "Predictions degraded overnight; infra is green. Walk your diagnosis."
+  - Trade-offs: "Batch vs online inference?" / "Managed ML platform vs Kubernetes DIY?" / "Retrain on schedule vs on drift trigger?"
+  - Reliability: "How do you roll back a bad model at 3am, and how do you know it worked?"
+  - Cost: "GPU bill doubled. Where do you look first?"
+  - Coding/practical: containerise a model, add validation/monitoring, or debug a failing pipeline live.
 
 ## Freelance & business angle
 
-Fixed-scope pilots work well: one workflow, one integration, measured time saved, human review where risk exists. Maintenance and evaluation retainers follow naturally.
+Sell reliability outcomes, not tooling:
+
+- **Productionisation sprint:** notebook model → reproducible pipeline, registry, serving API, CI/CD and rollback, with runbook.
+- **Monitoring/drift audit:** instrument an existing model, deliver drift/data-quality findings and alert/runbook setup.
+- **Cost optimisation sprint:** right-size serving/training, batching/caching, before/after cost per prediction at held quality.
+- **MLOps maturity assessment:** Google-style maturity levels applied to the client's lifecycle, prioritised roadmap.
+- Agree on-call, data access and change-control boundaries in writing; production access is trust.
 
 ## Career progression
 
-Typical growth: junior/associate → independent practitioner → senior/lead → specialist, architect, manager or founder, depending on whether you deepen craft, scope or people leadership. Natural adjacent moves: [AI Platform Engineer](ai-platform-engineer.md), [Machine Learning Engineer](machine-learning-engineer.md), [Data Engineer](data-engineer.md).
+MLOps engineer → senior (owns lifecycle for a model family) → staff ML platform / [AI Platform Engineer](ai-platform-engineer.md), [Machine Learning Engineer](machine-learning-engineer.md), SRE/platform leadership, or [AI Solutions Architect](ai-solutions-architect.md). Seniority is reliability judgement: gates, alerts and rollbacks that work at 3am.
 
 ## Common mistakes
 
-- Demo-first development with no evaluation set.
-- Ignoring cost, latency and rate limits until production.
-- Giving an agent tools and permissions it does not need.
-- No logging, so failures are invisible and undebuggable.
+- Notebook-to-production copy-paste: no reproducibility, lineage or tests.
+- Monitoring uptime only: model is "healthy" while predictions rot.
+- Alerts without runbooks, or thresholds copied from a tutorial.
+- No rollback rehearsal: first rollback happens during the incident.
+- Kubernetes-first: platform complexity before a model worth scaling.
+- Training/serving skew: features computed differently offline vs online, discovered via degraded metrics.
+- Cost blindness: idle GPUs and unbatched inference quietly eating the budget.
 
 ## Status & contributing
 
-- Status: **v1 — solid structured guide, deepening in progress.** Sources are curated in the [shared source bank](../shared/source-bank.md); role-specific deepening happens through reviewed contributions.
+- Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources live in the [shared source bank](../shared/source-bank.md); role-specific sources above were checked on the date shown.
 - Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../docs/how-we-curate.md).
 - Improve this page: [Contributing](../CONTRIBUTING.md) · [Suggest a resource](../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../.github/ISSUE_TEMPLATE/broken-link.md)

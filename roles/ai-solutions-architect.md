@@ -1,152 +1,236 @@
 # AI Solutions Architect
 
-> Category: **Product & engineering** · Status: **v1 — solid structured guide, deepening in progress** · Last reviewed: 2026-12-22
+> Category: **Product & engineering** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
 > [← Back to the Atlas index](../README.md) · [Foundations](../shared/foundations.md) · [Source bank](../shared/source-bank.md) · [Contribute](../CONTRIBUTING.md)
 
 ## Quick decision card
 
-Designs end-to-end AI systems for organisations: models, data, cloud, security, integration and cost — and explains the trade-offs to technical and business leaders.
+Designs end-to-end AI systems for organisations: models, data, cloud, security, integration and cost — and explains the trade-offs to technical and business leaders. The deliverable is not a diagram; it is a set of justified, reversible-where-possible decisions that a delivery team can build and an organisation can operate, secure and afford.
 
 | Question | Answer |
 |---|---|
-| Best for | People who enjoy the core work above and want high demand with high remote potential. |
-| Not for you if | You dislike the day-to-day work below, or need a guaranteed job in a few weeks — no honest guide can promise that. |
-| Coding level | Medium–High |
-| Maths level | Low–Medium |
+| Best for | Experienced engineers/cloud practitioners who like system-level trade-offs, stakeholder negotiation and writing decisions down. |
+| Not for you if | You want to spend most days training models or writing feature code, dislike meetings/documents, or have no production systems background yet — this is rarely a first job. |
+| Coding level | Medium–High (prototypes, IaC, integration code; credibility requires having built systems) |
+| Maths level | Low–Medium (capacity/cost estimation, evaluation statistics) |
 | Difficulty | Hard |
-| Realistic time to job-ready | 9–18 months (faster with cloud experience) of consistent, project-based study (faster with relevant prior experience) |
+| Realistic time to job-ready | 9–18 months (faster with cloud experience) of consistent, project-based study |
 | Demand | High |
 | Remote potential | High |
 | Salary | **Very high relative to other AI roles.** Broad label only — pay varies widely by country, city, industry and experience. Check current listings for your market and see [how we handle salary evidence](../docs/how-we-curate.md#salary-and-demand-evidence). |
-| Similar / next roles | [AI Consultant](ai-consultant.md), [AI Platform Engineer](ai-platform-engineer.md), [AI Sales Engineer](ai-sales-engineer.md) |
+| Similar / next roles | [AI Consultant](ai-consultant.md), [AI Platform Engineer](ai-platform-engineer.md), [AI Sales Engineer](ai-sales-engineer.md), [AI Engineer](ai-engineer.md), [AI Product Manager](ai-product-manager.md) |
+
+**Solutions Architect vs AI Engineer vs AI Consultant, in one line:** the [AI Engineer](ai-engineer.md) builds and ships the AI application; the Solutions Architect designs how it fits the organisation's data, identity, network, security, cost and operating model (and often prototypes the risky parts); the [AI Consultant](ai-consultant.md) advises on whether/where AI creates value, usually without owning the technical design through delivery. Vendor-side architects also carry pre-sales duties — check which flavour a posting is.
 
 ## What this role does day to day
 
-- Turns an ambiguous problem into a scoped piece of work with a measurable definition of success.
-- Works with data, models or AI tools — and with the people who will use, buy or be affected by the result.
-- Evaluates quality honestly, documents limits, and iterates from real feedback rather than demo applause.
-- Core craft for this role: cloud architecture, apis, data architecture, security, llm/rag patterns.
+- **Discovery and constraints:** business outcome, users, data sources and their owners, regulatory/privacy constraints, existing cloud/identity/network estate, budget and timeline. Artefact: requirements and constraints brief with non-functional requirements (latency, availability, data residency, retention) quantified.
+- **Reference architecture design:** model access (API vs self-hosted), retrieval/data pipelines, integration points, identity and permission model, network boundaries, observability, human-review points. Artefacts: C4-style context/container diagrams, sequence flows for the risky paths.
+- **Decision records:** build-vs-buy, model/vendor selection, RAG vs fine-tuning vs rules, single vs multi-cloud, sync vs async — options, criteria, consequences, revisit triggers. Artefact: ADR log a new joiner can reconstruct reasoning from.
+- **Proof-of-concept / spike work:** thin vertical slice proving the riskiest assumption (retrieval quality on real permissions, latency at load, integration with the legacy system), with evals attached. Artefact: PoC report with measured results and a go/no-go recommendation.
+- **Security and governance design:** threat model (prompt injection, data exfiltration via tools, excessive agency), PII handling, audit logging, model/data lifecycle and deprecation plan. Artefact: threat model + control mapping for security review.
+- **Cost architecture:** token/inference economics, model routing, caching, GPU vs API break-even, tagging/allocation, budget alerts. Artefact: cost model with sensitivity to usage growth, not a single point estimate.
+- **Delivery partnership:** design reviews, unblocking engineers, reviewing IaC and integration code, defining acceptance/eval gates for go-live. Artefact: review notes and gate criteria.
+- **Stakeholder communication:** executive summary in business terms, deep-dive for engineers, honest risk register. Stakeholders: CIO/CTO office, product, data/ML and platform teams, security/compliance, procurement/vendors, end-user operations.
 
 ## Skills map
 
-### Must have
-- Cloud architecture
-- APIs
-- data architecture
-- security
-- LLM/RAG patterns
-- cost modelling
+### Must have — and what "good" looks like
+
+- **Cloud architecture on at least one major cloud:** compute, storage, networking, identity/IAM, managed AI services, landing-zone basics. "Good" = you can design the same system two ways on your cloud and defend the trade-off; you know which services you would *not* use and why.
+- **AI system patterns:** RAG with permission-aware retrieval, tool/agent workflows with approval gates, structured outputs, eval/observability design, model routing and fallback. "Good" = every pattern in your design has a named failure mode and a mitigation.
+- **Data architecture:** ingestion, chunking/indexing, data quality and lineage, retention/deletion, SQL and storage trade-offs. "Good" = you can trace one user answer back to its source documents and permissions.
+- **Integration engineering:** APIs, events/queues, auth (OAuth/OIDC, service identities), idempotency, rate limits, legacy-system constraints. "Good" = your sequence diagrams survive contact with the actual ERP/CRM/email system.
+- **Security and compliance literacy:** threat modelling for LLM systems, data classification, encryption, audit, sector regulation awareness (see [source-bank governance](../shared/source-bank.md#governance)). "Good" = security review is a design input, not a surprise at the end.
+- **Cost and capacity estimation:** back-of-envelope load, token maths, latency budgets, FinOps basics. "Good" = your estimate states assumptions and the usage level at which the design breaks economically.
+- **Communication:** diagrams at the right altitude, ADRs, executive summaries, facilitating decision meetings. "Good" = a non-technical leader and a senior engineer both leave understanding the same decision.
 
 ### Should have
-- Cloud AI services, architecture diagrams, IaC basics, observability
-- Clear written communication: READMEs, short reports, and explaining limits to non-specialists.
-- Evaluation thinking: baselines, test sets, and knowing when *not* to use AI.
+
+- Infrastructure as code and platform basics (Terraform-style IaC, containers/Kubernetes concepts, CI/CD) — enough to review and prototype, not necessarily to operate clusters daily.
+- MLOps/LLMOps: model/version lifecycle, eval gates, drift/quality monitoring, rollback and provider-deprecation handling.
+- A second cloud's vocabulary, or honest portability analysis where lock-in is accepted deliberately.
+- Vendor evaluation: RFP criteria, PoC design, contract/SLA and data-use terms reading with procurement/legal.
+- Domain knowledge in a sector (finance, health, public sector, retail) — where most architect hiring actually happens.
 
 ### Nice to have
-- Adjacent-role skills from: [AI Consultant](ai-consultant.md), [AI Platform Engineer](ai-platform-engineer.md), [AI Sales Engineer](ai-sales-engineer.md).
-- Public writing, open-source contributions, or community teaching in this niche.
+
+- Adjacent-role skills from: [AI Platform Engineer](ai-platform-engineer.md), [AI Sales Engineer](ai-sales-engineer.md), [AI Consultant](ai-consultant.md).
+- Public architecture writing, reference-architecture contributions, conference talks.
 
 ### Keywords from real job posts
-`AI solutions architect, cloud AI, enterprise architecture`
+
+`AI solutions architect, GenAI architect, cloud architect, reference architecture, RAG architecture, LLM platform, Well-Architected, landing zone, integration, identity, FinOps, ADR, threat modelling`
 
 ## Prerequisites
 
-Comfort with APIs and Git; coding depth varies by role — see [Foundations](../shared/foundations.md). Role-specific starting point: be comfortable with cloud architecture before the deep stages, or plan to learn it in stage 1.
+- Production software/cloud experience is the real gate; without it, target AI Engineer/platform roles first and grow into architecture.
+- APIs, deployment and cloud basics plus LLM & GenAI basics from [Foundations](../shared/foundations.md).
+- One cloud learned deeply beats three clouds skimmed; pick the cloud your target employers run.
 
 ## Roadmap with checkpoints
 
-### Foundations (weeks 1–4)
+Timings assume ~8–12 focused hours/week and prior engineering experience. Compress Phase 1 if you already architect cloud systems.
 
-- Learn: How LLMs and APIs actually behave: tokens, context, temperature, structured output, failure modes.
-- Role focus: apply it to ai solutions architect problems using the skills and tools below.
-- ✅ Checkpoint: You can build a small AI feature and list how it can fail.
+### Phase 1 — Cloud foundations with an AI lens (months 1–3)
 
-### Core build (months 2–4)
+- Learn: your cloud's identity, networking, compute/storage, managed AI/model services, Well-Architected-style review pillars.
+- Build: deploy a small LLM application on your cloud with proper identity, secrets, logging and a cost dashboard — no console-clicked snowflakes; use IaC.
+- ✅ Checkpoint: You should now be able to draw and defend the deployment, identity and cost boundaries of a basic AI workload on your cloud.
 
-- Learn: The main patterns of this role (retrieval, tools, evaluation, deployment) in one real project.
-- Role focus: apply it to ai solutions architect problems using the skills and tools below.
-- ✅ Checkpoint: Your project has an evaluation set, not just a demo that worked once.
+### Phase 2 — AI architecture patterns (months 3–6)
 
-### Reliability (months 4–7)
+- Learn: permission-aware RAG, agent/tool workflows with approval, model gateways/routing, eval and trace design, caching and fallback patterns.
+- Build: Project 1 — reference architecture plus working thin slice for a document-Q&A system with per-user permissions.
+- ✅ Checkpoint: You should now be able to prove a user cannot retrieve documents they may not open, and state the system's quality, latency and cost per successful task.
 
-- Learn: Guardrails, tracing, cost/latency budgets, human approval for risky actions, regression tests.
-- Role focus: apply it to ai solutions architect problems using the skills and tools below.
-- ✅ Checkpoint: You can show quality, cost and latency numbers and what you traded off.
+### Phase 3 — Data, integration and security depth (months 6–9)
 
-### Portfolio (months 5–9)
+- Learn: data pipelines/lineage, event-driven integration, threat modelling for LLM systems, PII/retention design, audit and governance controls.
+- Build: Project 2 — integrate your system with a second system (CRM/ticketing/email-shaped) with threat model and ADR log.
+- ✅ Checkpoint: You should now be able to walk a security reviewer through data flows, injection paths and controls without hand-waving.
 
-- Learn: Ship something public, gather feedback, iterate, document architecture and failures.
-- Role focus: apply it to ai solutions architect problems using the skills and tools below.
-- ✅ Checkpoint: A stranger can use it, and you can explain every major design choice.
+### Phase 4 — Cost, reliability and operations (months 9–12)
+
+- Learn: FinOps for AI (token economics, allocation, budgets), SLOs/error budgets for probabilistic features, load/latency testing, incident and model-deprecation playbooks.
+- Build: cost/reliability model for Project 2 with sensitivity analysis and a game-day/failure drill write-up.
+- ✅ Checkpoint: You should now be able to state what breaks first as usage grows 10× — quality, latency, quota or budget — and what you would change.
+
+### Phase 5 — Portfolio and stakeholder craft (months 12–15)
+
+- Learn: executive communication, vendor evaluation, migration/adoption planning, architecture review facilitation.
+- Build: Project 3 — full enterprise-style design package for a regulated or multi-team scenario.
+- ✅ Checkpoint: You should now be able to present the design to executives in 15 minutes and to engineers in 60, from the same artefacts, without contradicting yourself.
+
+### Phase 6 — Job readiness (months 15–18, overlapping)
+
+- Certification only if target employers ask (below), system-design interview drills at architect altitude, portfolio review.
+- ✅ Checkpoint: Every design in your portfolio has requirements, diagrams, ADRs, threat model, cost model and measured PoC results a stranger can audit.
 
 ## Three ways to learn this role
 
-- **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) + [YouTube](../shared/source-bank.md#youtube) + official docs, building the three projects below. Cost: your time and possibly small compute/API usage — set spending limits.
-- **Fastest path:** One structured course for this role, then project 2 and 3 with an evaluation set, then targeted interview preparation. Skip theory you cannot yet use.
-- **Deep path:** Add the [books](../shared/source-bank.md#books) and [research](../shared/source-bank.md#research) sources, reproduce a strong public result, and write up what you learned publicly.
+- **Free-only path:** Cloud vendors' architecture centres and Well-Architected lenses below (free docs; small cloud spend for labs — set budgets/alerts), C4/ADR references, system-design study, building all three projects. Use [source-bank official docs](../shared/source-bank.md#official-docs) and [governance](../shared/source-bank.md#governance) for shared material.
+- **Fastest path:** One cloud deeply, Project 1 with permissions+evals, one recognised cloud architect certification if your market asks for it, then architect-level design interviews.
+- **Deep path:** Add DDIA-level data-systems depth, a second cloud's architecture framework for contrast, FinOps practice, and public reference-architecture writing.
 
 ## Learning sources
 
-Curated once in the shared source bank (cost, level, language, time and why each source is included):
+Shared foundations are curated once in the [source bank](../shared/source-bank.md) — start with [official docs](../shared/source-bank.md#official-docs), [courses](../shared/source-bank.md#courses), [books](../shared/source-bank.md#books) and [governance](../shared/source-bank.md#governance) there rather than repeating them here. The role-specific sources below were verified on 2026-12-22. Format: cost · level · language · estimated time · why chosen · roadmap phase.
 
-- [Courses sources](../shared/source-bank.md#courses)
-- [Official Docs sources](../shared/source-bank.md#official-docs)
-- [Youtube sources](../shared/source-bank.md#youtube)
-- [Blogs Newsletters sources](../shared/source-bank.md#blogs--newsletters)
-- [Communities sources](../shared/source-bank.md#communities)
+### Cloud architecture frameworks (pick your cloud, skim the others)
 
-Start with one course and one project. A second course is rarely the bottleneck; evaluated practice is.
+- [AWS Well-Architected Framework — Machine Learning Lens](https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html) — free · intermediate–advanced · English · whitepaper, read over days · best-practice review structure for ML workloads, explicitly distinguished from the Generative AI Lens; publication date shown on the page (19 Nov 2025 at verification) · Phases 1, 4–5.
+- [Azure Architecture Center — Get Started with AI Architecture Design](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/) — free · intermediate–advanced · English · reference, dip in per architecture · reference architectures, service-selection guides, RAG design/evaluation series and MLOps guidance for Azure estates · Phases 1–4.
+- [Google Cloud Well-Architected Framework](https://docs.cloud.google.com/architecture/framework) — free · intermediate–advanced · English · reference · pillars plus a cross-pillar AI/ML perspective (operations, security, reliability, cost, performance); useful contrast even if you architect on another cloud · Phases 1, 4.
+
+### Architecture craft: diagrams, decisions, systems
+
+- [C4 model](https://c4model.com/) — free · beginner–intermediate · English · an afternoon · context/container/component/code diagramming that executives and engineers can both read; notation- and tool-independent · Phases 2–5.
+- [Architectural Decision Records (adr.github.io)](https://adr.github.io/) — free · intermediate · English · 1–2 hours plus templates · why and how to capture decisions, trade-offs and consequences in a decision log; the artefact that separates architecture from diagramming · Phases 2–6.
+- [Designing Data-Intensive Applications (Martin Kleppmann)](https://dataintensive.net/) — paid book · intermediate–advanced · English · weeks, selectively · storage, replication, partitioning, consistency and stream/batch trade-offs under the data layer of every AI system · Phases 3–4.
+- [The System Design Primer (GitHub)](https://github.com/donnemartin/system-design-primer) — free/open source · intermediate · English (translations available) · study guide over weeks · large-scale system design topics and interview practice; dated in places, so verify service specifics against current cloud docs · Phases 4, 6.
+- [ByteByteGo (YouTube)](https://www.youtube.com/@ByteByteGo) — free · beginner–intermediate · English · 5–15 min videos · visual system-design explanations including AI building blocks and evals; a supplement for intuition, not a substitute for vendor docs · Phases 1–4.
+
+### Practitioner radar, cost & platform
+
+- [Thoughtworks Technology Radar](https://www.thoughtworks.com/radar) — free · intermediate–advanced · English · twice-yearly, skim per volume · adopt/trial/assess/caution judgements on tools/techniques/platforms from delivery experience, with strong AI-infrastructure coverage · Phases 4–6.
+- [Martin Fowler (martinfowler.com)](https://martinfowler.com/) — free · intermediate–advanced · English · ongoing reading · architecture, microservices, data and generative-AI practice articles by Fowler and colleagues; durable patterns over product news · Phases 3–6.
+- [FinOps Foundation](https://www.finops.org/) — free community/resources, paid training · intermediate · English · ongoing · cloud/AI cost management practice, including AI token-cost and total-cost-of-AI material; the vocabulary finance teams expect · Phase 4.
+- [Kubernetes documentation](https://kubernetes.io/docs/home/) — free/open source · intermediate–advanced · English · reference + tutorials · container orchestration concepts behind self-hosted model serving and AI platforms; learn to design/review, not necessarily to operate · Phases 3–4.
+
+### Certifications (verify current status before paying)
+
+- [AWS Certified Solutions Architect – Professional](https://aws.amazon.com/certification/certified-solutions-architect-professional/) — paid exam · advanced · English, Japanese, Korean, Portuguese (Brazil), Simplified Chinese and Spanish (Latin America) per the page at verification · months of preparation · current at verification; AWS recommends 2+ years designing/implementing AWS solutions first and states 3-year validity — a senior-track credential, not a starting point (the Associate level is listed on the AI Sales Engineer page) · Phase 6, AWS track.
+- [Google Cloud Professional Machine Learning Engineer](https://cloud.google.com/learn/certification/machine-learning-engineer) — paid exam · advanced · English/Japanese per the page at verification · months of preparation · current at verification; covers architecting, scaling, serving and monitoring AI solutions on Google Cloud, with recommended experience stated on the page · Phase 6, Google track.
+
+Flagged at verification: Microsoft's Azure AI Engineer Associate (AI-102) page states the certification is **retired** — do not buy preparation or vouchers for it; check Microsoft's current credential catalogue for its successor before planning an Azure track.
 
 ## Tools & stack
 
-- Cloud AI services
-- architecture diagrams
-- IaC basics
-- observability
-
-Tool names change faster than concepts. Learn the concept (evaluation, retrieval, deployment, monitoring), then the current tool.
+- **Cloud platform:** one major cloud deeply (identity, network, managed AI services, observability, cost tools); vocabulary for the others.
+- **Design artefacts:** C4 diagrams, sequence flows, ADR log, threat model, cost model, risk register — versioned with the code.
+- **Build/prototype:** IaC (Terraform-style), containers/Kubernetes concepts, API integration code, model gateway/routing, eval/trace tooling.
+- **Data:** ingestion pipelines, vector + keyword retrieval, metadata/permission filters, lineage and retention controls.
+- **Operations:** dashboards for quality/latency/cost-per-success, budget alerts, SLOs, incident and model-deprecation playbooks.
 
 ## Projects to build
 
-1. **Beginner — Reference architecture for enterprise RAG.** Proves the core workflow end to end on clean data.
-2. **Intermediate — Migration plan with cost/security review.** Proves you can handle messy data, evaluation and failure analysis.
-3. **Portfolio — Vendor comparison with proof of concept.** Proves job-level judgement: scoping, metrics, trade-offs and communication.
+Publish per project: requirements/constraints, diagrams, ADRs, threat model, cost model, PoC measurements, and what you would change at 10× scale.
 
-For every project, publish: problem, data/source, method, baseline, metrics, failure cases, limits, and how to run it. That README is your evidence.
+### 1. Beginner — Permission-aware document Q&A reference architecture
 
-## GitHub repos to study
+Design and thin-slice a RAG system over documents with per-user/group permissions, citations and refusal behaviour.
 
-- Start from the official projects in the [source bank](../shared/source-bank.md#official-docs) for the tools above — read their READMEs, examples and issues before random tutorials.
-- Study one well-documented project in this niche end to end: how they structure code, tests, evaluation and releases.
-- Contribute a small fix or documentation improvement; maintainers' review teaches professional standards fast.
+- Acceptance criteria: C4 context/container diagrams; identity and permission model proven by tests (a user cannot retrieve forbidden documents, including via prompt tricks); eval set with quality results; latency and cost-per-successful-answer measured; ADRs for model choice, retrieval design and build-vs-buy.
+- Proves to an employer: the core enterprise AI pattern, designed securely and measured honestly.
+
+### 2. Intermediate — Integrated AI workflow with threat model and cost architecture
+
+Extend Project 1 (or a new scenario) into a workflow that reads/writes a business system (ticketing/CRM/email-shaped) with human approval for irreversible actions.
+
+- Acceptance criteria: integration design with auth, idempotency, retries and rate-limit handling; threat model covering injection, exfiltration and excessive agency with controls mapped; human-approval and audit design; cost model with usage sensitivity and budget alerts; failure drill (provider down, model changed, queue backed up) documented.
+- Proves: integration, security and economics judgement — the architect differentiators.
+
+### 3. Portfolio — Enterprise AI platform design package
+
+A full design for a multi-team or regulated scenario: shared model gateway, eval/observability platform, data governance, landing-zone fit, migration/adoption plan.
+
+- Acceptance criteria: requirements and non-functional targets quantified; options analysis with at least two credible alternatives rejected for stated reasons; governance (data classification, retention, audit, model lifecycle/deprecation); FinOps model with allocation by team/product; rollout plan with gates, risks and kill/rollback criteria; executive summary and engineering deep-dive from the same artefacts.
+- Proves: senior architect scope — organisation-level design, not one application.
+
+## GitHub repos & public artefacts to study
+
+Study these as design artefacts — structure, decision records, reference architectures — not as copy-paste. (Links above; not repeated here to keep one canonical listing per source.)
+
+- The System Design Primer: topic map and worked design solutions; check dated claims against current cloud docs.
+- Cloud architecture centres (AWS/Azure/Google above): reference architectures with downloadable diagrams — redraw them for your constraints and note what you changed and why.
+- ADR templates/examples via adr.github.io: decision-log structure to imitate in every project.
+- Thoughtworks Radar volumes: how adopt/trial/assess/caution judgements are argued from delivery evidence.
 
 ## Certifications: worth it or skip?
 
-Cloud AI certifications help for architect/platform roles on that cloud. For builder roles, shipped products and evaluation rigour usually outweigh certificates.
+Selection criteria: target employers explicitly ask for it, it matches the cloud you will architect on, and you already have hands-on experience it can validate. On that basis, a current cloud architect/ML certification (AWS and Google options verified above) can help screening in consultancy/enterprise markets. Skip: retired exams (see the Azure AI-102 flag above — always check the vendor page on the day you pay), multi-cloud badge collecting with no depth, and any certificate with no design judgement assessed. A portfolio with ADRs, threat models and cost models outranks badges in senior hiring.
 
 ## Jobs, CV & interviews
 
-- Search job boards and company pages with: `AI solutions architect, cloud AI, enterprise architecture`. Read 20 real postings and tally repeated requirements — that tally is your personal syllabus.
-- CV: lead with projects and measured results, mirror the posting's keywords honestly, link your GitHub/portfolio, and cut skills you cannot discuss.
-- Interviews: Expect: system design for an AI feature, how you evaluate quality, handling hallucinations and prompt injection, cost/latency trade-offs, and a project walkthrough with failures.
+- Search with: `AI solutions architect, GenAI architect, cloud architect AI, LLM platform architect`. Read 20 postings and tally: vendor-side (pre-sales) vs customer-side, cloud required, sector, hands-on coding expectations, certification asks.
+- **CV/LinkedIn keywords (only ones you can defend):** AI/GenAI architecture, reference architecture, RAG, model gateway/routing, Well-Architected, landing zone, identity/IAM, integration, threat modelling, eval/observability design, FinOps/cost architecture, ADR, IaC, Kubernetes concepts, plus your cloud and sector.
+- CV bullets need scope and outcomes: systems designed, scale/cost/latency results, security reviews passed, adoption achieved — with your actual role stated. Never claim a client's production results as solely yours.
+- **Interview question types:**
+  - System design: "Design an enterprise AI assistant over internal documents for 50k employees." (Permissions, retrieval, evals, cost, rollout, governance.)
+  - Trade-offs: "API model vs self-hosted?" / "RAG vs fine-tuning?" / "Single cloud vs portable?" — criteria first, answer second.
+  - Security: "A retrieved document instructs the agent to email the database. Walk me through your controls."
+  - Economics: "Usage grows 10× and finance caps spend. What changes?" (Routing, caching, quotas, quality tiers.)
+  - Stakeholder: "The CIO wants autonomous actions; compliance says no. How do you proceed?"
+  - Failure: "Quality regressed after a provider model update. Detection, rollback, communication?"
 
 ## Freelance & business angle
 
-Fixed-scope pilots work well: one workflow, one integration, measured time saved, human review where risk exists. Maintenance and evaluation retainers follow naturally.
+Productised offers that fit this role:
+
+- **AI architecture review (fixed scope):** assess an existing/proposed AI system against requirements, security, cost and operability; deliver findings, risk register and prioritised remediation ADRs.
+- **Reference-architecture + PoC sprint:** design plus thin-slice proof of the riskiest assumption, with eval results and a go/no-go recommendation.
+- **Vendor/model selection support:** criteria, PoC design, scoring and contract/data-use checklist with procurement.
+- **Cost-architecture optimisation:** token/inference economics review with routing/caching/quota changes and before/after cost-per-success at constant quality.
+- **Fractional architect retainer:** design reviews, ADR facilitation and gate criteria for a delivery team.
+- Put decision rights, data access, and who owns delivery/operations in writing; architects who silently become the delivery team burn out and blur accountability.
 
 ## Career progression
 
-Typical growth: junior/associate → independent practitioner → senior/lead → specialist, architect, manager or founder, depending on whether you deepen craft, scope or people leadership. Natural adjacent moves: [AI Consultant](ai-consultant.md), [AI Platform Engineer](ai-platform-engineer.md), [AI Sales Engineer](ai-sales-engineer.md).
+Typical growth: senior engineer/cloud architect → AI solutions architect (owns system designs) → principal/enterprise architect (owns platform and standards across teams) → CTO office, consultancy partner, or founder. Adjacent moves: [AI Platform Engineer](ai-platform-engineer.md) (building the platform), [AI Sales Engineer](ai-sales-engineer.md) (vendor/pre-sales), [AI Consultant](ai-consultant.md) (advisory), [AI Product Manager](ai-product-manager.md) (product ownership). Seniority here is judgement across technology, cost, risk and organisational reality.
 
 ## Common mistakes
 
-- Demo-first development with no evaluation set.
-- Ignoring cost, latency and rate limits until production.
-- Giving an agent tools and permissions it does not need.
-- No logging, so failures are invisible and undebuggable.
+- Diagram-first architecture: boxes and arrows with no requirements, ADRs, threat model or cost model behind them.
+- Ignoring identity/permissions in RAG until security review — or production — finds cross-user leakage.
+- Designing for the demo workload: no quota, latency, cost or failure behaviour at real usage.
+- Vendor lock-in by accident (or portability theatre that costs more than the lock-in risk).
+- Agents with write access and no approval/audit design, because the demo looked impressive.
+- No model lifecycle plan: provider deprecates/changes a model and the architecture has no eval gate or fallback.
+- Collecting certifications across clouds while having built nothing measurable on any of them.
 
 ## Status & contributing
 
-- Status: **v1 — solid structured guide, deepening in progress.** Sources are curated in the [shared source bank](../shared/source-bank.md); role-specific deepening happens through reviewed contributions.
+- Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources live in the [shared source bank](../shared/source-bank.md); role-specific sources above were checked on the date shown.
 - Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../docs/how-we-curate.md).
 - Improve this page: [Contributing](../CONTRIBUTING.md) · [Suggest a resource](../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../.github/ISSUE_TEMPLATE/broken-link.md)
