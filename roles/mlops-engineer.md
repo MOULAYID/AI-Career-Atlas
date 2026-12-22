@@ -67,6 +67,8 @@ Puts models into production and keeps them healthy: CI/CD, deployment, monitorin
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** [roadmap.sh — MLOps](https://roadmap.sh/mlops) is the interactive topic map for this exact role — click topics to expand them and track progress there, then use the phases and checkpoints below for sequencing, build tasks and proof you are ready. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume ~8–12 focused hours/week and prior coding ability.
 
 ### Phase 1 — Reproducible training (weeks 1–4)
@@ -104,6 +106,12 @@ Timings assume ~8–12 focused hours/week and prior coding ability.
 - Polish projects, write runbooks/postmortems, practise ML system-design and incident interviews.
 - ✅ Checkpoint: A stranger can deploy, monitor, break and roll back your system from the README and runbooks.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Serving decision checkpoint: batch vs online vs streaming, justified with latency/freshness numbers.
+- Registry promotion gate requires a model card and an explainability artefact, not just metrics.
+- Optional edge/mobile exercise (model size, quantisation, offline behaviour) only if your target jobs need it.
 ## Three ways to learn this role
 
 - **Free-only path:** Official docs below + [source bank](../shared/source-bank.md#official-docs) (MLflow, Airflow, Docker there) + local Kubernetes, building all three projects.
@@ -119,12 +127,12 @@ Shared sources are curated once in the [source bank](../shared/source-bank.md) �
 - [Google Cloud — MLOps: Continuous delivery and automation pipelines in ML](https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) — free · intermediate · English · ~1 hour · the reference maturity model (manual → ML pipeline automation → CI/CD/CT) hiring managers actually quote; primarily predictive-ML framing, apply judgement to LLM systems · Phases 1, 3.
 - [Kubeflow Pipelines — Pipeline concepts](https://www.kubeflow.org/docs/components/pipelines/concepts/pipeline/) — free/open source · intermediate–advanced · English · an afternoon · Kubernetes-native ML pipelines: components, DAGs, artifacts and lineage in the ecosystem where MLOps meets platform · Phase 4.
 - [ZenML — Production guide](https://docs.zenml.io/user-guides/production-guide) — free/open source, paid cloud · intermediate · English · a few hours · vendor-neutral pipeline/stack thinking: orchestrators, artifact stores, deployers as swappable components · Phases 1, 3–4.
-- [Dagster — API documentation](https://docs.DAGster.io/api/dagster) — free/open source, paid cloud · intermediate · English · reference, dip in per project · asset-based orchestration popular for data+ML pipelines; note the URL's capitalisation is as returned by search — if it fails, navigate from Dagster's docs home · Phases 1, 4.
+- [Dagster — API documentation](https://dagster.io/docs/api/dagster) — free/open source, paid cloud · intermediate · English · reference, dip in per project · asset-based orchestration popular for data+ML pipelines; note the URL's capitalisation is as returned by search — if it fails, navigate from Dagster's docs home · Phases 1, 4.
 
 ### Serving
 
 - [KServe — Serving runtime overview](https://kserve.github.io/archive/0.14/modelserving/v1beta1/serving_runtime/) — free/open source · advanced · English · a few hours · Kubernetes model serving: runtimes, autoscaling, canary. Dated/versioned: this is archived 0.14 docs — check the current version before relying on specifics · Phases 2, 4.
-- [Ray Serve documentation](https://docs.ray.io/en/releases-2.52.1/serve/index.html) — free/open source · intermediate–advanced · English · an afternoon · scalable Python model serving with composition/autoscaling; versioned URL (2.52.1) — check for newer releases · Phase 2.
+- [Ray Serve documentation](https://docs.ray.io/en/latest/serve/index.html) — free/open source · intermediate–advanced · English · an afternoon · scalable Python model serving with composition/autoscaling · Phase 2.
 - [Triton Inference Server (GitHub)](https://github.com/triton-inference-server/server) — free/open source · advanced · English · a weekend to run a model · high-performance GPU/CPU inference server: batching, concurrent models, metrics; the serving layer under many production systems · Phases 2, 5.
 - [ONNX — Get started](https://onnx.ai/get-started.html) — free/open source · intermediate · English · 1–2 hours · portable model format for export/serving across runtimes; learn to validate exported-model parity, not assume it · Phase 2.
 
@@ -133,7 +141,7 @@ Shared sources are curated once in the [source bank](../shared/source-bank.md) �
 - [Kubernetes — Concepts](https://kubernetes.io/docs/concepts/) — free/open source · intermediate · English · read selectively over weeks · the substrate under most MLOps platforms: workloads, services, storage, scheduling, resource management · Phase 4.
 - [Argo CD — Getting started](https://argo-cd.readthedocs.io/en/latest/getting_started/) — free/open source · intermediate · English · an afternoon · GitOps deployment: desired state in Git, drift detection, rollback — the delivery pattern for model services · Phases 3–4.
 - [Terraform — Introduction](https://developer.hashicorp.com/terraform/intro) — free/open source core, paid cloud · beginner–intermediate · English · a few hours · infrastructure as code fundamentals: state, plan/apply, modules; ML infrastructure must be reproducible too · Phase 3.
-- [Prometheus — Getting started](https://prometheus.io/docs/prometheus/2.55/getting_started/) — free/open source · intermediate · English · an afternoon · metrics collection/alerting fundamentals for model and pipeline health; versioned URL (2.55) — check for newer docs · Phase 5.
+- [Prometheus — Getting started](https://prometheus.io/docs/prometheus/latest/getting_started/) — free/open source · intermediate · English · an afternoon · metrics collection/alerting fundamentals for model and pipeline health · Phase 5.
 - [Grafana — Link alert rules to panels](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/link-alert-rules-to-panels/?pg=oncall) — free/open source, paid cloud · intermediate · English · 30 min · small but telling: alerts tied to the dashboard panel that diagnoses them — the alert-to-runbook habit · Phase 5.
 - [Great Expectations — Overview](https://docs.greatexpectations.io/docs/0.18/reference/learn/conceptual_guides/gx_overview/) — free/open source, paid cloud · intermediate · English · an afternoon · data validation expectations/suites/checkpoints; catches upstream breakage before it becomes model degradation. Dated/versioned: 0.18 docs — check current version · Phases 3, 5.
 

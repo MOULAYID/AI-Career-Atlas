@@ -69,6 +69,8 @@ Typical collaborators: operations/quality managers who own the line or site, cam
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its Machine Learning roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 ### Phase 1 — Images and classical CV (weeks 1–4)
 
 Learn: arrays, colour spaces, filtering, edges, contours, template matching, morphology, camera basics; OpenCV via the [source bank](../shared/source-bank.md#official-docs).
@@ -125,6 +127,7 @@ Learn: export, quantisation, tracking, drift monitoring, privacy review for film
 - [Albumentations documentation](https://albumentations.ai/docs/) — free/open source (check current licence options on the site) · intermediate · English · reference · target-aware augmentation for classification, detection, segmentation, keypoints and OCR, with guidance on choosing policies · Phases 2–4.
 - [FiftyOne documentation](https://docs.voxel51.com/) — free/open source core · intermediate · English · reference + guides · visualise datasets, mine hard samples, find label mistakes, evaluate by slice — the error-analysis habit that separates engineers from notebook demos · Phase 4.
 - [Kornia](https://kornia.org/) — free/open source · advanced · English · reference · differentiable geometry, camera models, homographies and feature matching in PyTorch; for calibration/3D-leaning work · Phases 5–6.
+- [NVIDIA TensorRT documentation](https://docs.nvidia.com/deeplearning/tensorrt/latest/index.html) — free docs · advanced · English · reference · engine building and quantisation (FP16/INT8) for edge deployment and latency budgets · Phase 6.
 
 ### Data
 
@@ -173,6 +176,7 @@ Tracking, counting or inspection on constrained hardware or in-browser, with mon
 - [open-mmlab/mmdetection](https://github.com/open-mmlab/mmdetection) — free/open source (Apache-2.0) · advanced · English (Chinese docs too) · days to study · modular detection toolbox and model zoo; check version/PyTorch compatibility at install time · Phase 3.
 - [facebookresearch/segment-anything](https://github.com/facebookresearch/segment-anything) — free/open source (Apache-2.0) · intermediate–advanced · English · hours–days · promptable segmentation (SAM, 2023; SAM 2 linked from the repo) for annotation assistance and zero-shot masks — evaluate before trusting · Phase 5.
 - [roboflow/supervision](https://github.com/roboflow/supervision) — free/open source (MIT) · beginner–intermediate · English · hours · model-agnostic detections object, annotators, zones/counting, tracking glue and metrics; the "around the model" layer most demos skip · Phases 3–6.
+- [openai/CLIP](https://github.com/openai/CLIP) — free/open source (MIT) · intermediate–advanced · English · study the model card · the original zero-shot image–text model behind open-vocabulary work (2021; evaluate against newer successors before shipping) · Phase 5.
 
 ## Certifications: worth it or skip?
 

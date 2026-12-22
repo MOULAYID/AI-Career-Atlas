@@ -71,6 +71,8 @@ Builds or evaluates AI for contracts, legal research, due diligence and complian
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI Engineer roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week and prior NLP/RAG competence.
 
 ### Phase 1 — Legal domain and corpus foundations (months 1–2)
@@ -122,7 +124,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 
 - [ABA Formal Opinion 512 — Generative Artificial Intelligence Tools (PDF copy)](https://www.thesedonaconference.org/sites/default/files/meeting_paper/9.8%20aba-formal-opinion-512.pdf) — free · intermediate · English · 1–2 hours · US ethics opinion (29 July 2024) applying competence, confidentiality, communication, supervision, candour and fee duties to generative AI; this is a hosted copy — verify against the ABA original before relying on it, and remember state rules govern practice · Phases 1, 5.
 - [ABA Learning Center — course referencing Formal Opinion 512](https://learningcenter.americanbar.org/courses/151940) — paid/check current pricing · beginner–intermediate · English · per course page · structured walk-through of the duties above for legal professionals; confirm current availability and credit status before enrolling · Phase 1.
-- [UK Judiciary — AI guidance for judicial office holders (PDF, refreshed 2025)](https://www.judiciary.uk/wp-content/uploads/2025/04/Refreshed-AI-Guidance-published-version.pdf) — free · intermediate · English · 1 hour · how a judiciary expects AI use to be handled and checked; guidance is refreshed periodically — check for a newer version before citing · Phases 1, 5.
+- [UK Judiciary — AI guidance for judicial office holders (PDF, October 2025)](https://www.judiciary.uk/wp-content/uploads/2025/10/Artificial-Intelligence-AI-Guidance-for-Judicial-Office-Holders-2.pdf) — free · intermediate · English · 1 hour · how a judiciary expects AI use to be handled and checked; the October 2025 edition replaced the April 2025 guidance — check for a newer edition before citing · Phases 1, 5.
 
 ### Benchmarks & datasets
 
@@ -137,7 +139,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 
 ### Open legal data
 
-- [CourtListener API help (Free Law Project)](https://www.courtlistener.com/help/api/) — free tier/check terms · intermediate · English · an afternoon · API access to US opinions/dockets for grounded-research prototypes on public law · Phase 2.
+- [CourtListener API help (Free Law Project)](https://wiki.free.law/c/courtlistener/help/api) — free tier/check terms · intermediate · English · an afternoon · API access to US opinions/dockets for grounded-research prototypes on public law · Phase 2.
 - [Harvard Library Innovation Lab — Caselaw Access Project transitions](https://lil.law.harvard.edu/blog/2024/03/26/transitions-for-the-caselaw-access-project/) — free · beginner–intermediate · English · 30 min · status of the digitised US case-law corpus and where its data now lives (2024 update); read before building on CAP data so you use the current access route · Phase 2.
 
 ### Book

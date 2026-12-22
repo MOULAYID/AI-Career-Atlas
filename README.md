@@ -122,7 +122,7 @@ AI roles inside a regulated or specialised industry, where domain knowledge is h
 
 - Official documentation and primary sources first; well-known free courses before paid ones.
 - Every source states cost, level, language, approximate time and **why it is here**.
-- No affiliate links. No source is listed twice — role pages link to the [source bank](shared/source-bank.md).
+- No affiliate links. No source is listed twice — role pages link to the [source bank](shared/source-bank.md); the one structured exception is roadmap.sh, where each role page links directly to its own dedicated visual roadmap (each roadmap URL appears once) and the bank explains the arrangement.
 - Salary and demand are labelled broadly and dated, never invented as precise figures.
 - Full rules: [How we curate](docs/how-we-curate.md).
 
@@ -131,6 +131,7 @@ AI roles inside a regulated or specialised industry, where domain knowledge is h
 - **v1 (2026-12-22):** 38 structured role guides, shared foundations, source bank, contribution system and structured data.
 - **Refinement pass 1 (2026-12-22):** six flagship roles deepened to v2 with role-specific roadmaps, projects, interview preparation and verified sources — [AI Engineer](roles/ai-engineer.md), [LLM Engineer](roles/llm-engineer.md), [Machine Learning Engineer](roles/machine-learning-engineer.md), [Generative AI Engineer](roles/generative-ai-engineer.md), [AI Agent Developer](roles/ai-agent-developer.md) and [Data Scientist](roles/data-scientist.md). Full link audit completed; shared sources promoted into the source bank so nothing is listed twice.
 - **Completion pass (2026-12-22): all 38 roles are now v2-deepened** to the same standard — role-specific day-to-day work, proficiency-barred skills, checkpoint roadmaps, projects with acceptance criteria, interview preparation, freelance offers, and roughly 12–14 verified role-specific sources per guide (532 unique external sources repo-wide, none listed twice). Every page carries its status and last-reviewed date; dated sources are flagged rather than hidden.
+- **Perfection audit 1 (2026-12-22):** all 532 external URLs re-checked live (482 returned 200; most of the rest are bot-blocked official pages verified alive by search/fetch; 2 truly dead links replaced — Guardrails docs and the BDD100K download portal), 17+ redirected URLs canonicalised, versioned docs moved to current/latest (Ray, Prometheus, Stable Baselines3, LeRobot), Stanford AI Index and UK Judiciary guidance updated to their newest editions, 26 verified sources added to the thinnest roles, and every roadmap strengthened against roadmap.sh (see the [source bank](shared/source-bank.md#roadmaps)): 8 roles link their exact visual roadmap, 7 link a labelled closest match, 23 honestly state no dedicated map exists yet; 14 roadmaps gained a detail-check subsection. Now 574 unique external URLs, zero duplicates, 1,396 internal links checked clean.
 - Next: weekly perfection maintenance (link checks, stale/missing content, new sources), translations, and a searchable website generated from [`data/roles.json`](data/roles.json).
 - Changes are recorded in the [changelog](CHANGELOG.md).
 

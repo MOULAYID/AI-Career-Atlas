@@ -44,7 +44,7 @@ How to read each entry: **Name** — cost · level · language · time · why it
 - [OpenCV documentation](https://docs.opencv.org/5.x/) — free · intermediate · English · tutorials + reference · the computer-vision workhorse library.
 - [Git documentation](https://git-scm.com/doc) — free · all levels · English · reference · version control every technical role expects.
 - [Docker documentation](https://docs.docker.com) — free · intermediate · English · guides + reference · containers for reproducible training and deployment.
-- [OpenAI Cookbook](https://cookbook.openai.com/) — free (API use paid) · beginner–advanced · English · 30–90 min per recipe · vendor-maintained, runnable recipes for embeddings, function calling, RAG and evaluation.
+- [OpenAI Cookbook](https://developers.openai.com/cookbook) — free (API use paid) · beginner–advanced · English · 30–90 min per recipe · vendor-maintained, runnable recipes for embeddings, function calling, RAG and evaluation.
 - [Hugging Face PEFT — Quicktour](https://huggingface.co/docs/peft/quicktour) — free/open source · intermediate · English · 1–2 hours · parameter-efficient fine-tuning (LoRA/QLoRA) with the library most teams use.
 - [Hugging Face TRL — SFT Trainer](https://huggingface.co/docs/trl/sft_trainer) — free/open source · intermediate–advanced · English · a few hours · supervised fine-tuning and preference optimisation (DPO and relatives) on top of Transformers.
 - [DSPy](https://dspy.ai/) — free/open source (model API use paid) · intermediate–advanced · English · a few hours to first program · program, don't prompt: typed signatures and modules you optimise against a metric.
@@ -74,6 +74,10 @@ How to read each entry: **Name** — cost · level · language · time · why it
 - [Hugging Face blog](https://huggingface.co/blog) — free · intermediate–advanced · English · posts · model releases and practical techniques from the open-source ecosystem.
 - [Ahead of AI — Sebastian Raschka](https://magazine.sebastianraschka.com/) — free and paid tiers · intermediate–advanced · English · ~30 min/week · research-to-practice deep dives on LLM architectures, fine-tuning and evaluation.
 - [Eugene Yan](https://eugeneyan.com/start-here) — free · intermediate–advanced · English · ongoing reading · applied ML/LLM systems in industry: patterns, evaluation, recommendation and search, written from production experience.
+
+## Roadmaps
+
+- [roadmap.sh](https://roadmap.sh/) — free · all levels · English · interactive maps · community-maintained visual roadmaps with clickable topics and progress tracking. Role pages link directly to their dedicated roadmap.sh map where one exists (each roadmap URL appears once, on its role page); where none exists, the role page says so and names the closest map. Our written roadmaps deliberately add what a topic map cannot: sequencing with timings, build tasks and measurable checkpoints.
 
 ## Communities
 

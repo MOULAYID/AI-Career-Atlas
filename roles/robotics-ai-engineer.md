@@ -74,6 +74,8 @@ Typical collaborators: mechanical/electrical engineers, controls engineers, CV/M
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its Machine Learning roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week. Hardware access accelerates Phases 4–6; without it, go deeper in simulation and say so honestly.
 
 ### Phase 1 — Maths, frames and ROS 2 basics (months 1–3)
@@ -130,17 +132,20 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [MuJoCo Python documentation](https://mujoco.readthedocs.io/en/stable/python.html) — free/open source · intermediate–advanced · English · reference · fast, accurate physics for control/RL/manipulation research; the simulator behind much robot-learning work · Phases 2, 4.
 - [NVIDIA Isaac Sim — getting started](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/index.html) — free software (NVIDIA GPU required; check hardware requirements) · intermediate–advanced · English · days · photorealistic simulation, synthetic data and digital twins; powerful but hardware-hungry — Gazebo/MuJoCo first if your machine is modest · Phases 4–5.
 - [Foxglove documentation](https://docs.foxglove.dev/) — free tier/open-source components (paid cloud plans exist) · intermediate · English · reference · log visualisation and playback for ROS data; the tool that makes field-failure debugging bearable · Phases 2–6.
+- [ISO 10218-1/-2:2025 — Industrial robot safety bundle](https://www.iso.org/publication/PUB200102.html) — paid standard · intermediate–advanced · English · reference · current robot-safety standards (design + integration/cells, incl. collaborative applications); scope excludes service/consumer/medical robots · Phase 5.
 
 ### Books, courses & video
 
 - [Modern Robotics — Lynch & Park (Northwestern course page)](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) — free preprint/materials via the authors (paid print) · intermediate–advanced · English · one term, read selectively · screw theory, kinematics, dynamics, planning and control in one rigorous text. 2017 book — theory endures, pair with current stack docs · Phases 1–3.
 - [Articulated Robotics (YouTube)](https://www.youtube.com/@ArticulatedRobotics) — free · beginner–intermediate · English · video series · build-along mobile robot with ROS 2, SLAM and Nav2; the most practical bridge from docs to a moving robot · Phases 1–3.
+- [Kalman and Bayesian Filters in Python (Roger R. Labbe)](https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/) — free (CC BY 4.0) · beginner–intermediate · English · interactive notebooks · Kalman/EKF/UKF/particle-filter intuition built in code — the estimation source for Phase 2 · Phase 2.
+- [Stanford CS 224R — Deep Reinforcement Learning](https://cs224r.stanford.edu) — free course materials · advanced · English · a term of syllabus · imitation, offline/model-based RL and generalist robot policies; theory spine behind robot-learning libraries · Phase 4.
 
 ### Codebases & datasets to study
 
 - [SLAM Toolbox (GitHub)](https://github.com/SteveMacenski/slam_toolbox) — free/open source · intermediate–advanced · English · study + use · the standard ROS 2 2D SLAM/localisation package (also from the Nav2 lead); read its parameter and lifecycle design · Phase 3.
-- [ORB-SLAM3 (GitHub)](https://github.com/UZ-SLAMLab/ORB_SLAM3.git) — free/open source (check licence before commercial use) · advanced · English · study · reference visual/inertial SLAM system; excellent for learning feature-based SLAM, but examples and dependencies are dated — expect setup friction and do not copy its build into production blindly · Phases 3–4.
-- [LeRobot documentation](https://huggingface.co/docs/lerobot/v0.5.0/envhub_isaaclab_arena) — free/open source · intermediate–advanced · English · reference + tutorials · Hugging Face's robot-learning library: datasets, imitation/RL policies, real-robot tooling; the current entry point for learned manipulation (versioned link; check for newer) · Phase 4.
+- [ORB-SLAM3 (GitHub)](https://github.com/UZ-SLAMLab/ORB_SLAM3) — free/open source (check licence before commercial use) · advanced · English · study · reference visual/inertial SLAM system; excellent for learning feature-based SLAM, but examples and dependencies are dated — expect setup friction and do not copy its build into production blindly · Phases 3–4.
+- [LeRobot documentation](https://huggingface.co/docs/lerobot/envhub_isaaclab_arena) — free/open source · intermediate–advanced · English · reference + tutorials · Hugging Face's robot-learning library: datasets, imitation/RL policies, real-robot tooling; entry point for learned manipulation — note this EnvHub/IsaacLab page carries a deprecation banner (written for older LeRobot/Isaac Sim versions), so verify versions before following it literally · Phase 4.
 
 Start with ROS 2 docs, one simulator and Project 1. A second SLAM paper is rarely the bottleneck; a robot that reliably completes a task suite is.
 

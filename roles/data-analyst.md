@@ -73,6 +73,8 @@ Typical collaborators: product/marketing/operations/finance stakeholders, data e
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** [roadmap.sh — Data Analyst](https://roadmap.sh/data-analyst) is the interactive topic map for this exact role — click topics to expand them and track progress there, then use the phases and checkpoints below for sequencing, build tasks and proof you are ready. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume ~8–12 focused hours/week. If you already live in Excel/SQL, compress Phases 1–2 and spend the time on portfolio and interviews.
 
 ### Phase 1 — Spreadsheets, SQL and statistics basics (weeks 1–5)
@@ -104,6 +106,12 @@ Timings assume ~8–12 focused hours/week. If you already live in Excel/SQL, com
 - Polish three projects with question briefs, definitions, findings and decisions; practise SQL live-coding, case interviews and dashboard walkthroughs; tailor CV bullets with measured impact.
 - ✅ Checkpoint: A hiring manager can see the decision each project informed, trust your numbers, and watch you query live without panic.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Frame every project by analytics type — descriptive, diagnostic, predictive, prescriptive — and say which one it is; stakeholders often ask for prediction when they need diagnosis.
+- Data collection includes APIs and files, with provenance recorded; know the legal/ethical limits of scraping before you scrape.
+- Optional ML literacy (clustering, a simple forecast) with a checkpoint on when *not* to use it.
 ## Three ways to learn this role
 
 - **Free-only path:** SQLBolt/SQLZoo, Microsoft Learn paths, Tableau free training, Excel help, FlowingData, plus the [shared source bank](../shared/source-bank.md#courses) for statistics/Python foundations. Cost: your time; publish practice dashboards only with public data.

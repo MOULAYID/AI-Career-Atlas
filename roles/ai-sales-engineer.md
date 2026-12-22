@@ -75,6 +75,8 @@ Typical collaborators: account executives, product management, solutions archite
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI Product Builder roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week. Compress Phase 1 if you already work in B2B tech.
 
 ### Phase 1 — AI product & API fluency (weeks 1–4)

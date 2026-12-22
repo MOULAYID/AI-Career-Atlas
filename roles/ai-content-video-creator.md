@@ -74,6 +74,8 @@ Typical collaborators: editors/designers, [marketing specialists](ai-marketing-s
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet, and no close match we can honestly recommend (see the [source bank](../shared/source-bank.md#roadmaps)). The phases and checkpoints below are the primary path.
+
 Timings assume ~8–12 focused hours/week including publishing. This role is learned in public; do not study for months before posting.
 
 ### Phase 1 — Format, niche & first pieces (weeks 1–3)
@@ -122,6 +124,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [FTC — Disclosures 101 for Social Media Influencers (PDF)](https://www.bulkorder.ftc.gov/system/files/publications/1001a-influencer-guide-508_0.pdf) — free · all levels · English · 30 minutes · clear sponsorship/ad disclosure rules. Flagged: 2019 guide; the underlying Endorsement Guides were revised in 2023 — check current FTC guidance and your country's rules · Phase 2.
 - [US Copyright Office — AI registration guidance (PDF, 2023)](https://www.copyright.gov/ai/ai_policy_guidance.pdf) — free · intermediate · English · 30 minutes · human-authorship position: purely AI-generated material is not copyrightable in the US; disclose AI material in registrations. Flagged: 2023 guidance, law still evolving, not legal advice, other countries differ · Phase 2.
 - [Adobe Firefly — Content Credentials overview](https://helpx.adobe.com/gr_en/firefly/using/content-credentials.html) — free · intermediate · English · 20 minutes · how provenance metadata (C2PA-based) records AI generation/editing history; increasingly expected by platforms and clients · Phase 2.
+- [TikTok Academy](https://ads.tiktok.com/business/en-GB/academy) — free · beginner–intermediate · English · modular courses · TikTok's official creative/performance/measurement training; advertiser-leaning, so extract the format lessons · Phases 1, 4–5.
 
 ### Generation & editing tools (official training/docs)
 
@@ -131,6 +134,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [Descript Help — Get started](https://help.descript.com/getting-started/get-started-with-descript) — free docs · beginner · English · 1 hour · text-based audio/video editing workflow, fast for talking-head and podcast formats · Phase 1.
 - [Descript Help — Edit like a doc](https://help.descript.com/getting-started/edit-like-a-doc) — free docs · beginner–intermediate · English · 30 minutes · transcript-based editing in depth: cuts, filler removal, captions from text · Phase 3.
 - [Blackmagic Design — DaVinci Resolve training](https://www.blackmagicdesign.com/products/davinciresolve/training) — free training (free Resolve version; Studio is paid) · beginner–advanced · English · per course · professional editing/colour/audio training without a subscription editor; the deep-path editing skill · Phases 1, 3.
+- [Adobe Learn — Learn Premiere](https://www.adobe.com/uk/learn/premiere-pro) — free tutorials (Premiere paid) · beginner–intermediate · English · short tutorials · official training including AI masking/captions/generative features for the Premiere-class editor · Phases 1, 3.
 
 ### Story craft
 

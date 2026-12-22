@@ -72,6 +72,8 @@ Creates the human labels, rankings, demonstrations and feedback that teach and a
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI and Data Scientist roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~6–10 focused hours/week. If you already hold domain expertise, compress Phase 1 and spend the time on portfolio evidence.
 
 ### Phase 1 — How human feedback trains models (weeks 1–2)

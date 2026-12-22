@@ -72,6 +72,8 @@ Translates laws, standards and ethical principles into practical rules for build
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI Red Teaming roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week. Regulation dates move; the skill is checking the current text, not memorising a timeline.
 
 ### Phase 1 — AI literacy and the governance landscape (weeks 1–6)

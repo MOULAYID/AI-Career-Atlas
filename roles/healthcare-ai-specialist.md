@@ -71,6 +71,8 @@ Applies AI to clinical, operational or research healthcare problems, where valid
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI and Data Scientist roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week and prior ML competence.
 
 ### Phase 1 — Domain and data foundations (months 1–3)
@@ -139,7 +141,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 ### Data standards, datasets & tooling
 
 - [HL7 FHIR](https://hl7.org/fhir/) — free · intermediate · English · reference, learn by resource · the interoperability standard for health data exchange; fluency here separates healthcare specialists from generalists · Phases 1, 5.
-- [OHDSI — Data Standardization (OMOP Common Data Model)](https://www.ohdsi.org/data-standardization/) — free · intermediate · English · 1–2 hours plus docs · how observational health data is harmonised for multi-site research; essential context for external validation · Phases 1–2.
+- [OHDSI — Data Standardization (OMOP Common Data Model)](https://ohdsi.github.io/CommonDataModel/) — free · intermediate · English · 1–2 hours plus docs · how observational health data is harmonised for multi-site research; essential context for external validation · Phases 1–2.
 - [PhysioNet — MIMIC-IV demo in OMOP format](https://physionet.org/content/mimic-iv-demo-omop/0.9/) — free demo (full datasets credentialed; respect terms) · intermediate · English · an afternoon to explore · small de-identified critical-care demo in a common data model; practise cohort/validation discipline without touching identifiable data · Phases 1–2.
 - [DICOM standard — overview](https://www.dicomstandard.org/about-home) — free · intermediate · English · 1 hour plus reference · the medical-imaging standard, including confidentiality profiles; imaging specialists must know what identifiers hide in headers and pixels · Phases 1–2 (imaging track).
 - [Project MONAI (GitHub)](https://github.com/Project-MONAI/MONAI) — free/open source · intermediate–advanced · English · a weekend to first pipeline · PyTorch-based healthcare-imaging framework: preprocessing, networks, metrics and reproducible bundles · Phases 2, 5 (imaging track).

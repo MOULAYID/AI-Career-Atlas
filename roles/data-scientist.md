@@ -70,6 +70,8 @@ Python, basic statistics and linear algebra — see [Foundations](../shared/foun
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** [roadmap.sh — AI and Data Scientist](https://roadmap.sh/ai-data-scientist) is the interactive topic map for this exact role — click topics to expand them and track progress there, then use the phases and checkpoints below for sequencing, build tasks and proof you are ready. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume roughly 8–12 focused hours a week. The order matters: SQL and statistics first, fancy modelling later.
 
 ### Phase 1 — Foundations: SQL, Python, statistics (weeks 1–8)
@@ -96,6 +98,12 @@ Timings assume roughly 8–12 focused hours a week. The order matters: SQL and s
 - Build: project 3 (end-to-end study with recommendations), plus one public write-up.
 - ✅ Checkpoint — you should now be able to: take an unfamiliar dataset and an unfamiliar business question, produce a defensible analysis with caveats in a few days, and defend your choices under questioning.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Add a maths diagnostic early: the linear algebra and probability needed to read model documentation without bluffing, refreshed only where the diagnostic shows gaps.
+- Treat EDA as a craft with a checklist: missingness, duplicates, leakage candidates, distribution shift — and always ask what would make this analysis wrong.
+- Deployment literacy checkpoint: package one model behind an API or scheduled job with monitoring and a rollback note, even if deep MLOps belongs to another role.
 ## Three ways to learn this role
 
 - **Free-only path:** ThoughtSpot SQL tutorial, DataTalks.Club courses/community, free PDFs of *An Introduction to Statistical Learning* and *Forecasting: Principles and Practice*, the causal-inference online book, and the [shared source bank](../shared/source-bank.md) ([courses](../shared/source-bank.md#courses), [YouTube](../shared/source-bank.md#youtube), [books](../shared/source-bank.md#books), [communities](../shared/source-bank.md#communities)) — building the three projects below.

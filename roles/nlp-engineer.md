@@ -74,6 +74,8 @@ Typical collaborators: product/domain experts (what labels mean), data annotator
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its Machine Learning roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week and prior Python.
 
 ### Phase 1 — Text, tokenisation and classical baselines (weeks 1–5)

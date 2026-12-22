@@ -69,6 +69,8 @@ Studies how to make powerful AI systems behave as intended: evaluations, interpr
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI Red Teaming roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~10–15 focused hours/week and existing ML competence. This is the longest roadmap in the Atlas; compressing it usually means skipping the reproduction work that makes the rest credible.
 
 ### Phase 1 — Alignment concepts and ML refresh (months 1–3)

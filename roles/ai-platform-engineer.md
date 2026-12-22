@@ -68,6 +68,8 @@ Builds the internal platform other teams use to develop, evaluate and ship AI fe
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion (closest match, not exact):** [roadmap.sh — Inference Engineering](https://roadmap.sh/inference-engineering) — an interactive topic map with progress tracking; it the serving/inference core of platform work; broader platform concerns are in our phases below. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume ~8–12 focused hours/week and prior platform/backend experience; this role is rarely a first job.
 
 ### Phase 1 — LLM application internals (weeks 1–5)
@@ -105,6 +107,12 @@ Timings assume ~8–12 focused hours/week and prior platform/backend experience;
 - Polish platform projects, publish architecture decision records, practise platform system-design interviews.
 - ✅ Checkpoint: A stranger can run your gateway/eval platform, see its SLOs/costs, and understand what you deliberately did not build.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Inference internals in depth: prefill vs decode, KV-cache memory, batching — and why throughput and latency trade off.
+- Benchmark checkpoint reporting time-to-first-token, inter-token latency, throughput, quality change and cost per successful request together.
+- One optimisation lab (quantisation, speculative decoding, or cache-aware routing) accepted only if quality evals stay within a stated tolerance.
 ## Three ways to learn this role
 
 - **Free-only path:** Open-source gateway/eval/tracing tools below + [source bank official docs](../shared/source-bank.md#official-docs), local Kubernetes, simulated multi-team usage.

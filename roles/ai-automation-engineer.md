@@ -70,6 +70,8 @@ Connects AI models to business tools to automate repetitive work: documents, ema
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI Agents roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–10 focused hours/week. Compress Phase 1 if you already integrate APIs professionally.
 
 ### Phase 1 — Workflow platform + API basics (weeks 1–4)

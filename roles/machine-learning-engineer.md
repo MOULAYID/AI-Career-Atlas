@@ -73,6 +73,8 @@ Python, Git, basic statistics and linear algebra — see [Foundations](../shared
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** [roadmap.sh — Machine Learning](https://roadmap.sh/machine-learning) is the interactive topic map for this exact role — click topics to expand them and track progress there, then use the phases and checkpoints below for sequencing, build tasks and proof you are ready. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume roughly 8–12 focused hours a week. Compress if you already have software-engineering or data experience; do not compress by skipping evaluation.
 
 ### Phase 1 — Foundations (weeks 1–6)
@@ -99,6 +101,12 @@ Timings assume roughly 8–12 focused hours a week. Compress if you already have
 - Build: project 3 below, plus a public write-up of one failure you diagnosed.
 - ✅ Checkpoint — you should now be able to: hand a stranger your repo and have them run the service, see the metrics and monitoring, and understand your design choices within about 10 minutes; and whiteboard an ML system (data, features, training, serving, monitoring, feedback loop) for a product you have never seen.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Maths diagnostic first, targeted refreshers after — not a full theory detour before building.
+- One unsupervised/PCA exercise, with its failure modes stated.
+- Explainability with limits: attribution analysis checked against slice performance, never presented as causality. Reinforcement learning: know when to refer out unless target jobs require it.
 ## Three ways to learn this role
 
 - **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) + [YouTube](../shared/source-bank.md#youtube) + official docs, Made With ML and Full Stack Deep Learning (below, free materials), building the three projects below. Cost: your time and possibly small compute/API usage — set spending limits before renting GPUs.

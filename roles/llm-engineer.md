@@ -74,6 +74,8 @@ Typical collaborators: AI/product engineers (consumers of the model), ML/platfor
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI Engineer roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~10 hours/week, prior coding ability, and modest GPU access. Small models first: most concepts are learnable at 0.5–3B scale before spending on larger runs.
 
 ### Phase 1 — How LLMs actually work (weeks 1–5)
@@ -133,7 +135,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 ### Training & post-training
 
 - [Hugging Face TRL (GitHub)](../shared/source-bank.md#official-docs) — free/open source · intermediate–advanced · English · quickstart in an afternoon, reference after · SFT, DPO, GRPO, KTO and reward trainers plus a CLI, integrated with PEFT/Accelerate; the standard post-training toolkit to learn deeply · Phases 4–5.
-- [Hugging Face PEFT — Quicktour](../shared/source-bank.md#official-docs) — free/open source · intermediate · English · 1–2 hours · LoRA and other parameter-efficient methods: config, trainable-parameter accounting, saving/loading adapters; versioned docs page, check for a newer version when you read it · Phase 4.
+- [Hugging Face PEFT — Quicktour](../shared/source-bank.md#official-docs) — free/open source · intermediate · English · 1–2 hours · LoRA and other parameter-efficient methods: config, trainable-parameter accounting, saving/loading adapters · Phase 4.
 - [Unsloth documentation](https://unsloth.ai/docs) — free/open source · beginner–intermediate · English · guided notebooks over days · memory-efficient fine-tuning (LoRA/QLoRA, RL) with beginner-friendly guides and export paths; good for learning on modest GPUs, then verify claims on your own evals · Phase 4.
 - [Axolotl documentation](https://docs.axolotl.ai/) — free/open source · intermediate–advanced · English · a weekend to first config-driven run · YAML-config-driven post-training (full, LoRA/QLoRA, preference tuning, multi-GPU); teaches reproducible training configs as an engineering artefact · Phases 4–5.
 - [torchtune documentation](https://pytorch.org/torchtune/main/index.html) — free/open source · intermediate–advanced · English · tutorials over days · PyTorch-native, hackable recipes for SFT/DPO/quantisation-aware training with readable model implementations; choose it when you want to see and modify the training code itself · Phases 4–5.

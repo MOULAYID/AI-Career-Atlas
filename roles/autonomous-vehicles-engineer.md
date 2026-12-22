@@ -74,6 +74,8 @@ Typical collaborators: robotics/controls engineers, CV/ML engineers, mapping and
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its Machine Learning roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week and prior ML ability. Add the robotics foundations first if estimation/control are new.
 
 ### Phase 1 — Stack literacy and simulation setup (months 1–3)
@@ -134,7 +136,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [Waymo Open Dataset](https://waymo.com/open/) — free with registration (custom non-commercial licence; check terms) · advanced · English · project-scale · large-scale, high-quality perception/motion data; motion dataset underpins prediction research · Phases 2–3.
 - [KITTI Vision Benchmark Suite](https://www.cvlibs.net/datasets/kitti/) — free (check terms) · intermediate · English · project-scale · the pioneering AV dataset: stereo, LiDAR, odometry, tracking. Dated sensor setup and geography — learn from it, do not treat KITTI scores as modern readiness · Phase 2.
 - [Argoverse 2](https://www.argoverse.org/av2.html) — free (check current availability/licence) · advanced · English · project-scale · sensor, lidar and motion-forecasting datasets with strong map context; note the original company shut down, so verify download/licence status before depending on it · Phases 2–3.
-- [BDD100K](https://bdd-data.berkeley.edu) — free with registration (check terms) · intermediate · English · project-scale · diverse driving video with detection/segmentation/drivable-area labels; useful for weather/lighting/geography slicing · Phase 2.
+- [BDD100K toolkit (official repo)](https://github.com/bdd100k/bdd100k) — free/open source toolkit · intermediate · English · project-scale · diverse driving video with detection/segmentation/drivable-area labels; useful for weather/lighting/geography slicing. Note: the original Berkeley download portal is retired — check the repo for current data-access terms before planning a download · Phase 2.
 - [Motional nuPlan — dataset announcement](https://motional.com/news/motionals-nuplan-dataset-set-usher-next-generation-autonomous-vehicles) — free to read · intermediate · English · an hour · entry point to the nuPlan planning benchmark (closed-loop planning evaluation at scale); follow through to the official dataset/devkit and licence from there · Phases 3–4.
 
 ### Courses, codebases & safety references

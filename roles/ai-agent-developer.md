@@ -76,6 +76,8 @@ Comfort with APIs and Git; coding depth varies by role — see [Foundations](../
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** [roadmap.sh — AI Agents](https://roadmap.sh/ai-agents) is the interactive topic map for this exact role — click topics to expand them and track progress there, then use the phases and checkpoints below for sequencing, build tasks and proof you are ready. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 ### Phase 1 — Foundations: one model, one tool, no magic (weeks 1–4)
 
 - Learn: how LLMs and APIs actually behave — tokens, context, temperature, structured output, tool calling — and their failure modes. Build a tool-calling loop by hand before touching a framework.
@@ -100,6 +102,12 @@ Comfort with APIs and Git; coding depth varies by role — see [Foundations](../
 - Build: portfolio project below (multi-agent workflow with evaluation + failure logs).
 - ✅ Checkpoint: You should now be able to defend every autonomy decision in your system — what it may do alone, what needs approval, what it must never do — with eval evidence.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Memory design is explicit: short-term, episodic, semantic, plus expiry/forgetting — with a compaction test that proves behaviour survives summarisation.
+- Identity and delegated authorisation: whose credentials does the agent act with, and how are they scoped and revoked? Check the lethal combination — private data + untrusted content + external communication — never unchecked.
+- Long-running agents need checkpoint/resume, interrupts/steering, and simulated-user multi-turn evals before production claims.
 ## Three ways to learn this role
 
 - **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) + [YouTube](../shared/source-bank.md#youtube) + the free docs/essays below, building the three projects. Cost: your time and possibly small API usage — set spending limits and step budgets from day one.
@@ -116,7 +124,7 @@ Role-specific sources (verified 2026-12-22). Tags: cost · level · language · 
 
 ### Foundational reading
 
-- [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) — Free · Beginner–Intermediate · English · ~45 min · Phase 1. Why: the clearest practitioner taxonomy of workflows vs agents (chaining, routing, parallelisation, orchestrator–workers, evaluator–optimizer) with the discipline this role runs on: start simple, add autonomy only when it demonstrably helps, design the tool interface carefully. Note the page's own warning that tooling has moved on since it was written — the patterns endure, the product names may not.
+- [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents) — Free · Beginner–Intermediate · English · ~45 min · Phase 1. Why: the clearest practitioner taxonomy of workflows vs agents (chaining, routing, parallelisation, orchestrator–workers, evaluator–optimizer) with the discipline this role runs on: start simple, add autonomy only when it demonstrably helps, design the tool interface carefully. Note the page's own warning that tooling has moved on since it was written — the patterns endure, the product names may not.
 - [Lilian Weng — LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/) — Free · Intermediate · English · ~1–2 hours · Phase 1–2. Why: the canonical conceptual survey — planning, memory, tool use, ReAct, reflection — that gives you vocabulary for everything else. Dated 2023: read for concepts, not current tooling.
 
 ### Frameworks & official docs
@@ -131,7 +139,7 @@ Role-specific sources (verified 2026-12-22). Tags: cost · level · language · 
 
 ### Evaluation, tracing & benchmarks
 
-- [LangSmith — Observability](https://docs.langchain.com/langsmith/home) — Docs free; platform freemium/paid · Intermediate · English · ~2 hours · Phase 3–4. Why: tracing, datasets, evaluation and production monitoring for agents across frameworks; the trace-to-eval-dataset loop is the professional habit this role is hired for. Check current plan limits before committing.
+- [LangSmith — Observability](https://docs.langchain.com/langsmith/observability) — Docs free; platform freemium/paid · Intermediate · English · ~2 hours · Phase 3–4. Why: tracing, datasets, evaluation and production monitoring for agents across frameworks; the trace-to-eval-dataset loop is the professional habit this role is hired for. Check current plan limits before committing.
 - [SWE-bench](https://www.swebench.com/SWE-bench/) — Free · Advanced · English · ~half a day to understand the harness · Phase 3–4. Why: execution-based evaluation of coding agents on real GitHub issues with a reproducible Docker harness; study the methodology (and contamination/harness caveats), not just leaderboard positions.
 
 ### GitHub repos, video & community

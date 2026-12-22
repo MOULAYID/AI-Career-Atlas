@@ -74,6 +74,8 @@ Typical collaborators: other scientists, research engineers (scale/infrastructur
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI and Data Scientist roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~10–15 focused hours/week. This is a multi-year route; phases overlap and repeat per research project.
 
 ### Phase 1 — Foundations at depth (months 1–6)
@@ -126,7 +128,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [OpenReview](https://openreview.net/) — free · advanced · English · ongoing · public submissions, reviews and rebuttals for major ML venues (ICLR, NeurIPS, ICML and many workshops); reading reviews teaches what evidence reviewers actually demand · Phases 2–6.
 - [Proceedings of Machine Learning Research (PMLR)](https://proceedings.mlr.press/) — free · advanced · English · ongoing · open-access proceedings including ICML and AISTATS volumes; the canonical free source for those papers · Phases 2–6.
 - [Journal of Machine Learning Research (JMLR)](https://www.jmlr.org/) — free · advanced · English · ongoing · long-form, rigorously reviewed ML papers, all freely available; slower than conferences, often deeper · Phases 2–6.
-- [Papers With Code — State of the Art](https://paperswithcode.com/sota) — free · intermediate–advanced · English · dip in per task · leaderboards linked to papers/code; useful for finding baselines, dangerous if treated as truth — always check splits, tuning and contamination · Phases 2–4.
+- [Hugging Face Papers — Trending](https://huggingface.co/papers/trending) — free · intermediate–advanced · English · dip in per task · current papers with linked models/datasets/code (Papers With Code now redirects here); useful for finding baselines, dangerous if treated as truth — always check splits, tuning and contamination · Phases 2–4.
 - [arXiv](../shared/source-bank.md#research) — free · advanced · English · daily triage · where preprints appear first; read abstracts, figures and limitations before believing a claim (listed once in the [source bank](../shared/source-bank.md#research)) · Phases 2–6.
 
 ### Literature tools & workflow

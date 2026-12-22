@@ -71,6 +71,8 @@ Applies AI to fraud, risk, trading support, document processing and customer ope
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI and Data Scientist roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week and prior ML competence.
 
 ### Phase 1 — Domain and data foundations (months 1–3)
@@ -125,17 +127,20 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [FCA — AI in financial services: good and poor practice](https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services) — free · intermediate · English · 1–2 hours · UK regulator's good/poor-practice material for AI in financial services; guidance, not new rules — verify publication/update dates on the page · Phases 4–5.
 - [FCA — Rethinking regulation in the age of AI (speech)](https://www.fca.org.uk/news/speeches/rethinking-regulation-age-ai) — free · beginner–intermediate · English · 30 min · regulator's stated direction of travel; a speech is context, not a duty — pair with the good/poor-practice material above · Phase 4.
 - [FSB — The financial stability implications of artificial intelligence](https://www.fsb.org/2024/11/the-financial-stability-implications-of-artificial-intelligence/) — free · intermediate · English · 1–2 hours · global standard-setter view (2024): third-party concentration, correlation and model-risk channels; dated as a report, current as a risk map — check for follow-ups · Phase 4.
+- [CFPB Circular 2022-03 — Adverse action notification for complex algorithms](https://www.consumerfinance.gov/compliance/circulars/circular-2022-03-adverse-action-notification-requirements-in-connection-with-credit-decisions-based-on-complex-algorithms/) — free · intermediate · English · an hour · primary source: credit decisions need specific, accurate adverse-action reasons even from black-box models — the legal backbone of reason codes · Phases 3–4.
+- [BIS FSI Insights No 63 — Regulating AI in the financial sector (Dec 2024)](https://www.bis.org/publications/fsi-insight-63-regulating-ai-financial-sector-recent-developments-and-main-challenges.pdf) — free · intermediate–advanced · English · skim · how supervisors worldwide regulate AI in banking/insurance, including credit-underwriting implementation issues · Phase 4.
 
 ### Books, papers & research
 
 - [Advances in Financial Machine Learning — Marcos López de Prado (book page)](https://www.goodreads.com/book/show/38365403-advances-in-financial-machine-learning) — paid book · advanced · English · weeks, read selectively · labelling, cross-validation and backtest-overfitting discipline; published 2018, so methods endure while tooling examples date · Phases 2–3.
 - [BloombergGPT (arXiv)](https://arxiv.org/abs/2303.17564) — free · advanced · English · 2 hours · large financial-domain LLM paper (2023); read critically for evaluation design and what domain pretraining does/does not prove · Phase 5.
 - [FinGPT paper (arXiv)](https://arxiv.org/abs/2306.06031) — free · intermediate–advanced · English · 1–2 hours · open financial-LLM framework paper (2023); dated by LLM standards — useful for architecture/evaluation patterns, not current capability claims · Phase 5.
+- [NYU — Machine Learning and Reinforcement Learning in Finance (Coursera specialisation)](https://www.coursera.org/organizations/ng/specializations/machine-learning-reinforcement-finance) — paid after trial (check audit options) · intermediate · English · weeks · structured ML/RL for banking, asset-management and trading problems with projects; launched 2018, so read selectively and check tooling currency · Phases 1–2.
 
 ### Tools, data & community
 
 - [QuantLib (GitHub)](https://github.com/lballabio/QuantLib) — free/open source · advanced · English · reference · quantitative-finance library for pricing/risk; markets-track specialists should know what it computes before asking ML to approximate it · Phases 1, 5 (markets track).
-- [OpenBB (GitHub)](https://github.com/OpenBB-finance/OpenBB) — free/open source · intermediate · English · an afternoon to explore · open investment-research/data platform; useful for practising data plumbing with documented sources — respect each data provider's terms · Phases 1–2.
+- [OpenBB (GitHub)](https://github.com/openbq-org/OpenBB) — free/open source · intermediate · English · an afternoon to explore · open investment-research/data platform; useful for practising data plumbing with documented sources — respect each data provider's terms · Phases 1–2.
 - [FinGPT (GitHub)](https://github.com/AI4Finance-Foundation/FinGPT) — free/open source · intermediate–advanced · English · hours to explore · open financial-LLM code and data pipelines; study evaluation and data provenance, not only demos · Phase 5.
 - [open-MFE — ML for Finance resources](https://github.com/ebrahimpichka/open-mfe/blob/HEAD/06_machine_learning_data_science/ml_for_finance/RESOURCES.md) — free · intermediate–advanced · English · a reading list over weeks · community-curated financial-ML curriculum map (courses and textbooks); verify each linked item before relying on it · Phases 1–3.
 

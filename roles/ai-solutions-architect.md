@@ -70,6 +70,8 @@ Designs end-to-end AI systems for organisations: models, data, cloud, security, 
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion (closest match, not exact):** [roadmap.sh — Software Architect](https://roadmap.sh/software-architect) — an interactive topic map with progress tracking; it architecture craft in general; AI system design specifics are in our phases below. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume ~8–12 focused hours/week and prior engineering experience. Compress Phase 1 if you already architect cloud systems.
 
 ### Phase 1 — Cloud foundations with an AI lens (months 1–3)
@@ -107,6 +109,12 @@ Timings assume ~8–12 focused hours/week and prior engineering experience. Comp
 - Certification only if target employers ask (below), system-design interview drills at architect altitude, portfolio review.
 - ✅ Checkpoint: Every design in your portfolio has requirements, diagrams, ADRs, threat model, cost model and measured PoC results a stranger can audit.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Bounded contexts and data ownership for AI features, especially where retrieval crosses departmental permissions.
+- Consistency design for agent/workflow state: idempotency, retries, eventual consistency, compensation actions.
+- Estimation practice: cost, latency and quality ranges with assumptions stated, defended to a sceptical stakeholder.
 ## Three ways to learn this role
 
 - **Free-only path:** Cloud vendors' architecture centres and Well-Architected lenses below (free docs; small cloud spend for labs — set budgets/alerts), C4/ADR references, system-design study, building all three projects. Use [source-bank official docs](../shared/source-bank.md#official-docs) and [governance](../shared/source-bank.md#governance) for shared material.

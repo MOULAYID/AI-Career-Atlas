@@ -74,6 +74,8 @@ Typical collaborators: teachers and school/university leaders, instructional des
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI Engineer roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week. Compress Phase 1 if you already teach/design learning.
 
 ### Phase 1 — Learning science + AI capabilities (weeks 1–5)

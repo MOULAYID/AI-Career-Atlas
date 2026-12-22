@@ -76,6 +76,8 @@ Typical collaborators: product manager, designer, backend/frontend engineers, da
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** [roadmap.sh — AI Engineer](https://roadmap.sh/ai-engineer) is the interactive topic map for this exact role — click topics to expand them and track progress there, then use the phases and checkpoints below for sequencing, build tasks and proof you are ready. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume ~8–12 focused hours/week and prior coding ability. Compress if you already ship web services; extend Phase 1 if you do not.
 
 ### Phase 1 — LLM APIs and structured outputs (weeks 1–3)
@@ -113,6 +115,12 @@ Timings assume ~8–12 focused hours/week and prior coding ability. Compress if 
 - Polish the three projects below, write up design decisions and failure analyses, practise system-design and debugging interviews, tailor CV bullets with measured results.
 - ✅ Checkpoint: A stranger can run each project, see its metrics and failure cases, and understand your trade-offs in 10 minutes — and you can defend every number in an interview.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Model selection is a phase-1 skill, not an afterthought: keep a small matrix (quality on your eval set, latency, context size, price, data terms) and run one open model locally to compare against an API.
+- Name context engineering explicitly: what enters the context, in what order, how it compacts, and how untrusted content is isolated. Build one small MCP server and client so tool integration is not framework magic.
+- Before any fine-tuning, prove prompting/RAG is insufficient on your eval set; fine-tuning to fix a retrieval problem is the classic expensive mistake.
 ## Three ways to learn this role
 
 - **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) + [YouTube](../shared/source-bank.md#youtube) + the role-specific free sources below + official docs ([source bank](../shared/source-bank.md#official-docs)), building the three projects. Cost: your time and small API usage — set hard spending limits and use cheap models for iteration.

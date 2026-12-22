@@ -71,6 +71,8 @@ Decides what AI product to build, for whom, and how to know it works — balanci
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion (closest match, not exact):** [roadmap.sh — Product Manager](https://roadmap.sh/product-manager) — an interactive topic map with progress tracking; it general product management, not AI-specific; use it for the PM core and our phases for evals, data and model trade-offs. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume ~8–10 focused hours/week alongside a job or prior PM experience. Compress Phases 1–2 if you already ship software products.
 
 ### Phase 1 — PM core, AI-flavoured (months 1–2)
@@ -108,6 +110,12 @@ Timings assume ~8–10 focused hours/week alongside a job or prior PM experience
 - Portfolio polish, interview drills (product sense, metrics, AI system design at PM level, execution), targeted applications by domain.
 - ✅ Checkpoint: A hiring manager can see, per project, the problem, evidence, prototype/evals, metrics, trade-offs and what you would do next — in 10 minutes.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Market/competitive sizing and a go-to-market hypothesis tied to your eval bar, not separate from it.
+- Accessibility, localisation and trust-UX checks belong in prototype testing.
+- Delivery cadence changes when quality gates, not dates, control launch — plan releases around eval evidence.
 ## Three ways to learn this role
 
 - **Free-only path:** [Source-bank courses](../shared/source-bank.md#courses) (including non-technical AI paths) + PAIR/HAX guides, SVPG/Product Talk writing and Lenny's free archive below + building all three projects. Cost: your time and small API usage for prototypes.
@@ -142,7 +150,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 
 ### Interview preparation
 
-- [Aced (formerly Exponent)](https://www.tryexponent.com/) — free tier, paid membership · intermediate · English · weeks of drills · PM interview frameworks, mock interviews and question banks; use for structure and practice volume, then adapt answers to AI-specific quality/eval thinking · Phase 6.
+- [Aced (formerly Exponent)](https://www.aced.io/) — free tier, paid membership · intermediate · English · weeks of drills · PM interview frameworks, mock interviews and question banks; use for structure and practice volume, then adapt answers to AI-specific quality/eval thinking · Phase 6.
 
 Start with one course/book, the PAIR/HAX guides, and Project 1. Reading ten newsletters is not a portfolio; an evaluated prototype is.
 

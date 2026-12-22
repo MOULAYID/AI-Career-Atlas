@@ -74,6 +74,8 @@ Typical collaborators: data analysts/scientists (consumers), backend engineers (
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** [roadmap.sh — Data Engineer](https://roadmap.sh/data-engineer) is the interactive topic map for this exact role — click topics to expand them and track progress there, then use the phases and checkpoints below for sequencing, build tasks and proof you are ready. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume ~8–12 focused hours/week and prior SQL/Python. Software engineers compress Phases 1–2; analysts compress modelling and spend longer on systems/reliability.
 
 ### Phase 1 — SQL, modelling and local-first pipelines (weeks 1–6)
@@ -111,6 +113,12 @@ Timings assume ~8–12 focused hours/week and prior SQL/Python. Software enginee
 - Polish projects with architecture diagrams, runbooks and cost reports; practise SQL live-coding, pipeline/system-design and incident-scenario interviews.
 - ✅ Checkpoint: A hiring manager can trace data source-to-consumption, watch a failure drill, and see your reliability/cost judgement in 10 minutes.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Slowly changing dimensions exercise: preserve customer-segment history and prove point-in-time-correct joins.
+- Name the privacy duties in your data product: masking, retention, deletion propagation, access reviews — plus one reverse-ETL output into an operational tool.
+- Pipeline code gets unit/integration tests and CI, not only data-quality checks on outputs.
 ## Three ways to learn this role
 
 - **Free-only path:** Data Engineering Zoomcamp, dbt/DuckDB/Spark/Kafka/Iceberg/Delta/Airbyte docs, Confluent courses, Airflow via the [shared source bank](../shared/source-bank.md#data) (all free below). Cost: your time; local-first tooling avoids cloud bills until Phase 3.
@@ -134,8 +142,9 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [Apache Spark documentation](https://spark.apache.org/documentation.html) — free/open source · intermediate–advanced · English · reference · distributed batch/streaming processing when single-node tools stop being enough; learn partitioning/shuffle costs, not just APIs · Phase 3.
 - [Apache Kafka documentation](https://kafka.apache.org/documentation/) — free/open source · intermediate–advanced · English · reference · event streaming fundamentals: topics, partitions, producers/consumers, delivery semantics · Phase 4.
 - [Apache Iceberg documentation](https://iceberg.apache.org/docs/latest/) — free/open source · intermediate–advanced · English · reference · open table format: snapshots, schema/partition evolution, time travel on lakehouse storage · Phase 3.
-- [Delta Lake documentation](https://docs.delta.io/latest/index.html) — free/open source · intermediate–advanced · English · reference · the other major open table format (ACID transactions, schema enforcement/evolution); learn one deeply, compare honestly · Phase 3.
+- [Delta Lake documentation](https://docs.delta.io/index.html) — free/open source · intermediate–advanced · English · reference · the other major open table format (ACID transactions, schema enforcement/evolution); learn one deeply, compare honestly · Phase 3.
 - [Airbyte documentation](https://docs.airbyte.com/) — free/open source (paid cloud exists) · beginner–intermediate · English · reference · connector-based ingestion (APIs/databases/files) so you build contracts and quality, not hundreds of extractors · Phases 2, 4.
+- [Debezium — open-source change data capture](https://debezium.io/) — free/open source · intermediate–advanced · English · reference + tutorials · log-based CDC (snapshots, deletes, low-delay change events into Kafka) between ingestion and streaming · Phase 4.
 
 ### Books & codebases to study
 
@@ -144,6 +153,8 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [dbt-duckdb (GitHub)](https://github.com/duckdb/dbt-duckdb) — free/open source · intermediate · English · study + use · run dbt against DuckDB locally; the modern-data-stack-in-a-box for Phase 1 projects and CI · Phases 1–2.
 
 Start with dbt + DuckDB and Project 1, Zoomcamp as the spine. A second warehouse certification is rarely the bottleneck; idempotent, observable, cost-aware pipelines are.
+- [Kimball Dimensional Modeling Techniques (PDF)](http://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques1.pdf) — free PDF · intermediate · English · reference · grain, conformed dimensions and slowly changing dimensions from the Kimball method (2013; concepts endure) · Phases 1, 3.
+- [OpenLineage](https://github.com/OpenLineage/OpenLineage) — free/open source · intermediate–advanced · English · study the spec/integrations · open standard for lineage metadata (jobs/datasets/runs) across Airflow/Spark/dbt/Flink · Phases 2, 5.
 
 ## Tools & stack
 

@@ -71,6 +71,8 @@ Comfort with clear writing and spreadsheets to start; APIs and Git by the middle
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** [roadmap.sh — Prompt & Context Engineering](https://roadmap.sh/prompt-engineering) is the interactive topic map for this exact role — click topics to expand them and track progress there, then use the phases and checkpoints below for sequencing, build tasks and proof you are ready. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 ### Phase 1 — Prompting fundamentals (weeks 1–3)
 
 - Learn: instruction structure (role, task, context, constraints, format, examples), zero/few-shot, chain-of-thought and when *not* to ask for it, temperature, system vs user messages, one vendor guide read properly rather than five skimmed.
@@ -101,6 +103,12 @@ Comfort with clear writing and spreadsheets to start; APIs and Git by the middle
 - Build: your portfolio project (below) plus a written case study; pick your second skill (automation, AI engineering, QA/red-teaming, or a domain) and start its first project.
 - **You should now be able to:** own a prompt system in production — versioned, evaluated, monitored for regressions, with a migration plan when the model changes.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Distinguish chat-model prompting from reasoning-model prompting, including effort/latency/cost trade-offs.
+- Context-budget exercise: measure quality as context grows, compacts, and fills with distractors.
+- Spec/context-file project: write the instruction files for a coding agent and evaluate them like any other prompt system.
 ## Three ways to learn this role
 
 - **Free route:** vendor guides (Anthropic, OpenAI, Google, Mistral below) + DAIR.AI guide + Learn Prompting's free courses, with your own eval sets as the coursework. Cost: API credits for testing. This is genuinely sufficient for the craft; spend money on practice volume, not content.
@@ -120,9 +128,11 @@ Shared foundations (general LLM courses, cookbooks, governance) live in the [sou
 
 - [Anthropic — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — free · beginner–intermediate · English · ~1 hour plus linked best-practices · starts from success criteria and evals before techniques, which is the right order; the living reference for Claude-specific prompting (XML structure, examples, thinking) · Phases 1–2, 5.
 - [OpenAI — Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) — free · beginner–intermediate · English · ~1–2 hours · message roles/authority, structured outputs, pinning model snapshots and building eval suites; note its production advice to keep prompts in code under version control · Phases 1–3, 5.
-- [Google — Gemini prompting strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) — free · beginner–intermediate · English · reference, dip in per technique · clear instruction/constraint/format patterns and few-shot guidance for Gemini, with media-specific prompting guides linked · Phases 1, 4.
-- [Mistral — Prompting guide](https://docs.mistral.ai/guides/prompting_capabilities/) — free · beginner–intermediate · English · ~45 minutes · compact, practical: system prompts, structure, formatting, few-shot, structured outputs, plus an honest "what to avoid" list (blurry words, contradictions, counting) · Phases 1–2.
+- [Google — Gemini prompting strategies](https://aistudio.google.com/docs/prompting-strategies) — free · beginner–intermediate · English · reference, dip in per technique · clear instruction/constraint/format patterns and few-shot guidance for Gemini, with media-specific prompting guides linked · Phases 1, 4.
+- [Mistral — Prompting guide](https://docs.mistral.ai/inference/prompting) — free · beginner–intermediate · English · ~45 minutes · compact, practical: system prompts, structure, formatting, few-shot, structured outputs, plus an honest "what to avoid" list (blurry words, contradictions, counting) · Phases 1–2.
 - [AWS — Amazon Bedrock prompt engineering concepts](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html) — free · beginner · English · ~1 hour · useful multi-provider orientation and template thinking, but **flagged dated**: examples use older models (Titan, Llama 2-era guides) — take the concepts, verify model specifics in current provider docs · Phase 1.
+- [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) — free · intermediate–advanced · English · an hour · context as a finite attention budget: curation, just-in-time retrieval, compaction and note-taking · Phases 4–5.
+- [OpenAI — Reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning-best-practices) — free · intermediate · English · an hour · prompting reasoning vs non-reasoning models: brief/direct prompts, no chain-of-thought prompting, zero-shot first · Phases 1–2, 5.
 
 ### Book & practitioner writing
 

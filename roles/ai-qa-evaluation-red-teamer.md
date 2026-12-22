@@ -67,6 +67,8 @@ Tries to break AI systems before users or attackers do: test sets, jailbreaks, b
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion (closest match, not exact):** [roadmap.sh — AI Red Teaming](https://roadmap.sh/ai-red-teaming) — an interactive topic map with progress tracking; it covers the red-teaming half of this role; the evaluation/QA half is only in our roadmap below. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume ~8–12 focused hours/week.
 
 ### Phase 1 — Failure taxonomy and manual testing (weeks 1–4)
@@ -104,6 +106,12 @@ Timings assume ~8–12 focused hours/week.
 - Polish reports/suites, publish methods (never unauthorised attack data), practise threat-modelling interviews.
 - ✅ Checkpoint: A reader can re-run your suites, see severity judgement, and trust your numbers' caveats.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Access-level matrix (black/grey/white box): state what claims each level can and cannot support.
+- Responsible-disclosure template: reproduction, impact, severity, mitigation, retest.
+- Successful attacks become a permanent regression corpus run continuously — not a one-off exercise.
 ## Three ways to learn this role
 
 - **Free-only path:** Open-source eval/red-team tools and benchmarks below + [source bank governance](../shared/source-bank.md#governance) and [research](../shared/source-bank.md#research), testing only your own systems.
@@ -120,7 +128,7 @@ Shared sources are curated once in the [source bank](../shared/source-bank.md) �
 - [OpenAI Evals (GitHub)](https://github.com/openai/evals) — free/open source (API use paid) · intermediate · English · an afternoon to run/write an eval · framework + registry pattern for model/system evals; note hosted eval products now exist, so treat repo specifics as evolving · Phase 2.
 - [Stanford HELM (GitHub)](https://github.com/stanford-crfm/helm) — free/open source · intermediate–advanced · English · read selectively over days · holistic multi-metric evaluation thinking (accuracy, calibration, robustness, fairness, toxicity, efficiency). Dated/maintenance caveat: project entered maintenance mode in 2026 per its README — learn the method, check status before building on it · Phase 4.
 - [MLCommons AILuminate](https://mlcommons.org/benchmarks/ailuminate/) — free to read, benchmark access varies · intermediate · English · 1–2 hours · consensus safety/jailbreak benchmark family across hazard categories; teaches taxonomy and grading-rubric design · Phases 4–5.
-- [DeepEval — Red teaming introduction (Confident AI docs)](https://docs.confident-ai.com/docs/red-teaming-introduction) — free docs/open-source core, paid platform · intermediate · English · 1–2 hours · practical bridge from unit-style LLM tests to red-team scans and metrics · Phases 2–3.
+- [DeepEval — Red teaming introduction (Confident AI docs)](https://deepeval.com/docs/red-teaming-introduction) — free docs/open-source core, paid platform · intermediate · English · 1–2 hours · practical bridge from unit-style LLM tests to red-team scans and metrics · Phases 2–3.
 
 ### Red-team tooling & attack benchmarks
 
@@ -133,7 +141,7 @@ Shared sources are curated once in the [source bank](../shared/source-bank.md) �
 - [MITRE ATLAS](https://atlas.mitre.org/) — free · intermediate · English · read selectively, revisit per threat model · ATT&CK-style tactics/techniques/case studies for AI systems; structure for threat modelling and finding classification. Living framework — check current release · Phases 1, 3, 5.
 - [Google — Secure AI Framework (SAIF)](https://www.saif.google/why-saif) — free · beginner–intermediate · English · 1 hour · risk/control framing for securing AI systems; useful for turning findings into proportionate controls. Introduced 2023 and evolving — check current guidance · Phases 1, 5.
 - [Meta Purple Llama (GitHub)](https://github.com/meta-llama/PurpleLlama) — free/open source evals; safeguard models under Llama licences · intermediate–advanced · English · a weekend selectively · Llama Guard/Prompt Guard safeguards plus CyberSecEval benchmarks in one umbrella; check each component's licence · Phases 3, 5.
-- [Guardrails AI documentation](https://www.guardrailsai.com/docs) — free/open source core, paid services · intermediate · English · an afternoon · input/output validators and on-fail actions; evaluate guardrails by false-positive/latency cost as well as catch rate · Phase 5.
+- [Guardrails AI (official repo)](https://github.com/guardrails-ai/guardrails) — free/open source · intermediate · English · an afternoon · input/output validators and on-fail actions; the hosted docs were retired, so the repo README is now the getting-started reference — evaluate guardrails by false-positive/latency cost as well as catch rate · Phase 5.
 - [NVIDIA NeMo Guardrails — Python APIs overview](https://docs.nvidia.com/nemo/guardrails/run-guardrailed-inference/using-python-apis/overview) — free/open source library, paid hosted options · intermediate–advanced · English · an afternoon · programmable rails (content safety, jailbreak, topic, PII) and their integration points; APIs evolve — match docs to installed version · Phase 5.
 
 Start with a golden set and a failure taxonomy. Attack tooling without measurement produces anecdotes, not assurance.

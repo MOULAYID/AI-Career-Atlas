@@ -75,6 +75,8 @@ Typical collaborators: founders/product, designers and [content creators](ai-con
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet, and no close match we can honestly recommend (see the [source bank](../shared/source-bank.md#roadmaps)). The phases and checkpoints below are the primary path.
+
 Timings assume ~8–12 focused hours/week. Compress Phase 1 if you already market professionally.
 
 ### Phase 1 — Marketing fundamentals + AI fluency (weeks 1–4)
@@ -128,6 +130,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 
 - [Google Search Central — Using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) — free · all levels · English · 20 minutes · Google's own position: AI content is judged on quality/usefulness, not production method — and scaled low-value content is spam. Read before any content programme · Phase 2.
 - [Google Search Central — AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) — free · intermediate · English · 30 minutes · official guidance on visibility in AI search features; the primary source behind most "GEO/AEO" advice · Phase 2.
+- [Google Ads Help — Multiply conversions with Performance Max](https://support.google.com/google-ads/answer/11189316) — free · intermediate · English · an afternoon · primary-source best practice for feeding automated campaigns (conversion values, bidding, assets, audience signals); vendor framing, verify claims · Phase 3.
 
 ### Books, research & practitioner writing
 
@@ -138,6 +141,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [MarketingProfs — Guides & Reports](http://www.marketingprofs.com/resources/type/20/guides/) — free/membership · intermediate · English · per guide · B2B marketing guides and trend reports, including marketing automation/AI coverage · Phase 4.
 
 Start with HubSpot, *Obviously Awesome* and Project 1. Measurement practice beats another tool course.
+- [How Brands Grow (Byron Sharp, Oxford UP)](https://www.oup.com.au/books/higher-education/business-marketing/9780195573565) — paid book · all levels–intermediate · English · weeks · Ehrenberg-Bass empirical laws (penetration, mental/physical availability) as evidence counterweight to positioning-only fundamentals (2010; laws durable, channel examples dated) · Phases 1, 4.
 
 ## Tools & stack
 

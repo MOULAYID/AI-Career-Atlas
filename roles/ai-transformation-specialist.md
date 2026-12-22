@@ -75,6 +75,8 @@ Typical collaborators: HR/learning & development, operations/process owners, IT/
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its Product Manager roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week. Compress Phase 1 if you already train or lead change; never skip the measurement phases.
 
 ### Phase 1 — AI fluency for work (weeks 1–4)
@@ -135,6 +137,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [Gallup — How AI Is Changing the Way Employees Spend Time at Work](https://www.gallup.com/workplace/716585/changing-employees-spend-time-work.aspx) — free · all levels · English · 15 minutes · independent workforce-survey tracking of AI adoption and time use (2026 data); a useful counterweight to vendor surveys · Phase 4.
 - [Salesforce/Slack — Workforce Index: daily AI use](https://www.salesforce.com/news/stories/daily-ai-workforce-use-growth/) — free · all levels · English · 15 minutes · vendor-published workforce survey (2025 wave): adoption, trust and guidance effects. Flagged: vendor data — read methodology before citing · Phase 4.
 - [Atlassian — AI made your people faster; your office is slowing them down](https://www.atlassian.com/blog/ai-at-work/ai-made-your-people-faster-but-its-your-office-thats-slowing-them-down) — free · intermediate · English · 20 minutes · Teamwork Lab research on coordination as the bottleneck once individuals speed up; directly relevant to workflow-level adoption design · Phases 2, 4.
+- [World Economic Forum — Future of Jobs Report 2025](https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf) — free · intermediate · English · skim chapters · employer-survey evidence on skills instability, skill gaps as a transformation barrier, and reskilling strategy · Phases 2, 4.
 
 ### Practitioner guidance
 
@@ -143,6 +146,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [Microsoft Certified: AI Transformation Leader (AB-731) study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-731) — free guide, paid exam · beginner, business decision-makers · English · study over weeks · a current, no-code credential syllabus covering AI strategy, adoption and governance on the Microsoft stack; useful as a checklist even if you skip the exam. Flagged: skills-measured update dated Jan 2027 in the guide — check the live version · Phases 4–6.
 
 Start with ADKAR, BCG and Project 1. Frameworks are cheap; measured adoption in a real team is the asset.
+- [Make It Stick (Brown, Roediger III & McDaniel, Harvard UP)](https://www.hup.harvard.edu/books/9780674729018) — paid book · all levels · English · weeks · retrieval practice, spacing and interleaving: design enablement that changes task performance, not satisfaction scores (2014, durable learning science) · Phase 3.
 
 ## Tools & stack
 

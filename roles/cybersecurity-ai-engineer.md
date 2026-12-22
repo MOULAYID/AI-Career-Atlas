@@ -71,6 +71,8 @@ Uses AI to detect threats and automates defence, and secures AI systems themselv
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion (closest match, not exact):** [roadmap.sh — Cyber Security](https://roadmap.sh/cyber-security) — an interactive topic map with progress tracking; it general security foundations; ML-specific attacks/defences are in our phases below. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume ~8–12 focused hours/week and prior engineering competence.
 
 ### Phase 1 — Security and telemetry foundations (months 1–3)
@@ -108,6 +110,12 @@ Timings assume ~8–12 focused hours/week and prior engineering competence.
 - Polish the three projects, publish detection/eval artefacts, practise threat-modelling and detection-design interviews.
 - ✅ Checkpoint: You should now be able to present a portfolio that a SOC lead and an ML hiring manager can both read and find their questions answered.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Prerequisite diagnostic (networking, OS, identity) with remediation paths — do not silently assume general-security foundations.
+- SIEM/SOAR/EDR-style lab: ingest, correlate, triage, and measure analyst time saved or wasted.
+- Forensics/incident-response tabletop for an AI compromise. Certifications are employer-signal options, not a collection to complete.
 ## Three ways to learn this role
 
 - **Free-only path:** [Source bank courses](../shared/source-bank.md#courses) + [governance](../shared/source-bank.md#governance) + the free official/tooling sources below, in your own lab. Cost: your time and modest compute.
@@ -127,15 +135,18 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 - [NIST AI 100-2e2025 — Adversarial Machine Learning taxonomy (PDF)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf) — free · intermediate–advanced · English · reference, read by section · shared vocabulary for evasion/poisoning/privacy/misuse attacks and mitigation limits (March 2025 edition); a taxonomy, not a control standard · Phase 4.
 - [MITRE ATT&CK — example technique page (T1003.001)](https://attack.mitre.org/techniques/T1003/001/) — free · intermediate · English · 30 min · one concrete technique page showing how ATT&CK documents procedure, detection and mitigation; learn the format, then map your detections to techniques · Phases 1–2.
 - [Cloud Security Alliance — Five Eyes agentic AI guidance analysis (PDF)](https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/05/CSA_whitepaper_five_eyes_agentic_AI_guidance_analysis_20260504_v2.pdf) — free · intermediate · English · 1–2 hours · analysis of joint-agency agentic-AI guidance (privilege, design, behavioural, structural, accountability risks). Caution: the document states it was AI-assisted and not through official CSA review — verify claims against the underlying agency guidance before relying on them · Phase 5.
+- [NSA/CISA/FBI — AI Data Security best practices (May 2025)](https://www.ic3.gov/CSA/2025/250522.pdf) — free · intermediate · English · an afternoon · joint-agency guidance on data supply chain, poisoning and drift across the AI lifecycle · Phases 4–5.
+- [NIST SP 800-218A — Secure software development practices for generative AI (SSDF profile)](https://www.nist.gov/publications/secure-software-development-practices-generative-ai-and-dual-use-foundation-models-ssdf) — free · intermediate–advanced · English · reference · auditable SSDF practices/tasks for model producers and acquirers · Phase 5.
 
 ### Adversarial testing tooling
 
 - [PyRIT — Python Risk Identification Tool (GitHub)](https://github.com/Azure/PyRIT) — free/open source · intermediate–advanced · English · hours to explore · red-teaming automation framework for generative AI; note the project home has moved in the past — verify the current canonical repository before depending on it · Phase 4.
 - [Adversarial Robustness Toolbox (GitHub)](https://github.com/Trusted-AI/adversarial-robustness-toolbox) — free/open source · advanced · English · reference plus examples · evasion/poisoning/extraction attacks and defences for ML models; use to learn attack mechanics on your own models · Phase 4.
+- [DeepLearning.AI — Red Teaming LLM Applications](https://www.deeplearning.ai/courses/red-teaming-llm-applications) — free for a limited time · beginner · English · ~1.5 hours · manual + automated LLM red-teaming with a full assessment walkthrough, bridging guidance to tooling · Phases 3–4.
 
 ### Detection engineering
 
-- [Sigma rules repository (GitHub)](https://github.com/SigmaHQ/sigma.git) — free/open source · intermediate · English · browse per rule · community portable detection rules in Sigma format; study rule structure, ATT&CK tagging and false-positive notes · Phases 1–2.
+- [Sigma rules repository (GitHub)](https://github.com/SigmaHQ/sigma) — free/open source · intermediate · English · browse per rule · community portable detection rules in Sigma format; study rule structure, ATT&CK tagging and false-positive notes · Phases 1–2.
 - [Wazuh — Sigma rules documentation](https://documentation.wazuh.com/5.0/user-manual/wazuh-indexer/wazuh-sigma-rules.html) — free · intermediate · English · 1–2 hours · how Sigma rules are used in an open SIEM/XDR stack; versioned docs — check they match your Wazuh version · Phase 2.
 - [Wazuh — Rules documentation](https://documentation.wazuh.com/5.0/user-manual/data-analysis/rules.html) — free · intermediate · English · 1–2 hours · native detection-rule structure and tuning in the same stack; pair with the Sigma material above · Phase 2.
 

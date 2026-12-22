@@ -75,6 +75,8 @@ Typical collaborators: client sponsor and process owners, frontline users, data/
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its Product Manager roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week. Compress Phase 1 if you already use AI tools professionally; never compress the measurement phases.
 
 ### Phase 1 — AI capability literacy (weeks 1–4)
@@ -131,14 +133,16 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 
 - [*Co-Intelligence* — Ethan Mollick (Portfolio, 2024)](https://www.penguinrandomhouse.com/books/741805/co-intelligence-by-ethan-mollick/) — paid book · all levels · English · 256 pages · the clearest practitioner account of working *with* AI (centaur/cyborg patterns, jagged frontier); directly reusable in workshops · Phases 1–2.
 - [*Prediction Machines*, updated & expanded edition — Agrawal, Gans & Goldfarb (2022)](https://blackwells.co.uk/bookshop/product/Prediction-Machines-by-Ajay-Agrawal-Joshua-Gans-Avi-Goldfarb/9781647824679) — paid book · intermediate · English · ~280 pages · AI as cheap prediction: where value moves, what complements matter, why workflows — not models — decide ROI. Flagged: 2022 edition, pre-dates the current agent wave; the economics still hold · Phases 2, 4.
+- [The Mom Test (Rob Fitzpatrick)](https://www.momtestbook.com/) — paid book · all levels · English · a weekend · discovery-interview craft: ask about specific past behaviour instead of collecting polite opinions about your idea · Phases 2, 6.
 
 ### Reports & official guidance
 
-- [Stanford HAI — The 2025 AI Index Report](https://hai.stanford.edu/ai-index/2025-ai-index-report) — free · intermediate · English · skim the takeaways, dip into chapters · data-driven view of technical progress, investment, adoption and policy; your antidote to vendor statistics. Flagged: 2025 edition — check for a newer one before quoting figures · Phases 1, 4.
+- [Stanford HAI — The 2026 AI Index Report](https://hai.stanford.edu/ai-index/2026-ai-index-report) — free · intermediate · English · skim the takeaways, dip into chapters · data-driven view of technical progress, investment, adoption and policy; your antidote to vendor statistics. Annual report — always quote the latest edition, not last year's figures · Phases 1, 4.
 - [Anthropic Economic Index report: Undercurrents (Dec 2026)](https://www.anthropic.com/document/economic-index-december-2026-report) — free · intermediate · English · ~1 hour skim · evidence on how AI is actually used in work, from a model provider; read as primary data with an obvious interest, and compare against independent sources · Phase 4.
 - [McKinsey — Agentic AI advances (chart, Jan 2026)](https://www.mckinsey.com/featured-insights/charts/agentic-ai-advances) — free · all levels · English · 15 minutes · a small, citable window into enterprise survey findings on agentic AI; useful for calibrating client expectations, not as proof of ROI · Phase 4.
 - [Deloitte — State of Generative AI in the Enterprise](https://www.deloitte.com/uk/en/issues/generative-ai/state-of-generative-ai-in-enterprise.html) — free · all levels · English · 30–60 minutes · enterprise adoption survey series. Flagged as dated (2024 series): use for the shape of adoption barriers, not current numbers · Phase 4.
 - [OECD AI Principles](https://www.oecd.org/en/topics/ai-principles.html) — free · all levels · English (multilingual site) · 30 minutes · the widely referenced principles (adopted 2019, updated 2024) behind many corporate responsible-AI policies; pair with the EU AI Act / NIST AI RMF in the [source bank](../shared/source-bank.md#governance) · Phase 4.
+- [McKinsey — The state of AI in 2026: On the road to ROI](https://www.mckinsey.com/~/media/mckinsey/business%20functions/quantumblack/our%20insights/the%20state%20of%20ai/the-state-of-ai-in-2026-on-the-road-to-roi.pdf) — free · intermediate · English · skim · current enterprise scaling/returns survey evidence for calibrating ROI claims; self-reported survey, read as such · Phase 4.
 
 ### Practitioner writing & research hubs
 

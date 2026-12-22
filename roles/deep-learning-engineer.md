@@ -75,6 +75,8 @@ Typical collaborators: ML/MLOps engineers (serving, pipelines), data engineers/a
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its Machine Learning roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week and prior Python. Compress Phase 1 if your maths is fresh; do not skip its checkpoints.
 
 ### Phase 1 — Maths and neural nets from scratch (weeks 1–6)
@@ -137,7 +139,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 ### Official docs, training craft & tooling
 
 - [The Annotated Transformer (Harvard NLP, updated 2022)](https://nlp.seas.harvard.edu/annotated-transformer/) — free · intermediate–advanced · English · a weekend to work through · the original transformer paper as a line-by-line working PyTorch notebook; the bridge between reading attention maths and implementing it · Phase 3.
-- [PyTorch Tutorials](https://pytorch.org/tutorials/) — free · beginner–advanced · English · per-tutorial, 30 min–a few hours · official, maintained recipes for data loading, transfer learning, distributed training, quantisation and deployment; start with the 60-minute blitz, then follow your specialism · Phases 2–5.
+- [PyTorch Tutorials](https://docs.pytorch.org/tutorials/) — free · beginner–advanced · English · per-tutorial, 30 min–a few hours · official, maintained recipes for data loading, transfer learning, distributed training, quantisation and deployment; start with the 60-minute blitz, then follow your specialism · Phases 2–5.
 - [A Recipe for Training Neural Networks (Andrej Karpathy, 2019)](http://karpathy.github.io/2019/04/25/recipe/) — free · intermediate · English · ~30 min, re-read per project · dated 2019 and still the sharpest checklist for silent training failures: become one with the data, dumb baselines, overfit, regularise, tune, squeeze · Phases 2, 4.
 - [Deep Learning Tuning Playbook (Google Research, GitHub)](https://github.com/google-research/tuning_playbook) — free · intermediate–advanced · English · a long document, read in sections over weeks · systematic hyperparameter tuning as science: what to tune, in what order, and how not to fool yourself; version 1.0 from 2023, concepts durable · Phase 4.
 - [PyTorch Lightning documentation](https://lightning.ai/docs/platform/train/pretrain-models/pytorch-lightning) — free/open source · intermediate · English · an afternoon to structure a project · removes training-loop boilerplate and scales to multi-GPU without hiding PyTorch; learn raw PyTorch first so the abstraction stays transparent · Phases 2, 4.

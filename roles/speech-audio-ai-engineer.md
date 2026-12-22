@@ -67,6 +67,8 @@ Typical collaborators: product/contact-centre owners, linguists and annotators, 
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its Machine Learning roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 ### Phase 1 — Audio and DSP basics (weeks 1–4)
 
 Learn: sampling, spectrograms/mel features, codecs, loudness, augmentation (noise, reverb, speed); librosa/torchaudio tooling below.
@@ -119,10 +121,12 @@ Learn: monitoring WER drift, accent/noise robustness programmes, privacy/redacti
 - [torchaudio documentation](https://docs.pytorch.org/audio/stable/index.html) — free/open source · intermediate · English · reference · PyTorch audio processing/models; note the docs state a maintenance phase from v2.8 with decoding consolidated into TorchCodec — check API status before building on it · Phases 1–3.
 - [Deepgram developer docs](https://developers.deepgram.com/docs) — free docs, paid API · beginner–intermediate · English · reference + guides · representative hosted streaming STT/TTS and voice-agent APIs; use to learn the hosted-API shape and latency trade-offs, compare providers before committing · Phases 2, 5.
 - [Montreal Forced Aligner documentation](https://montreal-forced-aligner.readthedocs.io/en/latest/) — free/open source · intermediate–advanced · English · reference · word/phone alignment for TTS training data, pronunciation work and timestamp correction · Phases 3–4.
+- [Stanford CS224S — Spoken Language Processing](https://web.stanford.edu/class/cs224s/) — free public materials · intermediate–advanced · English · a term of syllabus · course structure sequencing audio analysis, TTS, neural ASR and fine-tuning; lecture videos are restricted, public value is syllabus/slides/homework design · Phases 1–4.
 
 ### Data
 
 - [Mozilla Common Voice](https://commonvoice.mozilla.org/) — free/open datasets (check per-dataset licences) · beginner–intermediate · 330+ languages claimed on site · reference · community speech datasets for ASR evaluation and low-resource adaptation; quality varies by language — measure before trusting · Phases 2–3.
+- [LibriSpeech ASR corpus (OpenSLR SLR12)](https://www.openslr.org/12) — free, CC BY 4.0 · intermediate · English · project-scale · ~1,000h read-English with clean/other splits, the standard comparable WER benchmark; read speech, not conversational/telephony · Phases 2–3.
 
 ### GitHub repos to study
 

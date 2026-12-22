@@ -67,6 +67,8 @@ Builds complete AI products: frontend, backend, database, auth, payments and the
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion (closest match, not exact):** [roadmap.sh — Full Stack Developer](https://roadmap.sh/full-stack) — an interactive topic map with progress tracking; it the web-stack core; the AI features layer is in our phases below. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 Timings assume ~8–12 focused hours/week. If you already ship web apps, compress Phases 1–2.
 
 ### Phase 1 — Web foundations (weeks 1–5)
@@ -104,6 +106,12 @@ Timings assume ~8–12 focused hours/week. If you already ship web apps, compres
 - Polish three projects with live demos, write build logs, practise product/system-design interviews.
 - ✅ Checkpoint: A stranger can sign up, pay (test mode), succeed at the core task, and see your metrics and trade-offs in 10 minutes.
 
+
+### Detail check (added after comparing with the roadmap.sh topic map)
+
+- Redis-backed caching/queue for slow AI jobs, with idempotency and retry behaviour proven.
+- DNS/TLS, transactional-email deliverability, and a backup/restore you have actually tested.
+- Optional checkpoint mirroring project-based roadmaps: a CLI companion or a realtime/collaborative feature.
 ## Three ways to learn this role
 
 - **Free-only path:** Full Stack Open + MDN + official framework docs below + [source bank courses](../shared/source-bank.md#courses), free tiers with hard spending limits, building all three projects.

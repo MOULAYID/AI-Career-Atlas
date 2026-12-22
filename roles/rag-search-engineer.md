@@ -68,6 +68,8 @@ Makes AI answer from trusted documents: chunking, embeddings, retrieval, ranking
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its AI Engineer roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week and prior coding ability.
 
 ### Phase 1 — Search fundamentals before vectors (weeks 1–4)
@@ -118,13 +120,13 @@ Shared sources are curated once in the [source bank](../shared/source-bank.md) �
 ### Foundations & practitioner writing
 
 - [Introduction to Information Retrieval (Manning, Raghavan & Schütze, Stanford)](https://nlp.stanford.edu/IR-book/) — free online · intermediate · English · read selectively over weeks · the durable textbook for indexing, BM25, evaluation and relevance. Dated: book from 2008, so pre-dates embeddings/LLMs — use for fundamentals, not current tooling · Phases 1, 4.
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) — free · intermediate · English · ~30 min · practitioner technique: prepend chunk context before embedding/BM25 indexing, with measured failure-rate reductions. Dated September 2024; model/pricing specifics will have moved, the method endures · Phase 3.
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — free · intermediate · English · ~30 min · practitioner technique: prepend chunk context before embedding/BM25 indexing, with measured failure-rate reductions. Dated September 2024; model/pricing specifics will have moved, the method endures · Phase 3.
 
 ### Search engines & hybrid retrieval
 
 - [Elastic — Hybrid search documentation](https://www.elastic.co/docs/solutions/search/hybrid-search) — free docs, paid cloud/self-managed options · intermediate · English · an afternoon · production hybrid search (BM25 + vectors, fusion, reranking) in the most common enterprise search stack · Phases 1, 3, 5.
 - [OpenSearch — Hybrid search documentation](https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/index/) — free/open source docs · intermediate · English · an afternoon · the open-source counterpart: score normalisation and fusion techniques explained concretely · Phases 1, 3.
-- [Weaviate — Hybrid search documentation](https://weaviate.io/developers/weaviate/search/hybrid) — free/open source, paid cloud · intermediate · English · 1–2 hours · vector-native database with keyword+vector hybrid and fusion controls; good contrast with Elastic/OpenSearch · Phases 2–3.
+- [Weaviate — Hybrid search documentation](https://docs.weaviate.io/weaviate/search/hybrid) — free/open source, paid cloud · intermediate · English · 1–2 hours · vector-native database with keyword+vector hybrid and fusion controls; good contrast with Elastic/OpenSearch · Phases 2–3.
 - [Vespa — Hybrid search tutorial](https://docs.vespa.ai/en/learn/tutorials/hybrid-search.html) — free/open source docs · intermediate–advanced · English · a few hours · ranking-phase thinking from a serious search/serving engine; teaches retrieval vs ranking separation · Phases 3–5.
 
 ### Vector stores, embeddings & ingestion

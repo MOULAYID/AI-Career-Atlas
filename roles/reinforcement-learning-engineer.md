@@ -73,6 +73,8 @@ Typical collaborators: simulation/robotics engineers, ML platform engineers (tra
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion:** roadmap.sh has no dedicated map for this role yet; the closest is its Machine Learning roadmap (see the [source bank](../shared/source-bank.md#roadmaps) for how we link roadmaps). The phases and checkpoints below are the primary path — a topic map cannot sequence builds or prove readiness.
+
 Timings assume ~8–12 focused hours/week and prior deep-learning ability. Extend Phase 1 if probability is new.
 
 ### Phase 1 — MDPs and tabular RL (weeks 1–6)
@@ -123,7 +125,7 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 ### Courses & structured learning
 
 - [Hugging Face Deep Reinforcement Learning Course](https://huggingface.co/learn/deep-rl-course/unit0/introduction.md) — free · beginner–intermediate · English · ~8 units, 3–4 hours/week each · theory plus hands-ons with Stable Baselines3, CleanRL and Sample Factory; the friendliest structured on-ramp. Note: the course page states it is in low-maintenance mode, so expect some dated details · Phases 1–3.
-- [David Silver — UCL Reinforcement Learning course](https://www.davidsilver.uk/teaching/) — free · intermediate · English · 10 lectures · classic tabular-to-function-approximation series tracking Sutton & Barto. Dated (2015, stops around DQN) — use for foundations, not state of the art · Phase 1.
+- [David Silver — UCL Reinforcement Learning course](https://davidstarsilver.wordpress.com/teaching/) — free · intermediate · English · 10 lectures · classic tabular-to-function-approximation series tracking Sutton & Barto. Dated (2015, stops around DQN) — use for foundations, not state of the art · Phase 1.
 - [Stanford CS234 — Reinforcement Learning](https://web.stanford.edu/class/cs234/index.html) — free materials (paid Stanford Online version exists) · advanced · English · one term · rigorous path from MDPs through policy search, offline RL, exploration and RLHF; check the site for the current offering's public materials · Phases 1, 4–5.
 - [UC Berkeley CS285 — Deep Reinforcement Learning](https://rail.eecs.berkeley.edu/deeprlcourse/) — free materials · advanced · English · one term · Sergey Levine's deep RL course: imitation, policy gradients, actor-critic, model-based and offline RL, exploration; the deep-track backbone · Phases 3–5.
 
@@ -136,10 +138,10 @@ Shared foundations are curated once in the [source bank](../shared/source-bank.m
 ### Official docs, libraries & environments
 
 - [Gymnasium documentation](https://gymnasium.farama.org/) — free/open source · beginner–advanced · English · reference + tutorials · the standard environment API (`reset`/`step`, spaces, wrappers) every RL library speaks; learn it before any algorithm library · Phases 1–3.
-- [Stable Baselines3 documentation](https://stable-baselines3.readthedocs.io/en/v2.7.0/index.html) — free/open source · intermediate · English · reference · reliable PyTorch implementations of PPO, SAC, DQN and friends; the pragmatic first library for projects (versioned link found at review time; check for newer) · Phases 2–3.
+- [Stable Baselines3 documentation](https://stable-baselines3.readthedocs.io/) — free/open source · intermediate · English · reference · reliable PyTorch implementations of PPO, SAC, DQN and friends; the pragmatic first library for projects (root URL serves current docs) · Phases 2–3.
 - [CleanRL (GitHub)](https://github.com/vwxyzjn/cleanrl) — free/open source · intermediate–advanced · English · per-file study · single-file, readable implementations built for learning and reproduction; read the PPO file after using SB3 so the algorithm stops being a black box · Phases 2–4.
 - [PettingZoo — RLlib tutorial](https://pettingzoo.farama.org/tutorials/rllib/holdem/) — free/open source · intermediate–advanced · English · an afternoon · entry point to the multi-agent environment API (the Gymnasium analogue for many agents) with a worked training example · Phase 5 (multi-agent track).
-- [Ray RLlib documentation](https://docs.ray.io/en/releases-2.40.0/rllib/index.html) — free/open source · advanced · English · reference · scalable/distributed RL (multi-agent, offline, external simulators) for when single-machine training is the bottleneck; versioned link, check for newer · Phase 5.
+- [Ray RLlib documentation](https://docs.ray.io/en/latest/rllib/) — free/open source · advanced · English · reference · scalable/distributed RL (multi-agent, offline, external simulators) for when single-machine training is the bottleneck · Phase 5.
 - [TorchRL (GitHub)](https://github.com/pytorch/rl) — free/open source · advanced · English · reference + tutorials · PyTorch-native, modular RL components and environment wrappers; study its design even if you ship with SB3 · Phases 3–5.
 - [Minari (GitHub)](https://github.com/Farama-Foundation/Minari) — free/open source · intermediate–advanced · English · days · standard format/hosting for offline RL datasets (including regenerated D4RL), so Phase 4 work uses maintained data instead of deprecated benchmarks · Phase 4.
 

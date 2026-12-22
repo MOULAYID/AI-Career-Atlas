@@ -2,6 +2,15 @@
 
 All notable changes to AI Career Atlas are recorded here.
 
+## Perfection audit 1 — 2026-12-22
+
+- Re-checked all 532 external URLs live: 482 returned HTTP 200; 25 bot-blocked (403/429), 8 timeouts and several apparent 404s were verified alive via official search/fetch evidence (FDA, NIST, FTC, Kaggle, Edutopia, McKinsey, UNESCO and others) and kept. Only 2 links were truly dead and were replaced with verified official equivalents: Guardrails AI docs → official GitHub repo; BDD100K download portal → official toolkit repo (portal retired, noted in-page). Papers With Code now redirects to Hugging Face Papers, so that entry was rewritten; Exponent → Aced rebrand updated.
+- Canonicalised 17 redirected URLs (OpenAI Cookbook, Dagster, DeepEval, Delta Lake, LangSmith, Mistral, OpenBB org rename, PyTorch tutorials, Weaviate, Anthropic research, CourtListener wiki, David Silver teaching, OHDSI, Gemini prompting docs, .git suffixes).
+- Versioned/awkward entry points updated to current canonical docs: LeRobot (with deprecation-banner warning), Stable Baselines3, Ray RLlib/Serve `latest`, Prometheus `latest`; Stanford AI Index 2025 → 2026 edition; UK Judiciary AI guidance April 2025 → October 2025 edition.
+- Added 26 verified sources to the thinnest/leanest roles (Finance +3 incl. CFPB/BIS primary sources, Cybersecurity +3, Robotics +3, Data Engineer +3, Consultant/Transformation/Marketing/Content/Speech/Computer Vision/Prompt Engineer +2 each); no padding, zero duplicates.
+- Roadmaps strengthened against roadmap.sh: source bank gained a Roadmaps section; 8 roles link their exact roadmap.sh map, 7 link a clearly labelled closest match, 23 state honestly that no dedicated map exists (naming the closest where one genuinely helps). 14 roadmaps gained a "Detail check" subsection with concrete additions from the topic-map comparison, in our own words. Our roadmaps deliberately keep timings, build tasks and measurable checkpoints that a topic map cannot provide.
+- Checks: 574 unique external URLs, 0 duplicates; 1,396 internal links, 0 errors; `data/roles.json` parses, 38 entries matching 38 role files, all `v2-deepened`; no salary figures or affiliate links.
+
 ## Completion pass — 2026-12-22
 
 - Deepened the remaining 32 role guides to v2, completing the deepening programme: **all 38 roles** now carry role-specific day-to-day work, proficiency-barred skills maps, checkpoint roadmaps, projects with acceptance criteria and employer signal, interview question types, productised freelance offers, and roughly 12–14 verified role-specific sources each (422 new verified sources in this pass; 532 unique external URLs repo-wide, zero duplicate listings).

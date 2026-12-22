@@ -75,6 +75,8 @@ Python, Git, basic statistics and linear algebra — see [Foundations](../shared
 
 ## Roadmap with checkpoints
 
+> 🗺️ **Visual companion (closest match, not exact):** [roadmap.sh — AI Product Builder](https://roadmap.sh/ai-product-builder) — an interactive topic map with progress tracking; it building products on AI APIs; depth on models, evals and media pipelines is in our phases below. (Why both: see the [source bank](../shared/source-bank.md#roadmaps).)
+
 ### Phase 1 — Foundations: generate, then measure (weeks 1–6)
 
 - Learn: how tokenisation, context windows, temperature/sampling and structured outputs behave; calling text and image model APIs; storing prompts and outputs; building your first eval set and rubric.
