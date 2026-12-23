@@ -1,6 +1,6 @@
 # LLM Engineer
 
-> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
+> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-23
 > [Atlas index](../../README.md) › [Building models](README.md) › **LLM Engineer** · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md) · [Contribute](../../CONTRIBUTING.md)
 
 ## Contents
@@ -159,7 +159,7 @@ Shared foundations are curated once in the [source bank](../../shared/source-ban
 - [Hugging Face PEFT — Quicktour](../../shared/sources/docs.md#official-docs) — free/open source · intermediate · English · 1–2 hours · LoRA and other parameter-efficient methods: config, trainable-parameter accounting, saving/loading adapters · Phase 4.
 - [Unsloth documentation](https://unsloth.ai/docs) — free/open source · beginner–intermediate · English · guided notebooks over days · memory-efficient fine-tuning (LoRA/QLoRA, RL) with beginner-friendly guides and export paths; good for learning on modest GPUs, then verify claims on your own evals · Phase 4.
 - [Axolotl documentation](https://docs.axolotl.ai/) — free/open source · intermediate–advanced · English · a weekend to first config-driven run · YAML-config-driven post-training (full, LoRA/QLoRA, preference tuning, multi-GPU); teaches reproducible training configs as an engineering artefact · Phases 4–5.
-- [torchtune documentation](https://pytorch.org/torchtune/main/index.html) — free/open source · intermediate–advanced · English · tutorials over days · PyTorch-native, hackable recipes for SFT/DPO/quantisation-aware training with readable model implementations; choose it when you want to see and modify the training code itself · Phases 4–5.
+- [torchtune documentation](https://meta-pytorch.org/torchtune/main/index.html) — free/open source · intermediate–advanced · English · tutorials over days · PyTorch-native, hackable recipes for SFT/DPO/quantisation-aware training with readable model implementations; choose it when you want to see and modify the training code itself · Phases 4–5.
 - [DSPy](../../shared/sources/docs.md#official-docs) — free/open source (model API use paid) · intermediate–advanced · English · a few hours to first optimised program · program, don't prompt: typed signatures, modules and optimisers that tune prompts (and can drive fine-tuning) against your metric; a different, measurable way to adapt models · Phases 3–5.
 
 ### Evaluation, inference & serving
@@ -280,5 +280,5 @@ Typical growth: LLM/ML engineer → senior LLM engineer (owns model strategy for
 ## Status & contributing
 
 - Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources live in the [shared source bank](../../shared/source-bank.md); role-specific sources above were checked on the date shown.
-- Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
+- Last reviewed: 2026-12-23. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
 - Improve this page: [Contributing](../../CONTRIBUTING.md) · [Suggest a resource](../../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../../.github/ISSUE_TEMPLATE/broken-link.md)

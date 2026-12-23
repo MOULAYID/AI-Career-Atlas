@@ -1,6 +1,6 @@
 # NLP Engineer
 
-> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
+> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-23
 > [Atlas index](../../README.md) › [Building models](README.md) › **NLP Engineer** · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md) · [Contribute](../../CONTRIBUTING.md)
 
 ## Contents
@@ -150,7 +150,7 @@ Shared foundations are curated once in the [source bank](../../shared/source-ban
 - [Stanford CS224N — Natural Language Processing with Deep Learning](https://web.stanford.edu/class/cs224n/) — free slides/assignments (public videos from the 2024 offering; current-term videos are enrolled-only) · intermediate–advanced · English · a university term, part-time over months · the reference course: word vectors, neural nets, attention/transformers, LLM evaluation, with assignments that force implementation · Phases 2–5.
 - [Speech and Language Processing (Jurafsky & Martin, 3rd ed. draft)](https://web.stanford.edu/~jurafsky/slp3/) — free online draft (2026 release checked) · intermediate–advanced · English · a textbook, read selectively · tokens, n-grams, classification, embeddings, transformers, IR/RAG, translation, sequence labelling and parsing in one evolving draft; chapters are dated releases, check the version · Phases 1–5, reference.
 - [NLP Course For You (Elena Voita)](https://lena-voita.github.io/nlp_course.html) — free · intermediate · English · lecture-blogs plus notebooks, weeks part-time · unusually clear visual lectures on embeddings, classification, language modelling, seq2seq/attention and transfer learning, with research-thinking prompts; material from 2020–2022, concepts durable, model names dated · Phases 1–3.
-- [Advanced NLP with spaCy (free course)](https://course.spacy.io/) — free · beginner–intermediate · English · 4 chapters, a few evenings · hands-on pipelines, rule+statistical extraction, custom components and training a model; the fastest route to production-shaped NLP code · Phases 1–3.
+- [Advanced NLP with spaCy (free course)](https://course.spacy.io/en/) — free · beginner–intermediate · English · 4 chapters, a few evenings · hands-on pipelines, rule+statistical extraction, custom components and training a model; the fastest route to production-shaped NLP code · Phases 1–3.
 
 ### Concepts & explainers
 
@@ -273,5 +273,5 @@ Typical growth: junior NLP/ML engineer → NLP engineer (owns language systems) 
 ## Status & contributing
 
 - Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources live in the [shared source bank](../../shared/source-bank.md); role-specific sources above were checked on the date shown.
-- Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
+- Last reviewed: 2026-12-23. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
 - Improve this page: [Contributing](../../CONTRIBUTING.md) · [Suggest a resource](../../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../../.github/ISSUE_TEMPLATE/broken-link.md)

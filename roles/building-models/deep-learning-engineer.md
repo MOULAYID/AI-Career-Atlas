@@ -1,6 +1,6 @@
 # Deep Learning Engineer
 
-> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
+> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-23
 > [Atlas index](../../README.md) › [Building models](README.md) › **Deep Learning Engineer** · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md) · [Contribute](../../CONTRIBUTING.md)
 
 ## Contents
@@ -165,7 +165,7 @@ Shared foundations are curated once in the [source bank](../../shared/source-ban
 - [A Recipe for Training Neural Networks (Andrej Karpathy, 2019)](http://karpathy.github.io/2019/04/25/recipe/) — free · intermediate · English · ~30 min, re-read per project · dated 2019 and still the sharpest checklist for silent training failures: become one with the data, dumb baselines, overfit, regularise, tune, squeeze · Phases 2, 4.
 - [Deep Learning Tuning Playbook (Google Research, GitHub)](https://github.com/google-research/tuning_playbook) — free · intermediate–advanced · English · a long document, read in sections over weeks · systematic hyperparameter tuning as science: what to tune, in what order, and how not to fool yourself; version 1.0 from 2023, concepts durable · Phase 4.
 - [PyTorch Lightning documentation](https://lightning.ai/docs/platform/train/pretrain-models/pytorch-lightning) — free/open source · intermediate · English · an afternoon to structure a project · removes training-loop boilerplate and scales to multi-GPU without hiding PyTorch; learn raw PyTorch first so the abstraction stays transparent · Phases 2, 4.
-- [Weights & Biases documentation](https://docs.wandb.ai/) — free tier, paid plans · intermediate · English · an afternoon to instrument a project · experiment tracking, sweeps and model/dataset versioning; the habit that makes tuning claims checkable (MLflow alternative is in the [source bank](../../shared/sources/data.md#data)) · Phases 2–6.
+- [Weights & Biases documentation](https://docs.coreweave.com/products/wandb) — free tier, paid plans · intermediate · English · an afternoon to instrument a project · experiment tracking, sweeps and model/dataset versioning (docs now live under CoreWeave Forge; old docs.wandb.ai redirects there); the habit that makes tuning claims checkable (MLflow alternative is in the [source bank](../../shared/sources/data.md#data)) · Phases 2–6.
 - [ONNX Runtime — Install & execution providers](https://onnxruntime.ai/docs/install/) — free/open source · intermediate–advanced · English · quickstart in an hour, reference after · export once, run on CPU/GPU/edge providers including TensorRT; learn to measure the exported model, not assume it matches · Phase 5.
 
 Start with one course, D2L or Prince, and Project 1. A second course is rarely the bottleneck; tracked, debugged training runs are.
@@ -277,5 +277,5 @@ Typical growth: junior DL/ML engineer → deep learning engineer (owns models en
 ## Status & contributing
 
 - Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources live in the [shared source bank](../../shared/source-bank.md); role-specific sources above were checked on the date shown.
-- Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
+- Last reviewed: 2026-12-23. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
 - Improve this page: [Contributing](../../CONTRIBUTING.md) · [Suggest a resource](../../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../../.github/ISSUE_TEMPLATE/broken-link.md)

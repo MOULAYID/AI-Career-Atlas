@@ -1,6 +1,6 @@
 # AI Engineer
 
-> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
+> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-23
 > [Atlas index](../../README.md) › [Building models](README.md) › **AI Engineer** · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md) · [Contribute](../../CONTRIBUTING.md)
 
 ## Contents
@@ -166,7 +166,7 @@ Shared foundations are curated once in the [source bank](../../shared/source-ban
 - [LlamaIndex — Question-Answering (RAG) docs](https://developers.llamaindex.ai/python/framework/use_cases/q_and_a/) — free/open source · intermediate · English · a few hours to work through · clear map of RAG over unstructured and structured data, indexing/retrieval/query-engine concepts; learn the concepts so you can also build without the framework · Phase 2.
 - [Qdrant documentation](https://qdrant.tech/documentation/) — free/open source, paid cloud · intermediate · English · quickstart in an hour, reference after · a concrete vector-search engine to learn collections, payloads, filtering, hybrid queries and indexing trade-offs on, instead of treating retrieval as magic · Phase 2.
 - [Pydantic AI docs (structured output example)](https://pydantic.dev/docs/validation/dev/examples/pydantic_ai/) — free/open source · intermediate · English · 1–2 hours · typed agents/outputs with validation errors fed back to the model for retry — the pattern behind reliable extraction and tool arguments in Python · Phases 1, 4.
-- [Vercel AI SDK docs](https://ai-sdk.dev/docs) — free/open source · intermediate · English · a few hours · the TypeScript route: unified provider API, streaming, structured objects, tool calling and chat UI hooks for React/Next.js/Vue/Svelte · Phases 1, 4–5 (TypeScript track).
+- [Vercel AI SDK docs](https://ai-sdk.dev/docs/introduction) — free/open source · intermediate · English · a few hours · the TypeScript route: unified provider API, streaming, structured objects, tool calling and chat UI hooks for React/Next.js/Vue/Svelte · Phases 1, 4–5 (TypeScript track).
 
 ### Evaluation & observability
 
@@ -289,5 +289,5 @@ Typical growth: junior/associate AI engineer → AI engineer (owns features end 
 ## Status & contributing
 
 - Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources live in the [shared source bank](../../shared/source-bank.md); role-specific sources above were checked on the date shown.
-- Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
+- Last reviewed: 2026-12-23. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
 - Improve this page: [Contributing](../../CONTRIBUTING.md) · [Suggest a resource](../../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../../.github/ISSUE_TEMPLATE/broken-link.md)

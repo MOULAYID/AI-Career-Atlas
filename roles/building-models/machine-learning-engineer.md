@@ -1,6 +1,6 @@
 # Machine Learning Engineer
 
-> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
+> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-23
 > [Atlas index](../../README.md) › [Building models](README.md) › **Machine Learning Engineer** · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md) · [Contribute](../../CONTRIBUTING.md)
 
 ## Contents
@@ -142,7 +142,7 @@ Shared foundations (DeepLearning.AI, fast.ai, Hugging Face Learn, Kaggle Learn, 
 
 ### Courses
 
-- **Made With ML**(https://madewithml.com/) — free lessons (paid live cohorts) · intermediate · English · self-paced, several weeks part-time · design → develop → deploy → iterate on a production ML application, with testing, tracking, serving and CI/CD; the closest free match to the actual MLE job. Roadmap phase 3–4.
+- [Made With ML](https://madewithml.com/) — free lessons (paid live cohorts) · intermediate · English · self-paced, several weeks part-time · design → develop → deploy → iterate on a production ML application, with testing, tracking, serving and CI/CD; the closest free match to the actual MLE job. Roadmap phase 3–4.
 - [Full Stack Deep Learning — 2022 course](https://fullstackdeeplearning.com/course/2022/) — free materials · intermediate–advanced · English · 10-week course materials · the full lifecycle of an ML product: problem selection, data, infrastructure, deployment, monitoring, teams. Tools named in 2022 recordings have moved on; the engineering judgement has not. Roadmap phase 3–4.
 - [Stanford CS329S: Machine Learning Systems Design (2021 materials)](https://stanford-cs329s.github.io/2021/) — free slides/notes · advanced · English · one university term · Chip Huyen's course behind *Designing Machine Learning Systems*: data engineering, deployment, monitoring, infrastructure, business integration. Roadmap phase 4.
 
@@ -161,8 +161,8 @@ Shared foundations (DeepLearning.AI, fast.ai, Hugging Face Learn, Kaggle Learn, 
 
 ### GitHub repos to study (also listed under that heading below)
 
-- **BentoML**(https://github.com/bentoml/BentoML) — free/open source · intermediate–advanced · English · days to first service · model serving framework: turn an inference script into a REST API, package code+model+dependencies, containerise, batch requests. Study how a serving framework is structured. Roadmap phase 4.
-- **Evidently**(https://github.com/evidentlyai/evidently) — free/open source (paid cloud) · intermediate · English · days to first report · evaluate, test and monitor ML systems: data drift, target drift, data quality and performance reports you can wire into CI or a monitoring job. Roadmap phase 4.
+- [BentoML](https://github.com/bentoml/BentoML) — free/open source · intermediate–advanced · English · days to first service · model serving framework: turn an inference script into a REST API, package code+model+dependencies, containerise, batch requests. Study how a serving framework is structured. Roadmap phase 4.
+- [Evidently](https://github.com/evidentlyai/evidently) — free/open source (paid cloud) · intermediate · English · days to first report · evaluate, test and monitor ML systems: data drift, target drift, data quality and performance reports you can wire into CI or a monitoring job. Roadmap phase 4.
 
 ### Blog / newsletter
 
@@ -277,5 +277,5 @@ Typical growth: junior/associate MLE → independent MLE owning a model or two e
 ## Status & contributing
 
 - Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources are curated in the [shared source bank](../../shared/source-bank.md); role-specific sources above were verified against their official pages on 2026-12-22.
-- Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
+- Last reviewed: 2026-12-23. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
 - Improve this page: [Contributing](../../CONTRIBUTING.md) · [Suggest a resource](../../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../../.github/ISSUE_TEMPLATE/broken-link.md)

@@ -1,5 +1,8 @@
 # Speech & Audio AI Engineer
 
+> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-23
+> [Atlas index](../../README.md) › [Building models](README.md) › **Speech & Audio AI Engineer** · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md) · [Contribute](../../CONTRIBUTING.md)
+
 > **One-line summary:** Build systems that listen and speak — speech recognition, diarisation, text-to-speech and voice agents — that stay accurate across accents, noise and real-time latency budgets.
 
 ## Contents
@@ -140,7 +143,7 @@ Learn: monitoring WER drift, accent/noise robustness programmes, privacy/redacti
 - [ESPnet](https://espnet.github.io/espnet/) — free/open source · advanced · English · recipes over days · end-to-end speech processing toolkit (2018–) with ASR/TTS recipes; research-grade, check recipe maintenance · Phases 3–5.
 - [librosa documentation](https://librosa.org/doc/latest/index.html) — free/open source · beginner–intermediate · English · reference · audio/music signal processing: features, spectrograms, effects; the Phase 1 workhorse · Phase 1.
 - [torchaudio documentation](https://docs.pytorch.org/audio/stable/index.html) — free/open source · intermediate · English · reference · PyTorch audio processing/models; note the docs state a maintenance phase from v2.8 with decoding consolidated into TorchCodec — check API status before building on it · Phases 1–3.
-- [Deepgram developer docs](https://developers.deepgram.com/docs) — free docs, paid API · beginner–intermediate · English · reference + guides · representative hosted streaming STT/TTS and voice-agent APIs; use to learn the hosted-API shape and latency trade-offs, compare providers before committing · Phases 2, 5.
+- [Deepgram developer docs](https://developers.deepgram.com/home) — free docs, paid API · beginner–intermediate · English · reference + guides · representative hosted streaming STT/TTS and voice-agent APIs; use to learn the hosted-API shape and latency trade-offs, compare providers before committing · Phases 2, 5.
 - [Montreal Forced Aligner documentation](https://montreal-forced-aligner.readthedocs.io/en/latest/) — free/open source · intermediate–advanced · English · reference · word/phone alignment for TTS training data, pronunciation work and timestamp correction · Phases 3–4.
 - [Stanford CS224S — Spoken Language Processing](https://web.stanford.edu/class/cs224s/) — free public materials · intermediate–advanced · English · a term of syllabus · course structure sequencing audio analysis, TTS, neural ASR and fine-tuning; lecture videos are restricted, public value is syllabus/slides/homework design · Phases 1–4.
 
@@ -260,5 +263,5 @@ Speech/Audio Engineer → Senior (ASR, TTS or voice-agent specialism) → Staff/
 
 ## Status & contributing
 
-Status: v2 — deepened 2026-12-22, sources verified. Last reviewed: 2026-12-22.
+Status: v2 — deepened 2026-12-22, sources verified. Last reviewed: 2026-12-23.
 Corrections and better sources welcome via the repo's contribution process; please include evidence (official docs or measured results) rather than opinions.

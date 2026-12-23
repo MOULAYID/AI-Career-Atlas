@@ -2,6 +2,14 @@
 
 All notable changes to AI Career Atlas are recorded here.
 
+## Weekly perfection check 1 — 2026-12-23
+
+- Rotating external-link slice A (Building models, 11 guides): 142 unique external URLs checked live — 139 returned HTTP 200; 3 bot-blocked (403: LearnOpenCV, MIT Press Bookstore, ISO) verified alive on their official pages and kept. No dead links in the slice.
+- Canonicalised 7 moved/redirected URLs to their current official homes: Weights & Biases docs (now under CoreWeave Forge), torchtune (meta-pytorch.org), Vercel AI SDK, spaCy course, Foxglove, Kornia, Deepgram.
+- Fixed 3 source entries on the Machine Learning Engineer page that were formatted as bold text + bare URL instead of clickable links (Made With ML, BentoML, Evidently).
+- Computer Vision and Speech & Audio guides gained the standard category/status/breadcrumb header the other 36 guides already carry; all 11 Building models guides now show Last reviewed: 2026-12-23.
+- Checks: 574 unique external sources, 0 duplicates; internal links re-checked clean; `data/roles.json` parses, 38 entries matching 38 role files, all `v2-deepened`; no salary figures or affiliate links. Next slice: Data + Product & engineering.
+
 ## Website is now a full docs site — 2026-12-22
 
 - The website no longer sends readers to GitHub after the first page: `scripts/build-site.py` now also generates an HTML page for every content Markdown file — all 38 role guides, the 6 category landing pages, shared foundations, the source bank and its 10 sections, the comparison and curation pages, and Contributing (59 pages + the home page). Internal links are rewritten to the local pages with anchors preserved (GitHub-style heading ids); GitHub remains only as a secondary "edit / view source" link and for files with no page (templates, issue templates, licence).

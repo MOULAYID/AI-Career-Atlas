@@ -1,6 +1,6 @@
 # Robotics AI Engineer
 
-> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-22
+> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-23
 > [Atlas index](../../README.md) › [Building models](README.md) › **Robotics AI Engineer** · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md) · [Contribute](../../CONTRIBUTING.md)
 
 ## Contents
@@ -153,7 +153,7 @@ Shared foundations are curated once in the [source bank](../../shared/source-ban
 - [Gazebo — ROS installation docs](https://gazebosim.org/docs/harmonic/ros_installation/) — free/open source · intermediate · English · days to set up · physics simulation integrated with ROS 2 for scenario testing before hardware. Release-specific (Harmonic) — match versions across Gazebo/ROS, and note Gazebo Classic is a different, older line · Phases 2–5.
 - [MuJoCo Python documentation](https://mujoco.readthedocs.io/en/stable/python.html) — free/open source · intermediate–advanced · English · reference · fast, accurate physics for control/RL/manipulation research; the simulator behind much robot-learning work · Phases 2, 4.
 - [NVIDIA Isaac Sim — getting started](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/index.html) — free software (NVIDIA GPU required; check hardware requirements) · intermediate–advanced · English · days · photorealistic simulation, synthetic data and digital twins; powerful but hardware-hungry — Gazebo/MuJoCo first if your machine is modest · Phases 4–5.
-- [Foxglove documentation](https://docs.foxglove.dev/) — free tier/open-source components (paid cloud plans exist) · intermediate · English · reference · log visualisation and playback for ROS data; the tool that makes field-failure debugging bearable · Phases 2–6.
+- [Foxglove documentation](https://docs.foxglove.dev/docs) — free tier/open-source components (paid cloud plans exist) · intermediate · English · reference · log visualisation and playback for ROS data; the tool that makes field-failure debugging bearable · Phases 2–6.
 - [ISO 10218-1/-2:2025 — Industrial robot safety bundle](https://www.iso.org/publication/PUB200102.html) — paid standard · intermediate–advanced · English · reference · current robot-safety standards (design + integration/cells, incl. collaborative applications); scope excludes service/consumer/medical robots · Phase 5.
 
 ### Books, courses & video
@@ -276,5 +276,5 @@ Typical growth: junior robotics/controls engineer → robotics AI engineer ownin
 ## Status & contributing
 
 - Status: **v2 — deepened 2026-12-22, sources verified.** Shared sources live in the [shared source bank](../../shared/source-bank.md); role-specific sources above were checked on the date shown, with dated material flagged in place.
-- Last reviewed: 2026-12-22. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
+- Last reviewed: 2026-12-23. Salary/demand labels are broad and dated — see [How we curate](../../docs/how-we-curate.md).
 - Improve this page: [Contributing](../../CONTRIBUTING.md) · [Suggest a resource](../../.github/ISSUE_TEMPLATE/suggest-resource.md) · [Report a broken link](../../.github/ISSUE_TEMPLATE/broken-link.md)

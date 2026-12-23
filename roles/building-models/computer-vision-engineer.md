@@ -1,5 +1,8 @@
 # Computer Vision Engineer
 
+> Category: **Building models** · Status: **v2 — deepened 2026-12-22, sources verified** · Last reviewed: 2026-12-23
+> [Atlas index](../../README.md) › [Building models](README.md) › **Computer Vision Engineer** · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md) · [Contribute](../../CONTRIBUTING.md)
+
 > **One-line summary:** Build systems that see — detection, segmentation, tracking, OCR, visual inspection and search — that survive real cameras, real lighting and real latency budgets.
 
 ## Contents
@@ -148,7 +151,7 @@ Learn: export, quantisation, tracking, drift monitoring, privacy review for film
 - [Ultralytics documentation](https://docs.ultralytics.com/) — free docs; check model licence terms before commercial use · beginner–intermediate · English · reference + guides · the fastest route to a working YOLO-family detector/segmenter/tracker; know its limits before relying on it in production · Phase 3.
 - [Albumentations documentation](https://albumentations.ai/docs/) — free/open source (check current licence options on the site) · intermediate · English · reference · target-aware augmentation for classification, detection, segmentation, keypoints and OCR, with guidance on choosing policies · Phases 2–4.
 - [FiftyOne documentation](https://docs.voxel51.com/) — free/open source core · intermediate · English · reference + guides · visualise datasets, mine hard samples, find label mistakes, evaluate by slice — the error-analysis habit that separates engineers from notebook demos · Phase 4.
-- [Kornia](https://kornia.org/) — free/open source · advanced · English · reference · differentiable geometry, camera models, homographies and feature matching in PyTorch; for calibration/3D-leaning work · Phases 5–6.
+- [Kornia](https://www.kornia.org/) — free/open source · advanced · English · reference · differentiable geometry, camera models, homographies and feature matching in PyTorch; for calibration/3D-leaning work · Phases 5–6.
 - [NVIDIA TensorRT documentation](https://docs.nvidia.com/deeplearning/tensorrt/latest/index.html) — free docs · advanced · English · reference · engine building and quantisation (FP16/INT8) for edge deployment and latency budgets · Phase 6.
 
 ### Data
@@ -267,5 +270,5 @@ Junior CV Engineer → CV Engineer → Senior/Perception Lead → Staff (platfor
 
 ## Status & contributing
 
-Status: v2 — deepened 2026-12-22, sources verified. Last reviewed: 2026-12-22.
+Status: v2 — deepened 2026-12-22, sources verified. Last reviewed: 2026-12-23.
 Corrections and better sources welcome via the repo's contribution process; please include evidence (official docs or measured results) rather than opinions.
