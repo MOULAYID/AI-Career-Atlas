@@ -2,6 +2,13 @@
 
 All notable changes to AI Career Atlas are recorded here.
 
+## Role 39: Forward Deployed Engineer — 2026-12-23
+
+- Added [Forward Deployed Engineer](roles/product-engineering/forward-deployed-engineer.md) under Product & engineering (now 10 roles there, 39 total), closing a reader-identified gap: the Palantir-origin, customer-embedded engineering role now hired by AI labs, cloud and platform companies. Full v2 guide at the same standard as the other 38: decision card, day-to-day, proficiency-barred skills map, checkpoint roadmap, projects with acceptance criteria, interview question types, freelance offers, and explicit differentiation from AI Solutions Architect, AI Consultant, AI Sales Engineer and AI Engineer.
+- 13 new verified sources (Palantir careers/docs, a16z services-led-growth essay, FDE Council comparison, dated employer postings from OpenAI, Anthropic, Google Cloud, Databricks and Microsoft, one course, one book, and its exact roadmap.sh map, verified live with matching title): 587 unique external sources, 0 duplicates. Employer postings are flagged in-page as rotating evidence.
+- Counts updated everywhere they mean the current total: README (39 roles, Product & engineering 10, 587 sources), category landing pages, comparison tables (new row), `data/roles.json` (39 entries), `docs/repo-settings.md`, and the website regenerated via `scripts/build-site.py` (new guide page + index card). Historical dated entries keep their original counts.
+- GitHub About description still says 38 until a maintainer updates the repository metadata (see `docs/repo-settings.md` for the exact new text).
+
 ## Weekly perfection check 1 — 2026-12-23
 
 - Rotating external-link slice A (Building models, 11 guides): 142 unique external URLs checked live — 139 returned HTTP 200; 3 bot-blocked (403: LearnOpenCV, MIT Press Bookstore, ISO) verified alive on their official pages and kept. No dead links in the slice.

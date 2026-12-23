@@ -1,6 +1,6 @@
 # Safety & governance
 
-[Atlas index](../../README.md) › **Safety & governance** · [Compare all 38 roles](../../docs/compare-all-roles.md) · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md)
+[Atlas index](../../README.md) › **Safety & governance** · [Compare all 39 roles](../../docs/compare-all-roles.md) · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md)
 
 **3 roles.** People who keep AI systems safe, legal and trustworthy — evaluation, policy and alignment.
 

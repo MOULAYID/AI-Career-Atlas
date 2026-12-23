@@ -1,4 +1,4 @@
-# All 38 AI roles compared
+# All 39 AI roles compared
 
 [← Atlas index](../README.md)
 
@@ -42,6 +42,7 @@ Roles that turn models into reliable products and platforms.
 |---|---|---|---|---|---|---|---|
 | [AI Product Manager](../roles/product-engineering/ai-product-manager.md) | Low–Medium | Low | Medium–Hard | 6–12 months (faster with PM experience) | High | High | High |
 | [AI Solutions Architect](../roles/product-engineering/ai-solutions-architect.md) | Medium–High | Low–Medium | Hard | 9–18 months (faster with cloud experience) | High | High | Very high |
+| [Forward Deployed Engineer](../roles/product-engineering/forward-deployed-engineer.md) | High | Low–Medium | Hard | 9–18 months (faster with production + customer-facing experience) | Very high | Low–Medium | Very high |
 | [AI Automation Engineer](../roles/product-engineering/ai-automation-engineer.md) | Medium | Low | Medium | 3–6 months | Very high | Very high | Mid–High |
 | [Prompt Engineer](../roles/product-engineering/prompt-engineer.md) | Low–Medium | Low | Medium | 2–4 months | Medium–High | Very high | Mid |
 | [AI Agent Developer](../roles/product-engineering/ai-agent-developer.md) | High | Low–Medium | Hard | 6–12 months | Very high | High | High |

@@ -1,6 +1,6 @@
 # Building models
 
-[Atlas index](../../README.md) › **Building models** · [Compare all 38 roles](../../docs/compare-all-roles.md) · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md)
+[Atlas index](../../README.md) › **Building models** · [Compare all 39 roles](../../docs/compare-all-roles.md) · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md)
 
 **11 roles.** People who want to train, adapt or deeply specialise models themselves — the maths-heavy, research-adjacent end of AI.
 

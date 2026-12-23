@@ -464,7 +464,7 @@ def breadcrumb(source_rel, page_rel, title, roles_by_path):
 
 def build_pages(today):
     page_map = discover_pages()
-    assert len(page_map) == 59, len(page_map)
+    assert len(page_map) == 60, len(page_map)
     data = json.loads((ROOT / "data" / "roles.json").read_text(encoding="utf-8"))
     roles_by_path = {r["path"]: r for r in data["roles"]}
     written = []
@@ -487,7 +487,7 @@ def build_pages(today):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} — AI Career Atlas</title>
-<meta name="description" content="{esc(title)}: part of AI Career Atlas, a free open-source map of 38 AI careers.">
+<meta name="description" content="{esc(title)}: part of AI Career Atlas, a free open-source map of 39 AI careers.">
 <style>{DOC_CSS}</style>
 </head>
 <body>
@@ -522,8 +522,8 @@ def main():
     data = json.loads((ROOT / "data" / "roles.json").read_text(encoding="utf-8"))
     roles = data["roles"]
     counts = Counter(r["category"] for r in roles)
-    assert len(roles) == 38, len(roles)
-    assert [counts[c] for c in CATEGORY_ORDER] == [11, 4, 9, 5, 3, 6], counts
+    assert len(roles) == 39, len(roles)
+    assert [counts[c] for c in CATEGORY_ORDER] == [11, 4, 10, 5, 3, 6], counts
     for role in roles:
         assert (ROOT / role["path"]).is_file(), role["path"]
         assert (ROOT / category_path(role)).is_file(), category_path(role)
@@ -549,8 +549,8 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Career Atlas — 38 AI careers, mapped</title>
-<meta name="description" content="A free, open-source map of 38 AI careers: what each role does, what to learn, where to learn it, and how to prove you can do it.">
+<title>AI Career Atlas — 39 AI careers, mapped</title>
+<meta name="description" content="A free, open-source map of 39 AI careers: what each role does, what to learn, where to learn it, and how to prove you can do it.">
 <style>
 :root{{--bg:#f7f7f4;--surface:#fff;--text:#17201b;--muted:#5b6a61;--line:#d9ded8;
 --accent:#0b6e4f;--accent-soft:#e2f2ea;--focus:#b25f00;--shadow:0 10px 30px rgba(20,40,30,.08)}}
@@ -609,7 +609,7 @@ padding:28px 0 44px;color:var(--muted)}}
 <header class="wrap">
   <p class="kicker">Free · Open source · CC BY 4.0</p>
   <h1>AI Career Atlas</h1>
-  <p class="lede">A map of <strong>38 AI careers</strong>: what each role really does,
+  <p class="lede">A map of <strong>39 AI careers</strong>: what each role really does,
   what to learn, where to learn it, and how to prove you can do it — with a decision
   card, skills map, checkpoint roadmap, curated sources, projects and interview prep
   for every role.</p>
@@ -620,9 +620,9 @@ padding:28px 0 44px;color:var(--muted)}}
     <a href="CONTRIBUTING.html">Contribute</a>
     <a href="{REPO}">GitHub repo</a>
   </nav>
-  <p class="stats"><span><strong>38</strong> role guides</span>
+  <p class="stats"><span><strong>39</strong> role guides</span>
   <span><strong>6</strong> categories</span>
-  <span><strong>574</strong> verified sources, none listed twice</span></p>
+  <span><strong>587</strong> verified sources, none listed twice</span></p>
   <ul class="categories">{''.join(cat_cards)}</ul>
 </header>
 

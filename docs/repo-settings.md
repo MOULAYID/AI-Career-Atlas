@@ -6,7 +6,7 @@ Apply these exact values in the repository's **About** settings.
 ## Description (<=350 characters)
 
 ```text
-AI Career Atlas: a free, open-source guide to 38 AI careers — what each role does, skills, roadmaps, curated learning resources, projects and interview prep.
+AI Career Atlas: a free, open-source guide to 39 AI careers — what each role does, skills, roadmaps, curated learning resources, projects and interview prep.
 ```
 
 Character count: 157.
@@ -27,7 +27,7 @@ ai, artificial-intelligence, ai-careers, career-roadmap, machine-learning, data-
 - Size: 1280 x 640 px (GitHub social preview), PNG, under 1 MB.
 - Text, large and readable at thumbnail size:
   - Title: `AI Career Atlas`
-  - Subtitle: `38 AI roles · Roadmaps · Curated sources · Projects`
+  - Subtitle: `39 AI roles · Roadmaps · Curated sources · Projects`
   - Footer: `Free & open source (CC BY 4.0)`
 - Style: dark background, one accent colour, simple map/compass motif, no stock-photo faces, no tiny text.
 

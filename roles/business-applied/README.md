@@ -1,6 +1,6 @@
 # Business & applied
 
-[Atlas index](../../README.md) › **Business & applied** · [Compare all 38 roles](../../docs/compare-all-roles.md) · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md)
+[Atlas index](../../README.md) › **Business & applied** · [Compare all 39 roles](../../docs/compare-all-roles.md) · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md)
 
 **5 roles.** People who sell, lead and apply AI inside organisations — judgement, communication and domain knowledge over model internals.
 

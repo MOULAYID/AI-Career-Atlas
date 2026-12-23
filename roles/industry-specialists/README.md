@@ -1,6 +1,6 @@
 # Industry specialists
 
-[Atlas index](../../README.md) › **Industry specialists** · [Compare all 38 roles](../../docs/compare-all-roles.md) · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md)
+[Atlas index](../../README.md) › **Industry specialists** · [Compare all 39 roles](../../docs/compare-all-roles.md) · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md)
 
 **6 roles.** People who apply AI inside one regulated or technical industry, where domain knowledge is the moat.
 

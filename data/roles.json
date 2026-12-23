@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22",
-  "count": 38,
+  "generated": "2026-12-23",
+  "count": 39,
   "roles": [
     {
       "slug": "machine-learning-engineer",
@@ -325,6 +325,25 @@
         "enterprise"
       ],
       "path": "roles/product-engineering/ai-solutions-architect.md",
+      "status": "v2-deepened"
+    },
+    {
+      "slug": "forward-deployed-engineer",
+      "title": "Forward Deployed Engineer",
+      "category": "Product & engineering",
+      "coding": "High",
+      "maths": "Low–Medium",
+      "difficulty": "Hard",
+      "time": "9–18 months (faster with production + customer-facing experience)",
+      "demand": "Very high",
+      "remote": "Low–Medium",
+      "salary": "Very high",
+      "tags": [
+        "customer-embedded",
+        "deployment",
+        "enterprise"
+      ],
+      "path": "roles/product-engineering/forward-deployed-engineer.md",
       "status": "v2-deepened"
     },
     {

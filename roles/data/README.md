@@ -1,6 +1,6 @@
 # Data
 
-[Atlas index](../../README.md) › **Data** · [Compare all 38 roles](../../docs/compare-all-roles.md) · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md)
+[Atlas index](../../README.md) › **Data** · [Compare all 39 roles](../../docs/compare-all-roles.md) · [Foundations](../../shared/foundations.md) · [Source bank](../../shared/source-bank.md)
 
 **4 roles.** People who turn raw data into answers, pipelines and training signal — from no-code entry points to heavy engineering.
 
