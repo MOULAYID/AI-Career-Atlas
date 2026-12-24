@@ -5,9 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Platform Engineer — AI Career Atlas</title>
 <meta name="description" content="AI Platform Engineer: part of AI Career Atlas, a free open-source map of 39 AI careers.">
-<style>
+<script>
+(function(){try{var t=localStorage.getItem('atlas-theme');
+if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();
+function toggleTheme(){var d=document.documentElement;
+var next=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=next;
+try{localStorage.setItem('atlas-theme',next);}catch(e){}}
+</script><style>
 :root{--bg:#f7f7f4;--surface:#fff;--text:#17201b;--muted:#5b6a61;--line:#d9ded8;
 --accent:#0b6e4f;--accent-soft:#e2f2ea;--focus:#b25f00;--shadow:0 10px 30px rgba(20,40,30,.08)}
+:root[data-theme=dark]{--bg:#101613;--surface:#18201b;--text:#edf3ee;
+--muted:#a9b8ad;--line:#2c3830;--accent:#55c79a;--accent-soft:#17352a;--focus:#ffb454;
+--shadow:0 10px 30px rgba(0,0,0,.3)}
+.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;width:38px;height:38px;font-size:1.05rem;cursor:pointer;line-height:1}
+.theme-toggle .icon-sun{display:none}:root[data-theme=dark] .theme-toggle .icon-sun{display:inline}
+:root[data-theme=dark] .theme-toggle .icon-moon{display:none}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);
 font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--accent)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -48,6 +60,7 @@ footer.site{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut
 <header class="site"><div class="wrap">
 <a class="brand" href="../../index.html">AI Career Atlas</a>
 <nav class="site" aria-label="Site"><a href="../../index.html">All roles</a><a href="../../docs/compare-all-roles.html">Compare</a><a href="../../shared/foundations.html">Foundations</a><a href="../../shared/source-bank.html">Source bank</a><a href="../../CONTRIBUTING.html">Contribute</a><a href="https://github.com/MOULAYID/AI-Career-Atlas">GitHub repo</a></nav>
+<button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Switch between light and dark theme" title="Switch theme"><span class="icon-moon" aria-hidden="true">☾</span><span class="icon-sun" aria-hidden="true">☀</span></button>
 </div></header>
 <div class="wrap">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Atlas home</a> › <a href="index.html">Product &amp; engineering</a> › <span aria-current="page">AI Platform Engineer</span></nav>

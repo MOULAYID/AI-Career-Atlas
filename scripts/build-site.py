@@ -384,9 +384,28 @@ class Markdown:
         return "\n".join(out)
 
 
+THEME_INIT = """<script>
+(function(){try{var t=localStorage.getItem('atlas-theme');
+if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();
+function toggleTheme(){var d=document.documentElement;
+var next=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=next;
+try{localStorage.setItem('atlas-theme',next);}catch(e){}}
+</script>"""
+
+THEME_BUTTON = ('<button type="button" class="theme-toggle" onclick="toggleTheme()" '
+                'aria-label="Switch between light and dark theme" '
+                'title="Switch theme"><span class="icon-moon" aria-hidden="true">\u263e</span>'
+                '<span class="icon-sun" aria-hidden="true">\u2600</span></button>')
+
 DOC_CSS = """
 :root{--bg:#f7f7f4;--surface:#fff;--text:#17201b;--muted:#5b6a61;--line:#d9ded8;
 --accent:#0b6e4f;--accent-soft:#e2f2ea;--focus:#b25f00;--shadow:0 10px 30px rgba(20,40,30,.08)}
+:root[data-theme=dark]{--bg:#101613;--surface:#18201b;--text:#edf3ee;
+--muted:#a9b8ad;--line:#2c3830;--accent:#55c79a;--accent-soft:#17352a;--focus:#ffb454;
+--shadow:0 10px 30px rgba(0,0,0,.3)}
+.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;width:38px;height:38px;font-size:1.05rem;cursor:pointer;line-height:1}
+.theme-toggle .icon-sun{display:none}:root[data-theme=dark] .theme-toggle .icon-sun{display:inline}
+:root[data-theme=dark] .theme-toggle .icon-moon{display:none}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);
 font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--accent)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -485,12 +504,13 @@ def build_pages(today):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} — AI Career Atlas</title>
 <meta name="description" content="{esc(title)}: part of AI Career Atlas, a free open-source map of 39 AI careers.">
-<style>{DOC_CSS}</style>
+{THEME_INIT}<style>{DOC_CSS}</style>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="{rel_href(page_rel, 'index.html')}">AI Career Atlas</a>
 <nav class="site" aria-label="Site">{nav}<a href="{REPO}">GitHub repo</a></nav>
+{THEME_BUTTON}
 </div></header>
 <div class="wrap">
 {breadcrumb(source_rel, page_rel, title, roles_by_path)}
@@ -548,9 +568,16 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Career Atlas — 39 AI careers, mapped</title>
 <meta name="description" content="A free, open-source map of 39 AI careers: what each role does, what to learn, where to learn it, and how to prove you can do it.">
-<style>
+{THEME_INIT}<style>
 :root{{--bg:#f7f7f4;--surface:#fff;--text:#17201b;--muted:#5b6a61;--line:#d9ded8;
 --accent:#0b6e4f;--accent-soft:#e2f2ea;--focus:#b25f00;--shadow:0 10px 30px rgba(20,40,30,.08)}}
+:root[data-theme=dark]{{--bg:#101613;--surface:#18201b;--text:#edf3ee;
+--muted:#a9b8ad;--line:#2c3830;--accent:#55c79a;--accent-soft:#17352a;--focus:#ffb454;
+--shadow:0 10px 30px rgba(0,0,0,.3)}}
+.theme-toggle{{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;width:38px;height:38px;font-size:1.05rem;cursor:pointer;line-height:1}}
+.theme-toggle .icon-sun{{display:none}}:root[data-theme=dark] .theme-toggle .icon-sun{{display:inline}}
+:root[data-theme=dark] .theme-toggle .icon-moon{{display:none}}
+header .theme-toggle{{float:right}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);
 font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}}
 a{{color:var(--accent)}}:focus-visible{{outline:3px solid var(--focus);outline-offset:2px}}
@@ -601,6 +628,7 @@ padding:28px 0 44px;color:var(--muted)}}
 </head>
 <body>
 <header class="wrap">
+  {THEME_BUTTON}
   <p class="kicker">Free · Open source · CC BY 4.0</p>
   <h1>AI Career Atlas</h1>
   <p class="lede">A map of <strong>39 AI careers</strong>: what each role really does,
